@@ -61,3 +61,26 @@ export function raceAfterYearChange(
 export function raceLabel(m: Pick<RaceMeta, 'year' | 'office_label'>): string {
   return `${m.year} ${m.office_label}`;
 }
+
+/**
+ * Default pair of races to open for a state: B is the 2026 U.S. Senate race, else Governor, else the
+ * first race; A is the previous presidential race if there is one, else the other of Senate and
+ * Governor, else the next race in picker order. Race ids only; never candidate names.
+ */
+export function defaultPair(races: readonly RaceMeta[]): { a: string; b: string } | null {
+  const sorted = sortRaces(races);
+  const first = sorted[0];
+  if (first === undefined) return null;
+  const latest = first.year;
+  const pick = (office: string, year: number) =>
+    sorted.find((r) => r.office === office && r.year === year && r.seat === null);
+  const senate = pick('us-senate', latest);
+  const governor = pick('governor', latest);
+  const b = senate ?? governor ?? first;
+  const a =
+    sorted.find((r) => r.office === 'president' && r.year < b.year) ??
+    (b === senate ? governor : b === governor ? senate : undefined) ??
+    sorted.find((r) => r.year === b.year && r.race_id !== b.race_id) ??
+    b;
+  return { a: a.race_id, b: b.race_id };
+}

@@ -1,0 +1,31 @@
+// State display names and unit wording. Pure; no DOM.
+
+export const STATE_NAMES: Readonly<Record<string, string>> = {
+  AK: 'Alaska', AL: 'Alabama', AR: 'Arkansas', AZ: 'Arizona', CA: 'California', CO: 'Colorado',
+  CT: 'Connecticut', DC: 'District of Columbia', DE: 'Delaware', FL: 'Florida', GA: 'Georgia',
+  HI: 'Hawaii', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky',
+  LA: 'Louisiana', MA: 'Massachusetts', MD: 'Maryland', ME: 'Maine', MI: 'Michigan', MN: 'Minnesota',
+  MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota',
+  NE: 'Nebraska', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NV: 'Nevada', NY: 'New York',
+  OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+  SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VA: 'Virginia', VT: 'Vermont',
+  WA: 'Washington', WI: 'Wisconsin', WV: 'West Virginia', WY: 'Wyoming',
+};
+
+export function stateName(po: string): string {
+  return STATE_NAMES[po] ?? po;
+}
+
+/**
+ * Name of a map unit as used in lists and tables. A Virginia independent city shares its name with
+ * a county (Fairfax, Richmond, Roanoke), so cities are always marked.
+ */
+export function unitLabel(name: string, kind: string): string {
+  return kind === 'independent_city' ? `${name} (city)` : name;
+}
+
+/** Heading for one unit: "Collin County", "Acadia Parish", "Fairfax (city)". */
+export function unitTitle(name: string, kind: string, statePo: string): string {
+  if (kind === 'independent_city') return unitLabel(name, kind);
+  return `${name} ${statePo === 'LA' ? 'Parish' : 'County'}`;
+}

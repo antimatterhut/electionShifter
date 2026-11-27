@@ -58,6 +58,11 @@ Format: ID, decision, reason. Changes require a new entry; don't rewrite history
 - D-065 Two-tier validation: same-feed sums don't independently prove correctness.
 - D-066 Tolerances: certified max(50, 0.05%); unofficial max(50, 0.10%). Observed Texas 2024 D difference between sources was about 0.002%.
 - D-067 Hand-collected official files are allowed; media tallies are not official.
+- D-068 Phase 11 reads the same pinned pushbuild commit as Texas (56b4b49, results as of 2026-11-06) so every state shares one as-of date; a newer feed is a Phase 19 refresh.
+- D-069 Only statewide candidate contests are races. Ballot measures and yes/no retention questions are not mapped; multi-seat statewide courts are separate races per seat.
+- D-070 A feed race that fails Tier 1 or lacks a county is marked `partial` and not emitted, rather than failing the whole build. Other sources still fail the build.
+- D-071 Rows whose candidate name is a write-in bucket (e.g. `Unofficial Write-in`) go to `other_votes`, matched by name as well as party.
+- D-072 The State picker reloads the page with `?state=XX`: new geometry, races and defaults, no cross-state state to carry over.
 
 ## Process
 - D-080 Texas slice first, then features, then geographic breadth. Proves the path before scaling.

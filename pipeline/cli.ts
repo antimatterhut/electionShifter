@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchCensus } from './fetch/census.ts';
 import { fetchMedsl } from './fetch/medsl.ts';
-import { fetchPushbuild } from './fetch/pushbuild.ts';
+import { fetchPushbuild, PUSHBUILD_STATES } from './fetch/pushbuild.ts';
 import { fetchTlc } from './fetch/tlc.ts';
 import { buildAll, verifyBuild, writeAll, writeReference } from './build.ts';
 
@@ -14,7 +14,7 @@ const date = process.argv[3] ?? new Date().toISOString().slice(0, 10);
 if (cmd === 'fetch-census') {
   console.log('Wrote snapshot', await fetchCensus(rawRoot, date));
 } else if (cmd === 'fetch-pushbuild') {
-  console.log('Wrote snapshot', await fetchPushbuild(rawRoot, date, process.argv[4]));
+  console.log('Wrote snapshot', await fetchPushbuild(rawRoot, date, process.argv[4], process.argv[5]?.split(',') ?? PUSHBUILD_STATES));
 } else if (cmd === 'fetch-tlc') {
   console.log('Wrote snapshot', await fetchTlc(rawRoot, date));
 } else if (cmd === 'fetch-medsl') {

@@ -21,7 +21,7 @@ const WRITE_IN_PARTIES = new Set(['W', 'WRITEIN', 'WRITE-IN', 'WI']);
 
 export function isWriteIn(row: Pick<Row, 'candidate' | 'party'>): boolean {
   const p = row.party.trim().toUpperCase();
-  return WRITE_IN_PARTIES.has(p) || /^WRITE[- ]?INS?$/i.test(row.candidate.trim());
+  return WRITE_IN_PARTIES.has(p) || /\bWRITE[- ]?INS?\b/i.test(row.candidate.trim());
 }
 
 /**

@@ -24,6 +24,9 @@ export function pushbuildAdapter(csvText: string, map: RaceMapRow[], xw: Crosswa
     if (r.level === 'state') {
       statewide.push({ race_id: m.race_id, unit_id: STATEWIDE_UNIT, candidate: r.candidate!, party: r.party!, votes });
     } else if (r.level === 'county') {
+      // The feed has some county rows with no county label (statewide subtotals); they are not units.
+      if (r.county!.trim() === '') continue;
+      if (xw.isExcluded(m.source_id, m.state_po, r.county!)) continue;
       const unit_id = xw.resolve(m.source_id, m.state_po, r.county!);
       rows.push({ race_id: m.race_id, unit_id, candidate: r.candidate!, party: r.party!, votes });
     } else {

@@ -59,8 +59,8 @@ export function renderMatchup(host: HTMLElement, m: MatchupInput): void {
   if (county !== null) {
     countyHtml =
       county.summary === null
-        ? `<h3>${esc(county.name)} County</h3><p class="missing">No data for this county in both races.</p>`
-        : `<h3>${esc(county.name)} County</h3>
+        ? `<h3>${esc(county.name)}</h3><p class="missing">No data for this county in both races.</p>`
+        : `<h3>${esc(county.name)}</h3>
            <ul class="matchup-rows">${rows(county.summary, n, false)}</ul>
            <p class="lead">${leadText(county.summary, n, 'this county')}</p>`;
   }
@@ -77,8 +77,8 @@ export function renderMatchup(host: HTMLElement, m: MatchupInput): void {
 
 /** Hover text for one county in head-to-head mode. */
 export function matchupTooltip(name: string, s: HeadToHeadSummary | null, n: MatchupNames): string {
-  if (s === null) return `<h3>${esc(name)} County</h3><p class="missing">No data for this county in both races.</p>`;
-  return `<h3>${esc(name)} County</h3>
+  if (s === null) return `<h3>${esc(name)}</h3><p class="missing">No data for this county in both races.</p>`;
+  return `<h3>${esc(name)}</h3>
     <p><span class="swatch" style="background:${D_COLOR}"></span> <strong>${esc(n.dShort)}</strong>: ${fmtCount(s.d.votes)} votes (${pct(s.d.share)})</p>
     <p><span class="swatch" style="background:${R_COLOR}"></span> <strong>${esc(n.rShort)}</strong>: ${fmtCount(s.r.votes)} votes (${pct(s.r.share)})</p>
     <p class="sub">${leadText(s, n, 'here')}</p>`;

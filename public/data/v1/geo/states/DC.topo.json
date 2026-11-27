@@ -1,0 +1,1 @@
+{"type":"Topology","arcs":[[[0,6998],[3743,3001],[1820,-1469],[4436,-3567],[-6161,-4963],[-260,2352],[-1085,2923],[-2493,1723]]],"transform":{"scale":[0.0000210387038703878,0.000020392339233923078],"translate":[-77.119759,38.791645]},"objects":{"counties":{"type":"GeometryCollection","geometries":[{"arcs":[[0]],"type":"Polygon","properties":{"GEOID":"11001"},"id":"11001"}]}}}

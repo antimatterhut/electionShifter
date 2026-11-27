@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, wr
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { parse } from 'csv-parse/sync';
+import { coverageMarkdown, sortCoverage, type CoverageRace, type CoverageRow } from './coverage.ts';
 import { loadCrosswalk } from './crosswalk.ts';
 import { MEDSL_PINNED_SHA, MEDSL_SOURCE_ID, MEDSL_REPO } from './fetch/medsl.ts';
 import { buildGeo, GEO_VERSION } from './geo.ts';
@@ -75,7 +76,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   const geo = await buildGeo(join(root, 'data/raw'));
   out.set('data/crosswalk/units.csv', geo.unitsCsv);
   out.set(`${V1}/units.json`, geo.unitsJson);
-  out.set(`${V1}/geo/states/TX.topo.json`, geo.txTopo);
+  for (const [st, text] of Object.entries(geo.topos)) out.set(`${V1}/geo/states/${st}.topo.json`, text);
 
   const xw = loadCrosswalk(root, geo.unitsCsv);
   const mapPath = join(root, 'data/overrides/race_map.csv');
@@ -87,12 +88,14 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     `race_map.csv:${sha256(readFileSync(mapPath))}`,
     `statewide_totals.csv:${sha256(readFileSync(referencePath(root)))}`,
     `aliases.csv:${sha256(readFileSync(join(root, 'data/crosswalk/aliases.csv')))}`,
+    `coverage_notes.csv:${sha256(readFileSync(join(root, 'data/overrides/coverage_notes.csv')))}`,
+    `excluded_rows.csv:${sha256(readFileSync(join(root, 'data/overrides/excluded_rows.csv')))}`,
     `census:${sha256(readFileSync(join(snapshotFor(root, 'census-cb'), 'SOURCE.json')))}`,
   ];
   const seenSnapshots = new Set<string>();
 
   const metas: Record<string, unknown>[] = [];
-  const coverage: Record<string, unknown>[] = [];
+  const coverage: CoverageRow[] = [];
   for (const m of [...map].sort((a, b) => (a.race_id < b.race_id ? -1 : 1))) {
     const dir = snapshotFor(root, m.source_id);
     if (!seenSnapshots.has(dir)) {
@@ -107,14 +110,29 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
 
     const units = xw.stateUnits(m.state_po);
     const race: RaceFile = buildRace(m.race_id, units, res.rows);
-    assertComplete(race);
 
+    // An unofficial feed race whose county rows do not reproduce the feed's own statewide row (or
+    // that lacks a county) is "partial": recorded in the coverage matrix, never emitted.
+    // Everything else, including every other source, still fails the build.
     let t1: 'pass' | 'na' = 'na';
     let t2: 'pass' | 'pending' = 'pending';
     let maxDiff = 0;
-    if (res.statewide.length > 0) {
-      maxDiff = Math.max(maxDiff, tier1(race, buildRace(m.race_id, [STATEWIDE_UNIT], res.statewide)));
-      t1 = 'pass';
+    try {
+      assertComplete(race);
+      if (res.statewide.length > 0) {
+        maxDiff = Math.max(maxDiff, tier1(race, buildRace(m.race_id, [STATEWIDE_UNIT], res.statewide)));
+        t1 = 'pass';
+      }
+    } catch (e) {
+      if (!(m.source_id.startsWith('pushbuild') && m.status === 'unofficial')) throw e;
+      coverage.push({
+        year: Number(m.year),
+        state_po: m.state_po,
+        office: m.race_id.slice(`${m.year}-${m.state_po}-`.length, -'-gen'.length),
+        state: 'partial',
+        note: `Not emitted: ${String((e as Error).message).split('\n').slice(0, 3).join(' ').replace(/\s+/g, ' ').trim()}`,
+      });
+      continue;
     }
     if (m.status === 'certified') {
       maxDiff = Math.max(maxDiff, tier2(race, refs));
@@ -143,16 +161,25 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
       method_note: m.method_note === '' ? null : m.method_note,
       validation: { tier1: t1, tier2: t2, max_diff_pct: stable(maxDiff) },
     });
-    coverage.push({ year: Number(m.year), state_po: m.state_po, office: m.office, state: 'ok', note: '' });
+    coverage.push({
+      year: Number(m.year),
+      state_po: m.state_po,
+      office: m.race_id.slice(`${m.year}-${m.state_po}-`.length, -'-gen'.length),
+      state: 'ok',
+      note: '',
+    });
   }
   const manifest = {
     schema_version: 1,
     geo_version: GEO_VERSION,
     build_hash: sha256([...hashInputs].sort().join('\n')),
     races: metas,
-    coverage,
+    coverage: sortCoverage([...coverage, ...readCsv<Record<string, string>>(join(root, 'data/overrides/coverage_notes.csv')).map((r) => ({ year: Number(r.year), state_po: r.state_po!, office: r.office!, state: r.state as CoverageRow['state'], note: r.note! }))]),
   };
   out.set(`${V1}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
+  const unitCounts = new Map<string, number>();
+  for (const u of xw.units) unitCounts.set(u.state_po, (unitCounts.get(u.state_po) ?? 0) + 1);
+  out.set('docs/coverage-2026.md', coverageMarkdown(2026, manifest.coverage, metas as unknown as CoverageRace[], unitCounts));
   return out;
 }
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "8f3f0f294b4153eacc8accb3a90d63700208e80d9a7a2a567d41b2e2cd55c569",
+  "build_hash": "91aa801a09530440250427aca3e909c44af83e9139b8b231953c5cd8b6205ce7",
   "races": [
     {
       "race_id": "2024-TX-cca-p7-gen",
@@ -235,6 +235,2372 @@
         "tier1": "na",
         "tier2": "pass",
         "max_diff_pct": 0.0356
+      }
+    },
+    {
+      "race_id": "2026-AR-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AR",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AR/2026-AR-attorney-general-gen.json",
+      "unit_count": 75,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AR-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AR",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AR/2026-AR-auditor-gen.json",
+      "unit_count": 75,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AR-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AR",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AR/2026-AR-governor-gen.json",
+      "unit_count": 75,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AR-land-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AR",
+      "office": "land-commissioner",
+      "office_label": "Commissioner of State Lands",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AR/2026-AR-land-commissioner-gen.json",
+      "unit_count": 75,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AR-lt-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AR",
+      "office": "lt-governor",
+      "office_label": "Lieutenant Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AR/2026-AR-lt-governor-gen.json",
+      "unit_count": 75,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AR-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AR",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AR/2026-AR-secretary-of-state-gen.json",
+      "unit_count": 75,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AR-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AR",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AR/2026-AR-treasurer-gen.json",
+      "unit_count": 75,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AR-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AR",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AR/2026-AR-us-senate-gen.json",
+      "unit_count": 75,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AZ-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AZ",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arizona Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AZ/2026-AZ-attorney-general-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AZ-corporation-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AZ",
+      "office": "corporation-commissioner",
+      "office_label": "Corporation Commissioner (vote for two)",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arizona Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AZ/2026-AZ-corporation-commissioner-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Vote for two: each voter may pick two candidates, so votes are not voters.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AZ-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AZ",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arizona Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AZ/2026-AZ-governor-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AZ-mine-inspector-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AZ",
+      "office": "mine-inspector",
+      "office_label": "State Mine Inspector",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arizona Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AZ/2026-AZ-mine-inspector-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AZ-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AZ",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arizona Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AZ/2026-AZ-secretary-of-state-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AZ-superintendent-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AZ",
+      "office": "superintendent",
+      "office_label": "Superintendent of Public Instruction",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arizona Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AZ/2026-AZ-superintendent-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AZ-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AZ",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Arizona Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/AZ/2026-AZ-treasurer-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CO-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CO",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Colorado Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CO/2026-CO-attorney-general-gen.json",
+      "unit_count": 64,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CO-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CO",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Colorado Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CO/2026-CO-governor-gen.json",
+      "unit_count": 64,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CO-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CO",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Colorado Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CO/2026-CO-secretary-of-state-gen.json",
+      "unit_count": 64,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CO-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CO",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Colorado Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CO/2026-CO-treasurer-gen.json",
+      "unit_count": 64,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CO-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CO",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Colorado Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CO/2026-CO-us-senate-gen.json",
+      "unit_count": 64,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-FL-agriculture-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "FL",
+      "office": "agriculture-commissioner",
+      "office_label": "Agriculture Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Florida Division of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/FL/2026-FL-agriculture-commissioner-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-FL-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "FL",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Florida Division of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/FL/2026-FL-attorney-general-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-FL-chief-financial-officer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "FL",
+      "office": "chief-financial-officer",
+      "office_label": "Chief Financial Officer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Florida Division of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/FL/2026-FL-chief-financial-officer-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-FL-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "FL",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Florida Division of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/FL/2026-FL-governor-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-FL-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "FL",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Florida Division of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/FL/2026-FL-us-senate-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-agriculture-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "agriculture-commissioner",
+      "office_label": "Agriculture Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-agriculture-commissioner-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-attorney-general-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-governor-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-insurance-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "insurance-commissioner",
+      "office_label": "Insurance Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-insurance-commissioner-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-labor-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "labor-commissioner",
+      "office_label": "Labor Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-labor-commissioner-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-lt-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "lt-governor",
+      "office_label": "Lieutenant Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-lt-governor-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-public-service-commission-district-3-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "public-service-commission",
+      "office_label": "Public Service Commission, District 3",
+      "seat": "District 3",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-public-service-commission-district-3-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-public-service-commission-district-5-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "public-service-commission",
+      "office_label": "Public Service Commission, District 5",
+      "seat": "District 5",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-public-service-commission-district-5-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-secretary-of-state-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-superintendent-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "superintendent",
+      "office_label": "State School Superintendent",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-superintendent-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-GA-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "GA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Georgia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/GA/2026-GA-us-senate-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IA-agriculture-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IA",
+      "office": "agriculture-commissioner",
+      "office_label": "Secretary of Agriculture",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Iowa Clarity ENR (county) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IA/2026-IA-agriculture-commissioner-gen.json",
+      "unit_count": 99,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IA-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IA",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Iowa Clarity ENR (county) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IA/2026-IA-attorney-general-gen.json",
+      "unit_count": 99,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IA-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IA",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Iowa Clarity ENR (county) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IA/2026-IA-auditor-gen.json",
+      "unit_count": 99,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IA-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IA",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Iowa Clarity ENR (county) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IA/2026-IA-governor-gen.json",
+      "unit_count": 99,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IA-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IA",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Iowa Clarity ENR (county) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IA/2026-IA-secretary-of-state-gen.json",
+      "unit_count": 99,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IA-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IA",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Iowa Clarity ENR (county) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IA/2026-IA-treasurer-gen.json",
+      "unit_count": 99,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IA-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Iowa Clarity ENR (county) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IA/2026-IA-us-senate-gen.json",
+      "unit_count": 99,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ID-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ID",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/ID/2026-ID-attorney-general-gen.json",
+      "unit_count": 44,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ID-controller-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ID",
+      "office": "controller",
+      "office_label": "Controller",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/ID/2026-ID-controller-gen.json",
+      "unit_count": 44,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ID-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ID",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/ID/2026-ID-governor-gen.json",
+      "unit_count": 44,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ID-lt-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ID",
+      "office": "lt-governor",
+      "office_label": "Lieutenant Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/ID/2026-ID-lt-governor-gen.json",
+      "unit_count": 44,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ID-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ID",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/ID/2026-ID-secretary-of-state-gen.json",
+      "unit_count": 44,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ID-superintendent-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ID",
+      "office": "superintendent",
+      "office_label": "Superintendent of Public Instruction",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/ID/2026-ID-superintendent-gen.json",
+      "unit_count": 44,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ID-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ID",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/ID/2026-ID-treasurer-gen.json",
+      "unit_count": 44,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ID-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ID",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/ID/2026-ID-us-senate-gen.json",
+      "unit_count": 44,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IN-comptroller-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IN",
+      "office": "comptroller",
+      "office_label": "Comptroller (Auditor of State)",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Indiana Election Division election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IN/2026-IN-comptroller-gen.json",
+      "unit_count": 92,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IN-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IN",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Indiana Election Division election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IN/2026-IN-secretary-of-state-gen.json",
+      "unit_count": 92,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-IN-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "IN",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Indiana Election Division election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/IN/2026-IN-treasurer-gen.json",
+      "unit_count": 92,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-LA-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "LA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Louisiana Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/LA/2026-LA-us-senate-gen.json",
+      "unit_count": 64,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MD-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MD",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Maryland State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MD/2026-MD-attorney-general-gen.json",
+      "unit_count": 24,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MD-comptroller-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MD",
+      "office": "comptroller",
+      "office_label": "Comptroller",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Maryland State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MD/2026-MD-comptroller-gen.json",
+      "unit_count": 24,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MD-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MD",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Maryland State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MD/2026-MD-governor-gen.json",
+      "unit_count": 24,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-attorney-general-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-auditor-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-court-of-appeals-seat-1-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Seat 1",
+      "seat": "Seat 1",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-court-of-appeals-seat-1-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-court-of-appeals-seat-13-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Seat 13",
+      "seat": "Seat 13",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-court-of-appeals-seat-13-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-court-of-appeals-seat-15-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Seat 15",
+      "seat": "Seat 15",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-court-of-appeals-seat-15-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-court-of-appeals-seat-18-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Seat 18",
+      "seat": "Seat 18",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-court-of-appeals-seat-18-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-court-of-appeals-seat-7-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Seat 7",
+      "seat": "Seat 7",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-court-of-appeals-seat-7-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-governor-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-secretary-of-state-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-supreme-court-seat-1-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Seat 1",
+      "seat": "Seat 1",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-supreme-court-seat-1-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MN-supreme-court-seat-4-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Seat 4",
+      "seat": "Seat 4",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-supreme-court-seat-4-gen.json",
+      "unit_count": 87,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NC-court-of-appeals-seat-01-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NC",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Seat 01",
+      "seat": "Seat 01",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/NC/2026-NC-court-of-appeals-seat-01-gen.json",
+      "unit_count": 100,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NC-court-of-appeals-seat-02-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NC",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Seat 02",
+      "seat": "Seat 02",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/NC/2026-NC-court-of-appeals-seat-02-gen.json",
+      "unit_count": 100,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NC-court-of-appeals-seat-03-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NC",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Seat 03",
+      "seat": "Seat 03",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/NC/2026-NC-court-of-appeals-seat-03-gen.json",
+      "unit_count": 100,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NC-supreme-court-seat-01-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NC",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Seat 01",
+      "seat": "Seat 01",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/NC/2026-NC-supreme-court-seat-01-gen.json",
+      "unit_count": 100,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NC-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NC",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/NC/2026-NC-us-senate-gen.json",
+      "unit_count": 100,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OH-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OH",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Ohio Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/OH/2026-OH-attorney-general-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OH-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OH",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Ohio Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/OH/2026-OH-auditor-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OH-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OH",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Ohio Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/OH/2026-OH-governor-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OH-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OH",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Ohio Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/OH/2026-OH-secretary-of-state-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OH-supreme-court-term-2027-01-01-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OH",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, term beginning 2027-01-01",
+      "seat": "Term 2027-01-01",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Ohio Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/OH/2026-OH-supreme-court-term-2027-01-01-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OH-supreme-court-term-2027-01-02-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OH",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, term beginning 2027-01-02",
+      "seat": "Term 2027-01-02",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Ohio Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/OH/2026-OH-supreme-court-term-2027-01-02-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OH-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OH",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Ohio Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/OH/2026-OH-treasurer-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OH-us-senate-special-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OH",
+      "office": "us-senate",
+      "office_label": "U.S. Senate (special)",
+      "seat": "special",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Ohio Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/OH/2026-OH-us-senate-special-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-PA-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "PA",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Pennsylvania Department of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/PA/2026-PA-governor-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SC-agriculture-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SC",
+      "office": "agriculture-commissioner",
+      "office_label": "Agriculture Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "South Carolina Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/SC/2026-SC-agriculture-commissioner-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SC-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SC",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "South Carolina Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/SC/2026-SC-attorney-general-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SC-comptroller-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SC",
+      "office": "comptroller",
+      "office_label": "Comptroller",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "South Carolina Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/SC/2026-SC-comptroller-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SC-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SC",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "South Carolina Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/SC/2026-SC-governor-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SC-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SC",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "South Carolina Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/SC/2026-SC-secretary-of-state-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SC-superintendent-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SC",
+      "office": "superintendent",
+      "office_label": "State Superintendent of Education",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "South Carolina Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/SC/2026-SC-superintendent-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SC-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SC",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "South Carolina Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/SC/2026-SC-treasurer-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SC-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SC",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "South Carolina Clarity ENR (county detail) election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/SC/2026-SC-us-senate-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
       }
     },
     {
@@ -704,27 +3070,183 @@
         "tier2": "pending",
         "max_diff_pct": 0
       }
+    },
+    {
+      "race_id": "2026-VA-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "VA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Virginia Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/VA/2026-VA-us-senate-gen.json",
+      "unit_count": 133,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WA-supreme-court-position-01-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WA",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Position 01",
+      "seat": "Position 01",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Washington Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/WA/2026-WA-supreme-court-position-01-gen.json",
+      "unit_count": 39,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WA-supreme-court-position-03-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WA",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Position 03",
+      "seat": "Position 03",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Washington Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/WA/2026-WA-supreme-court-position-03-gen.json",
+      "unit_count": 39,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WA-supreme-court-position-04-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WA",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Position 04",
+      "seat": "Position 04",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Washington Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/WA/2026-WA-supreme-court-position-04-gen.json",
+      "unit_count": 39,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WA-supreme-court-position-05-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WA",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Position 05",
+      "seat": "Position 05",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Washington Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/WA/2026-WA-supreme-court-position-05-gen.json",
+      "unit_count": 39,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WA-supreme-court-position-07-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WA",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Position 07",
+      "seat": "Position 07",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Washington Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/WA/2026-WA-supreme-court-position-07-gen.json",
+      "unit_count": 39,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
     }
   ],
   "coverage": [
     {
       "year": 2024,
       "state_po": "TX",
-      "office": "court-of-criminal-appeals",
+      "office": "cca-p7",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2024,
       "state_po": "TX",
-      "office": "court-of-criminal-appeals",
+      "office": "cca-p8",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2024,
       "state_po": "TX",
-      "office": "court-of-criminal-appeals",
+      "office": "cca-presiding",
       "state": "ok",
       "note": ""
     },
@@ -745,21 +3267,21 @@
     {
       "year": 2024,
       "state_po": "TX",
-      "office": "supreme-court",
+      "office": "supreme-court-p2",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2024,
       "state_po": "TX",
-      "office": "supreme-court",
+      "office": "supreme-court-p4",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2024,
       "state_po": "TX",
-      "office": "supreme-court",
+      "office": "supreme-court-p6",
       "state": "ok",
       "note": ""
     },
@@ -769,6 +3291,846 @@
       "office": "us-senate",
       "state": "ok",
       "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AK",
+      "office": "all",
+      "state": "pending",
+      "note": "Feed has county rows. Alaska uses House districts; built in Phase 15."
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "all",
+      "state": "statewide_only",
+      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "AR",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AR",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AR",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AR",
+      "office": "land-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AR",
+      "office": "lt-governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AR",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AR",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AR",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AZ",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AZ",
+      "office": "corporation-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AZ",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AZ",
+      "office": "mine-inspector",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AZ",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AZ",
+      "office": "superintendent",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AZ",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CA",
+      "office": "all",
+      "state": "statewide_only",
+      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "CO",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CO",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CO",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CO",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CO",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CT",
+      "office": "all",
+      "state": "pending",
+      "note": "Feed has town rows. Needs the planning-region rollup from Phase 14."
+    },
+    {
+      "year": 2026,
+      "state_po": "DC",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "DE",
+      "office": "all",
+      "state": "statewide_only",
+      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "FL",
+      "office": "agriculture-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "FL",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "FL",
+      "office": "chief-financial-officer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "FL",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "FL",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "agriculture-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "insurance-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "labor-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "lt-governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "public-service-commission-district-3",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "public-service-commission-district-5",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "superintendent",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "GA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "HI",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "IA",
+      "office": "agriculture-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IA",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IA",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IA",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IA",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IA",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ID",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ID",
+      "office": "controller",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ID",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ID",
+      "office": "lt-governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ID",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ID",
+      "office": "superintendent",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ID",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ID",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IL",
+      "office": "all",
+      "state": "pending",
+      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "IN",
+      "office": "comptroller",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IN",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "IN",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "KS",
+      "office": "all",
+      "state": "partial",
+      "note": "Feed has results for two counties only (Harvey and Miami). Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "KY",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "LA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MA",
+      "office": "all",
+      "state": "pending",
+      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "MD",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MD",
+      "office": "comptroller",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MD",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ME",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "MI",
+      "office": "all",
+      "state": "partial",
+      "note": "Feed has results for two counties only. Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "court-of-appeals-seat-1",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "court-of-appeals-seat-13",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "court-of-appeals-seat-15",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "court-of-appeals-seat-18",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "court-of-appeals-seat-7",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "supreme-court-seat-1",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "supreme-court-seat-4",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MO",
+      "office": "all",
+      "state": "partial",
+      "note": "The state's one statewide candidate contest fails Tier 1 because Kansas City reports separately; see excluded_rows.csv. Statewide measures are not races."
+    },
+    {
+      "year": 2026,
+      "state_po": "MO",
+      "office": "auditor",
+      "state": "partial",
+      "note": "Not emitted: Tier 1 2026-MO-auditor-gen FAILED: Scott Fitzpatrick: got 1047217, expected 1062203 (diff 14986, 1.4108%) Dustin Coffell: got 51651, expected 53671 (diff 2020, 3.7637%)"
+    },
+    {
+      "year": 2026,
+      "state_po": "MS",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "MT",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "NC",
+      "office": "court-of-appeals-seat-01",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NC",
+      "office": "court-of-appeals-seat-02",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NC",
+      "office": "court-of-appeals-seat-03",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NC",
+      "office": "supreme-court-seat-01",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NC",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "NE",
+      "office": "all",
+      "state": "statewide_only",
+      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "NH",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "NJ",
+      "office": "all",
+      "state": "partial",
+      "note": "Feed has results for four counties only. Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "NM",
+      "office": "all",
+      "state": "statewide_only",
+      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "NV",
+      "office": "all",
+      "state": "pending",
+      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "NY",
+      "office": "all",
+      "state": "pending",
+      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "OH",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OH",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OH",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OH",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OH",
+      "office": "supreme-court-term-2027-01-01",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OH",
+      "office": "supreme-court-term-2027-01-02",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OH",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OH",
+      "office": "us-senate-special",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OK",
+      "office": "all",
+      "state": "statewide_only",
+      "note": "Feed has statewide totals only (no county rows). Oklahoma is not named in the Phase 16 or 17 scope lists in MASTER_PLAN.md; architect to assign it."
+    },
+    {
+      "year": 2026,
+      "state_po": "OR",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "PA",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "RI",
+      "office": "all",
+      "state": "pending",
+      "note": "Feed has town rows. Needs a town rollup; planned for Phase 14."
+    },
+    {
+      "year": 2026,
+      "state_po": "SC",
+      "office": "agriculture-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SC",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SC",
+      "office": "comptroller",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SC",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SC",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SC",
+      "office": "superintendent",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SC",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SC",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SD",
+      "office": "all",
+      "state": "statewide_only",
+      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "TN",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
     },
     {
       "year": 2026,
@@ -787,42 +4149,42 @@
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "court-of-criminal-appeals",
+      "office": "cca-p3",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "court-of-criminal-appeals",
+      "office": "cca-p4",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "court-of-criminal-appeals",
+      "office": "cca-p9",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "fifteenth-court-of-appeals",
+      "office": "coa15-chief",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "fifteenth-court-of-appeals",
+      "office": "coa15-p2",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "fifteenth-court-of-appeals",
+      "office": "coa15-p3",
       "state": "ok",
       "note": ""
     },
@@ -864,28 +4226,28 @@
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "supreme-court",
+      "office": "supreme-court-chief",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "supreme-court",
+      "office": "supreme-court-p2",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "supreme-court",
+      "office": "supreme-court-p7",
       "state": "ok",
       "note": ""
     },
     {
       "year": 2026,
       "state_po": "TX",
-      "office": "supreme-court",
+      "office": "supreme-court-p8",
       "state": "ok",
       "note": ""
     },
@@ -895,6 +4257,83 @@
       "office": "us-senate",
       "state": "ok",
       "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "UT",
+      "office": "all",
+      "state": "pending",
+      "note": "No statewide candidate contest in 2026: the ballot has only constitutional amendments and judicial retention questions, which are not races between candidates."
+    },
+    {
+      "year": 2026,
+      "state_po": "VA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "VT",
+      "office": "all",
+      "state": "statewide_only",
+      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "WA",
+      "office": "supreme-court-position-01",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WA",
+      "office": "supreme-court-position-03",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WA",
+      "office": "supreme-court-position-04",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WA",
+      "office": "supreme-court-position-05",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WA",
+      "office": "supreme-court-position-07",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WI",
+      "office": "all",
+      "state": "partial",
+      "note": "Feed has results for two counties only. Planned for Phase 16."
+    },
+    {
+      "year": 2026,
+      "state_po": "WV",
+      "office": "all",
+      "state": "pending",
+      "note": "Not in the feed. Planned for Phase 17."
+    },
+    {
+      "year": 2026,
+      "state_po": "WY",
+      "office": "all",
+      "state": "pending",
+      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
     }
   ]
 }

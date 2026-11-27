@@ -21,16 +21,24 @@ export function normLabel(label: string): string {
     .trim();
 }
 
+export interface Exclusion {
+  source_id: string;
+  state_po: string;
+  source_label: string;
+  reason: string;
+}
+
 export class Crosswalk {
   private readonly names = new Map<string, string>();
   private readonly specific = new Map<string, string>();
   private readonly generic = new Map<string, string>();
   private readonly ambiguous = new Set<string>();
   private readonly fips = new Map<string, string>();
+  private readonly excluded = new Set<string>();
   readonly units: Unit[];
   readonly unitIds: Set<string>;
 
-  constructor(units: Unit[], aliases: Alias[]) {
+  constructor(units: Unit[], aliases: Alias[], exclusions: Exclusion[] = []) {
     this.units = units;
     this.unitIds = new Set(units.map((u) => u.unit_id));
     for (const u of units) {
@@ -39,12 +47,18 @@ export class Crosswalk {
       this.names.set(k, u.unit_id);
       this.fips.set(u.state_po, u.unit_id.slice(0, 2));
     }
+    for (const e of exclusions) this.excluded.add(`${e.source_id}|${e.state_po}|${normLabel(e.source_label)}`);
     for (const a of aliases) {
       if (!this.unitIds.has(a.unit_id)) throw new Error(`Alias ${a.source_label} points at unknown unit ${a.unit_id}`);
       const k = `${a.state_po}|${normLabel(a.source_label)}`;
       if (a.source_id === '*') this.generic.set(k, a.unit_id);
       else this.specific.set(`${a.source_id}|${k}`, a.unit_id);
     }
+  }
+
+  /** True when overrides/excluded_rows.csv documents that rows with this label are not county data. */
+  isExcluded(sourceId: string, statePo: string, label: string): boolean {
+    return this.excluded.has(`${sourceId}|${statePo}|${normLabel(label)}`);
   }
 
   stateFips(statePo: string): string {
@@ -79,5 +93,9 @@ export function loadCrosswalk(root: string, unitsCsv: string): Crosswalk {
     columns: true,
     skip_empty_lines: true,
   }) as Alias[];
-  return new Crosswalk(units, aliases);
+  const exclusions = parse(readFileSync(join(root, 'data/overrides/excluded_rows.csv'), 'utf8'), {
+    columns: true,
+    skip_empty_lines: true,
+  }) as Exclusion[];
+  return new Crosswalk(units, aliases, exclusions);
 }

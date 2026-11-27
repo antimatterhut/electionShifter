@@ -80,6 +80,6 @@ describe('determinism', () => {
     expect(a).toEqual(b);
     expect(a.unitsCsv).toBe(read('data/crosswalk/units.csv'));
     expect(a.unitsJson).toBe(read('public/data/v1/units.json'));
-    expect(a.txTopo).toBe(read('public/data/v1/geo/states/TX.topo.json'));
+    for (const [st, text] of Object.entries(a.topos)) expect(text, st).toBe(read(`public/data/v1/geo/states/${st}.topo.json`));
   }, 60000);
 });

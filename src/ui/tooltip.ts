@@ -33,7 +33,7 @@ export function tooltipHtml(unitName: string, d: UnitDetail, labels: TooltipLabe
       ? ''
       : `<p><strong>${esc(labels.nameA(c.idA))} → ${esc(labels.nameB(c.idB))}:</strong> ${val(c.raw, fmtVotes)} votes (${val(c.pct, fmtPct)})</p>`;
   return `
-    <h3>${esc(unitName)} County</h3>
+    <h3>${esc(unitName)}</h3>
     <table class="tt-votes">
       <thead><tr><th scope="col">Race</th><th scope="col">D</th><th scope="col">R</th><th scope="col">Total</th><th scope="col">Margin</th></tr></thead>
       <tbody>

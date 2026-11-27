@@ -24,9 +24,11 @@ interface Meta {
   file: string;
   validation: { tier1: string; tier2: string; max_diff_pct: number };
 }
-const manifest = json<{ schema_version: number; geo_version: string; build_hash: string; races: Meta[] }>(
+const fullManifest = json<{ schema_version: number; geo_version: string; build_hash: string; races: (Meta & { state_po: string })[] }>(
   'public/data/v1/manifest.json',
 );
+// This file tests Texas; other states have their own tests (states-2026.test.ts).
+const manifest = { ...fullManifest, races: fullManifest.races.filter((r) => r.state_po === 'TX') };
 const race = (id: string) => json<RaceFile>(`public/data/v1/${manifest.races.find((r) => r.race_id === id)!.file}`);
 
 const A = '2024-TX-president-gen';

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 const data = (p: string) => JSON.parse(readFileSync(join(process.cwd(), 'public/data/v1', p), 'utf8'));
-const manifest = data('manifest.json') as { races: { race_id: string; file: string; year: number }[] };
+const manifest = data('manifest.json') as { races: { race_id: string; file: string; year: number; state_po: string }[] };
 
 const COLLIN = '#map path[data-unit="48085"]';
 
@@ -25,7 +25,7 @@ test('the picker starts on 2024 President and 2026 Senate and lists races from t
   await expect(page.locator('#year-b')).toHaveValue('2026');
   await expect(page.locator('#race-b option:checked')).toHaveText('U.S. Senate');
   await expect(page.locator('#year-a option')).toHaveText(['2026', '2024']);
-  const in2026 = manifest.races.filter((r) => r.year === 2026).length;
+  const in2026 = manifest.races.filter((r) => r.year === 2026 && r.state_po === 'TX').length;
   await expect(page.locator('#race-b option')).toHaveCount(in2026);
   // The default pair still shows the Phase 6 numbers.
   await expect(page.locator(COLLIN)).toHaveAttribute('aria-label', /Collin County: swing \+23\.18 pts/);

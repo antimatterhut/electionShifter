@@ -1,0 +1,2 @@
+source_id,state_po,source_label,reason
+pushbuild-2026,MO,Kansas City,"Kansas City's separate election board reports its own results. They cover parts of Jackson, Clay and Platte counties and cannot be assigned to a county without an allocation estimate, so they are left out of every county unit. Races with this row will usually fail Tier 1 and be marked partial."

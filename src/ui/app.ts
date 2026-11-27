@@ -1,7 +1,8 @@
 import { aggregateUnits, commonUnits } from '../domain/aggregate.ts';
 import { headToHeadSummary } from '../domain/totals.ts';
 import { fmtMetric, titleCase } from '../domain/format.ts';
-import { raceLabel } from '../domain/races.ts';
+import { defaultPair, raceLabel } from '../domain/races.ts';
+import { stateName, unitLabel, unitTitle } from '../domain/states.ts';
 import { colorForScale } from '../domain/scales.ts';
 import type { RaceFile, RaceMeta } from '../domain/types.ts';
 import {
@@ -29,11 +30,8 @@ import { renderTable } from './table.ts';
 import { matchupTooltip, renderMatchup, type MatchupNames } from './matchup.ts';
 import { attachTooltip, nameLookup, tooltipHtml } from './tooltip.ts';
 
-// Default pair when the page opens. Race ids only, never candidate names.
-const DEFAULT_A = '2024-TX-president-gen';
-const DEFAULT_B = '2026-TX-us-senate-gen';
-const STATE = 'TX';
-const STATE_NAME = 'Texas';
+// State shown when the link names none (or an unknown one). The default pair of races comes from the manifest.
+const FALLBACK_STATE = 'TX';
 
 function find(races: RaceMeta[], id: string): RaceMeta {
   const m = races.find((r) => r.race_id === id);
@@ -70,17 +68,31 @@ interface Pair {
 
 async function render(root: HTMLElement): Promise<void> {
   const manifest = await loadManifest();
+  // States that have at least one race, in alphabetical order of their names.
+  const available = [...new Set(manifest.races.map((r) => r.state_po))].sort((x, y) =>
+    stateName(x) < stateName(y) ? -1 : 1,
+  );
+  const asked = new URLSearchParams(window.location.search).get('state');
+  const STATE =
+    asked !== null && available.includes(asked) ? asked : available.includes(FALLBACK_STATE) ? FALLBACK_STATE : available[0]!;
+  const STATE_NAME = stateName(STATE);
   const races = manifest.races.filter((r) => r.state_po === STATE);
+  const dflt = defaultPair(races);
+  if (dflt === null) throw new Error(`No races for ${STATE}`);
   const [units, topo] = await Promise.all([loadUnits(), loadTopology(STATE)]);
-  const names = new Map(units.map((u) => [u.unit_id, u.name]));
-  const unitIds = [...names.keys()].filter((id) => id.startsWith('48'));
+  const stateUnits = units.filter((u) => u.state_po === STATE);
+  const names = new Map(stateUnits.map((u) => [u.unit_id, unitLabel(u.name, u.kind)]));
+  const titles = new Map(stateUnits.map((u) => [u.unit_id, unitTitle(u.name, u.kind, STATE)]));
+  const unitIds = [...names.keys()];
   const unitName = (id: string) => names.get(id) ?? id;
+  const unitHeading = (id: string) => titles.get(id) ?? id;
 
   root.innerHTML = `
     <header>
       <h1 id="title"></h1>
       <p id="subtitle" class="subtitle"></p>
       <span id="badge"></span>
+      <div id="state-pick-wrap"></div>
     </header>
     <section id="picker" aria-label="Choose two races"></section>
     <section id="controls" aria-label="Controls"></section>
@@ -99,6 +111,17 @@ async function render(root: HTMLElement): Promise<void> {
     <footer id="source"></footer>`;
   const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
 
+  const pickWrap = $('#state-pick-wrap');
+  pickWrap.innerHTML = `<label for="state-pick">State</label> <select id="state-pick">${available
+    .map((s) => `<option value="${s}"${s === STATE ? ' selected' : ''}>${esc(stateName(s))}</option>`)
+    .join('')}</select>`;
+  pickWrap.querySelector('select')!.addEventListener('change', (e) => {
+    // A new state means new geometry and races: open it fresh with its own default pair.
+    const next = new URL(window.location.href);
+    next.search = `?state=${(e.target as HTMLSelectElement).value}`;
+    window.location.assign(next);
+  });
+
   const cache = new Map<string, Promise<RaceFile>>();
   const raceFile = (m: RaceMeta) => {
     let p = cache.get(m.race_id);
@@ -113,8 +136,8 @@ async function render(root: HTMLElement): Promise<void> {
   const parsed = parseUrlState(window.location.search, {
     races: races.map((r) => r.race_id),
     units: unitIds,
-    states: [STATE],
-    defaults: { a: DEFAULT_A, b: DEFAULT_B, state: STATE },
+    states: available,
+    defaults: { a: dflt.a, b: dflt.b, state: STATE },
   });
   const urlNotices = [...parsed.notices];
   const initial = parsed.state;
@@ -162,7 +185,7 @@ async function render(root: HTMLElement): Promise<void> {
   attachTooltip(svg, $('#tooltip'), (id) =>
     spec.metric === 'head_to_head'
       ? matchupTooltipFor(id)
-      : tooltipHtml(unitName(id), unitDetail(spec, pair.raceA, pair.raceB, id), {
+      : tooltipHtml(unitHeading(id), unitDetail(spec, pair.raceA, pair.raceB, id), {
       a: pair.labelA,
       b: pair.labelB,
       nameA: nameLookup(pair.raceA.candidates),
@@ -277,7 +300,7 @@ async function render(root: HTMLElement): Promise<void> {
   function matchupTooltipFor(id: string): string | null {
     const n = matchupNames();
     if (n === null) return null;
-    return matchupTooltip(unitName(id), h2hFor([id]), n);
+    return matchupTooltip(unitHeading(id), h2hFor([id]), n);
   }
   function renderSide(): void {
     const on = spec.metric === 'head_to_head';
@@ -289,7 +312,7 @@ async function render(root: HTMLElement): Promise<void> {
       names,
       statewide: names === null ? null : h2hFor(unitIds),
       blockedMessage: notComparable(spec, pair.raceA, pair.raceB, pair.labelA, pair.labelB),
-      county: shownCounty === null ? null : { name: unitName(shownCounty), summary: h2hFor([shownCounty]) },
+      county: shownCounty === null ? null : { name: unitHeading(shownCounty), summary: h2hFor([shownCounty]) },
     });
   }
   const pointAt = (e: Event) => {
@@ -329,11 +352,11 @@ async function render(root: HTMLElement): Promise<void> {
 
     paintMap(svg, (id) => {
       const v = values.get(id);
-      const name = unitName(id);
-      if (blocked !== null) return { fill: null, label: `${name} County: ${blocked}` };
-      if (v === null || v === undefined) return { fill: null, label: `${name} County: missing data` };
+      const name = unitHeading(id);
+      if (blocked !== null) return { fill: null, label: `${name}: ${blocked}` };
+      if (v === null || v === undefined) return { fill: null, label: `${name}: missing data` };
       const text = fmtMetric(spec.metric, v);
-      return { fill: colorForScale(v, scale), label: `${name} County: ${info.short} ${text}` };
+      return { fill: colorForScale(v, scale), label: `${name}: ${info.short} ${text}` };
     });
 
     const legendCands = {

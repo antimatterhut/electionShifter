@@ -9,9 +9,11 @@ import type { RaceFile as DomainRace } from '../../src/domain/types.ts';
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
-const manifest = JSON.parse(read('public/data/v1/manifest.json')) as {
-  races: { race_id: string; year: number; office: string; status: string; file: string; validation: { tier1: string; tier2: string } }[];
+const fullManifest = JSON.parse(read('public/data/v1/manifest.json')) as {
+  races: { race_id: string; year: number; state_po: string; office: string; status: string; file: string; validation: { tier1: string; tier2: string } }[];
 };
+// Texas only; other states are covered by states-2026.test.ts.
+const manifest = { races: fullManifest.races.filter((r) => r.state_po === 'TX') };
 const race = (id: string) =>
   JSON.parse(read(`public/data/v1/${manifest.races.find((r) => r.race_id === id)!.file}`)) as RaceFile;
 const sum = (c: (number | null)[]) => c.reduce<number>((s, v) => s + v!, 0);
@@ -58,7 +60,7 @@ describe('Texas statewide races (Phase 7)', () => {
   });
 
   it('contains no district-level contests (only race_map.csv rows are built)', () => {
-    const map = parse(read('data/overrides/race_map.csv'), { columns: true }) as RaceMapRow[];
+    const map = (parse(read('data/overrides/race_map.csv'), { columns: true }) as RaceMapRow[]).filter((m) => m.state_po === 'TX');
     expect(map.map((m) => m.race_id).sort()).toEqual(ids);
     for (const m of map) expect(m.source_contest).not.toMatch(/REPRESENTATIVE|COUNTY|STATE SENATOR|DISTRICT ATTORNEY/);
     // Statewide contests have millions of votes; a district contest could not.

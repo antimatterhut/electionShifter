@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'csv-parse/sync';
 import mapshaper from 'mapshaper';
@@ -12,6 +12,12 @@ export const STATE_POS = [
   'KY', 'LA', 'MA', 'MD', 'ME', 'MI', 'MN', 'MO', 'MS', 'MT', 'NC', 'ND', 'NE', 'NH', 'NJ', 'NM', 'NV',
   'NY', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV', 'WY',
 ];
+
+/**
+ * States that get a county TopoJSON. Alaska is excluded: it uses House districts (D-035), built in Phase 15.
+ * Every other state and DC is built from the one current Census file.
+ */
+export const TOPO_STATES = STATE_POS.filter((s) => s !== 'AK');
 
 export type UnitKind = 'county' | 'independent_city' | 'planning_region';
 
@@ -56,7 +62,8 @@ async function runZip(zipPath: string, commands: string, outName: string): Promi
 export interface GeoOutputs {
   unitsCsv: string;
   unitsJson: string;
-  txTopo: string;
+  /** County TopoJSON text by state postal code, for TOPO_STATES. */
+  topos: Record<string, string>;
 }
 
 export async function buildGeo(rawRoot: string): Promise<GeoOutputs> {
@@ -84,25 +91,23 @@ export async function buildGeo(rawRoot: string): Promise<GeoOutputs> {
     .sort((a, b) => (a.unit_id < b.unit_id ? -1 : a.unit_id > b.unit_id ? 1 : 0));
 
   // Unprojected, topology-preserving simplification, quantized; geometry id = GEOID.
-  const txTopo = await runZip(
-    zip,
-    `-i in.zip -filter "STATEFP == '48'" -filter-fields GEOID ` +
-      `-simplify visvalingam weighted 15% keep-shapes -rename-layers counties ` +
-      `-o format=topojson quantization=10000 id-field=GEOID out.json`,
-    'out.json',
-  );
+  const fipsOf = new Map<string, string>();
+  for (const u of units) fipsOf.set(u.state_po, u.unit_id.slice(0, 2));
+  const topos: Record<string, string> = {};
+  for (const st of TOPO_STATES) {
+    const text = await runZip(
+      zip,
+      `-i in.zip -filter "STATEFP == '${fipsOf.get(st)}'" -filter-fields GEOID ` +
+        `-simplify visvalingam weighted 15% keep-shapes -rename-layers counties ` +
+        `-o format=topojson quantization=10000 id-field=GEOID out.json`,
+      'out.json',
+    );
+    topos[st] = JSON.stringify(JSON.parse(text)) + '\n';
+  }
 
   return {
     unitsCsv: unitsToCsv(units),
     unitsJson: JSON.stringify(units) + '\n',
-    txTopo: JSON.stringify(JSON.parse(txTopo)) + '\n',
+    topos,
   };
-}
-
-export function writeGeo(root: string, g: GeoOutputs): void {
-  mkdirSync(join(root, 'data/crosswalk'), { recursive: true });
-  mkdirSync(join(root, 'public/data/v1/geo/states'), { recursive: true });
-  writeFileSync(join(root, 'data/crosswalk/units.csv'), g.unitsCsv);
-  writeFileSync(join(root, 'public/data/v1/units.json'), g.unitsJson);
-  writeFileSync(join(root, 'public/data/v1/geo/states/TX.topo.json'), g.txTopo);
 }

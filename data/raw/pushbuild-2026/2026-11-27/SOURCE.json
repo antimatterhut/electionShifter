@@ -1,0 +1,133 @@
+{
+  "source_id": "pushbuild-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T09:32:51.897Z",
+  "method": "scripted",
+  "urls": [
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/ar.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/az.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/co.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/fl.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/ga.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/ia.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/id.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/in.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/la.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/md.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/mn.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/mo.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/nc.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/oh.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/pa.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/sc.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/tx.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/ut.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/va.csv",
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/wa.csv"
+  ],
+  "upstream_commit": "56b4b499507f5b8fce9433640de34a56df4ad619",
+  "license": "CC0 (per upstream repository)",
+  "files": [
+    {
+      "path": "ar.csv",
+      "sha256": "89a8f5f5215208ad5636360a3e1cf7b6781775f26fa5ea83f44a402d48ee75a8",
+      "bytes": 1528137
+    },
+    {
+      "path": "az.csv",
+      "sha256": "c3ce3a0507ef9c2f275a71c5f7de8f2731466864b6cb94ad243b94614b2dc256",
+      "bytes": 544040
+    },
+    {
+      "path": "co.csv",
+      "sha256": "40d04c683ab2db1650d65e28aab8bfdad3152ada01b2d9462fe963abec7e7116",
+      "bytes": 1255771
+    },
+    {
+      "path": "fl.csv",
+      "sha256": "f2ec3a3415a3106b795a5d3d87715e67275e18c0d21b6aca9201b566097e2510",
+      "bytes": 858677
+    },
+    {
+      "path": "ga.csv",
+      "sha256": "8c346276cc7366554f7507537484d37b0f8788f65cd1ce160ce248608e76f61f",
+      "bytes": 1719985
+    },
+    {
+      "path": "ia.csv",
+      "sha256": "f2a60ab1486fba92ba05faf6b982356604f0c065517c1113137d51e1974423c4",
+      "bytes": 1071983
+    },
+    {
+      "path": "id.csv",
+      "sha256": "0345cc3053e845a97c20a952a2d6ae572ff734ddfd058a5aad0ae03808da0457",
+      "bytes": 637607
+    },
+    {
+      "path": "in.csv",
+      "sha256": "65545aaed00f70de88918f12838382264558b4abe573a7dd17b269bdbe6e368d",
+      "bytes": 3313614
+    },
+    {
+      "path": "la.csv",
+      "sha256": "e83a5bc5417cb1be6907a9f295e448bca71986797887dde8216b1a734c09b491",
+      "bytes": 1117744
+    },
+    {
+      "path": "md.csv",
+      "sha256": "61e8757185479d590fe7e691956e2bac7ee3a34dfd8dfa26f51a77b113561c77",
+      "bytes": 461408
+    },
+    {
+      "path": "mn.csv",
+      "sha256": "170f02eebfc6d49afc60d27bbb206cf48371129483a77154e8a0a4d1dcbd27f3",
+      "bytes": 1857133
+    },
+    {
+      "path": "mo.csv",
+      "sha256": "e0aaf926358d7303f0dac05556fe37240574cc491d29c712bd2a68acd3fb835c",
+      "bytes": 329756
+    },
+    {
+      "path": "nc.csv",
+      "sha256": "7a9d873685f794629a0c9901ef604ce33b15a17d92be2949d04f5554967d87e5",
+      "bytes": 1309725
+    },
+    {
+      "path": "oh.csv",
+      "sha256": "8a886bfb7fbd63892b674849f2955099623325e636327976e8e600bc5e4f1dc0",
+      "bytes": 682710
+    },
+    {
+      "path": "pa.csv",
+      "sha256": "9cda59b9fe00d7b1188a80db13dde080963f49b53b3fbe315baa9f7e7a612cfd",
+      "bytes": 75604
+    },
+    {
+      "path": "sc.csv",
+      "sha256": "e81dc6a5771b555111ab038029dd8f5bb8c305713ca27ee8c5cdc8c7c1a1df3d",
+      "bytes": 582626
+    },
+    {
+      "path": "tx.csv",
+      "sha256": "4b5b1071ea251aeaa6ad1433021a9f797c27e9cc5bd5a30a5ecf43418ccb1101",
+      "bytes": 3642509
+    },
+    {
+      "path": "ut.csv",
+      "sha256": "07cbc019c2387cd1c13291e6103344736f480bdc23b5827566441a5b47ea3aa9",
+      "bytes": 403697
+    },
+    {
+      "path": "va.csv",
+      "sha256": "5e8ad0bb0f560aab010bfdb0c3aa80f73db2404189e955f3b9b45760c69a4899",
+      "bytes": 551731
+    },
+    {
+      "path": "wa.csv",
+      "sha256": "4a5acefb81b87e55f78a31163ce0a10791c12cf14ca36ad7f45587bda455b0d7",
+      "bytes": 612060
+    }
+  ],
+  "notes": "Unofficial 2026 general results for AR, AZ, CO, FL, GA, IA, ID, IN, LA, MD, MN, MO, NC, OH, PA, SC, TX, UT, VA, WA, pinned to an upstream commit."
+}

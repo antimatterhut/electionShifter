@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-09 by Phase 10 session
+Last updated: 2026-11-27 by Phase 11 session
 
 ## Phase checklist
 Legend: [ ] todo, [~] in progress, [x] done
@@ -15,7 +15,7 @@ Legend: [ ] todo, [~] in progress, [x] done
 - [x] 8. County groups
 - [x] 9. Shareable URLs
 - [x] 10. PNG export
-- [ ] 11. 2026 full-county states
+- [x] 11. 2026 full-county states
 - [ ] 12. 2024 President and Senate everywhere
 - [ ] 13. 2024 Governor and other statewide offices
 - [ ] 14. Connecticut and New England rollups
@@ -27,9 +27,17 @@ Legend: [ ] todo, [~] in progress, [x] done
 - [ ] 20. v1 audit
 
 ## Next steps
-Start Phase 11 (2026 full-county states) in a new session using KICKOFF_PROMPTS.md.
+Start Phase 12 (2024 President and Senate everywhere) in a new session using KICKOFF_PROMPTS.md. It needs the owner action first (see Waiting on the owner).
 
 ## Last session summary
+- Phase 11 done: 2026 statewide candidate races for the county-reporting states. New raw snapshot `data/raw/pushbuild-2026/2026-11-27` holds 20 state files (Texas plus the 19 Phase 11 states) at the same pinned upstream commit as Texas (56b4b49, results as of 2026-11-06); `tx.csv` is byte-identical to the 2026-11-09 one, so Texas outputs did not change. Geometry: TopoJSON for every state and DC except Alaska (50 files, all under 400 KB). 98 new rows in `race_map.csv`; 418 explicit alias rows; `excluded_rows.csv`, `coverage_notes.csv`; generated `docs/coverage-2026.md`. Result: 124 races in the manifest = 27 Texas (unchanged) + 97 new 2026 races in 17 states; the 98th new mapping (MO) is partial and not emitted. Every emitted 2026 race passes Tier 1 and has all of its state's units.
+- Matrix (docs/coverage-2026.md): ok: AR AZ CO FL GA IA ID IN LA MD MN NC OH PA SC TX VA WA (18); partial: MO (its only statewide candidate race fails Tier 1: Kansas City's separate election board reports 96,991 votes that cannot be assigned to Jackson/Clay/Platte counties without an estimate; those rows are in `excluded_rows.csv`), plus KS MI NJ WI (feed has a few counties only); UT pending (no statewide candidate contest; only amendments and retention questions); statewide_only: AL CA DE NE NM OK SD VT; pending for the rest (AK CT RI later phases, others not in the feed).
+- Virginia has 133 units (95 counties + 38 independent cities); Fairfax, Richmond and Roanoke city and county are separate units with separate results (tested).
+- UI: State picker in the header (page reload to `?state=XX`, own default pair from `defaultPair` in `src/domain/races.ts`); names: "Acadia Parish" in Louisiana, "Fairfax (city)" for independent cities (`src/domain/states.ts`).
+- Pipeline changes: `isWriteIn` now also matches a candidate name containing "write-in" (AZ "Unofficial Write-in", ID "Uncertified write-ins"); blank county rows are skipped; trailing spaces in feed names are trimmed by existing code.
+- Tests: 185 vitest (new `tests/data/states-2026.test.ts` 16 tests, `tests/unit/states.test.ts` 7) and 42 Playwright (new `tests/e2e/states.spec.ts` 5) via full `npm test`. The Tier 1 recheck in `states-2026.test.ts` recomputes sums from the raw CSV without the pipeline. Existing Texas tests were scoped to `state_po === 'TX'` (their assertions are unchanged); `no-names.test.ts` got two bare-word exemptions (WHITE, WASHINGTON: a CSS color and a state name colliding with candidate surnames; full names are still checked).
+- Not done / uncertain: (1) Tier 2 (independent totals) does not exist for any 2026 race; all are unofficial and `pending`. Tier 1 compares the feed with itself and cannot catch a feed that is wrong everywhere. (2) States are only verified by sums, not against official sites. (3) AZ Corporation Commissioner is vote-for-two, so its vote totals are not voters (note in method_note). (4) Races are mapped by contest-name rules I reviewed by eye; contested/uncontested status is not checked (an unopposed race shows "Not comparable" for margin metrics). (5) States with one race (LA, PA, VA) open with that race against itself (margin swing zero everywhere) because there is nothing else to compare until Phase 12. (6) Mobile layout of the new State picker not checked. (7) OH's Senate race is named "Unexpired Term" in the feed so it is `us-senate` seat `special`; Florida's Senate contest is not labeled special in the feed so I did not label it so.
+- Judgment calls: Kansas City excluded rather than allocated (no guessing); partial race = not emitted (per plan); retention questions and ballot measures not mapped; GA Public Service Commission seats, MN/NC/OH/WA court seats included as races; coverage `office` for emitted races is now the race-id remainder (e.g. `us-senate`, `supreme-court-seat-1`) so it is unique per race.
 - Phase 10 done: `src/ui/export.ts` (pure `buildExportSvg`, `wrap`, `exportFileName`; browser `renderPng`, `mountExport`, `mapMarkup`) plus a "Download PNG" button. `legend.ts` now has a pure `legendModel` shared by the on-page legend and the export (behavior unchanged). SVG is 1600x1000 with no external styles; canvas at 2x gives a 3200x2000 PNG. Contains title, color note, status badge (UNOFFICIAL as of date / CERTIFIED), map, legend (bins or gradient, direction, who-is-green text, Missing), races compared, sources with status and as-of dates, status line and full share link. Blocked (not comparable) views show the message instead of a legend.
 - Tests: 161 vitest (9 new in `tests/unit/export.test.ts`: content, no external refs, certified badge, escaping, bins, gradient, blocked, wrap, filename) and 37 Playwright (2 new in `tests/e2e/export.spec.ts`: real download, filename, PNG IHDR 3200x2000, pixel sampling of map/legend/header/badge/footer, map colors match the on-page fills, empty region stays blank) via full `npm test`. I also viewed one exported PNG by eye; layout is clean.
 - Not tested: text content inside the PNG is proven on the SVG string, not by OCR of the PNG; browsers other than Chromium; very long group-laden URLs (wrapped at 190 chars, not visually checked); long titles wrap to two lines (not visually checked). Export always includes the head-to-head matchup only via the legend, not the matchup panel. Group-selected counties keep their black outline in the PNG.
@@ -59,6 +67,7 @@ Start Phase 11 (2026 full-county states) in a new session using KICKOFF_PROMPTS.
 - Deploy result (Phase 8): Actions run for dcd078c concluded success (full npm test incl. Playwright ran in CI); live URL returns 200.
 
 ## Waiting on the owner
+- Phase 12 prerequisite: download `countypres_2000-2024.tab` and the md file from doi:10.7910/DVN/VOQCHQ into `data/inbox/`.
 - Download MEDSL county presidential file (Phase 12).
 
 ## Known issues
@@ -66,3 +75,6 @@ Start Phase 11 (2026 full-county states) in a new session using KICKOFF_PROMPTS.
 - Actions warnings: Node 20 action deprecation (checkout/setup-node/upload-pages-artifact run on Node 24 anyway); ubuntu-latest migrates to Ubuntu 26 from 2026-10-19. Not blocking.
 
 ## Blocked / needs architect
+- Oklahoma: the feed has `ok.csv` with statewide totals only, and Oklahoma is not in the Phase 16 or 17 scope lists in MASTER_PLAN.md. Marked `statewide_only` in the coverage matrix; please assign it to a phase.
+- Missouri: Kansas City reports separately from Jackson, Clay and Platte counties. A county map of Missouri needs an allocation decision or a different source (state canvass by jurisdiction). Currently `partial`, not emitted.
+- Single-race states open a race against itself; the architect may want a different default once 2024 data arrives (Phase 12).
