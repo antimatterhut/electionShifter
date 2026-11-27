@@ -6,7 +6,7 @@ export const PUSHBUILD_REPO = 'pushbuild/us-2026-election-results';
 export const PUSHBUILD_PINNED_SHA = '56b4b499507f5b8fce9433640de34a56df4ad619';
 /** States whose feed files are pinned: Texas (Phase 4) plus the Phase 11 county-reporting states. */
 export const PUSHBUILD_STATES = [
-  'AR', 'AZ', 'CO', 'FL', 'GA', 'IA', 'ID', 'IN', 'LA', 'MD', 'MN', 'MO', 'NC', 'OH', 'PA', 'SC', 'TX', 'UT', 'VA', 'WA',
+  'AR', 'AZ', 'CO', 'CT', 'FL', 'GA', 'IA', 'ID', 'IN', 'LA', 'MD', 'MN', 'MO', 'NC', 'OH', 'PA', 'RI', 'SC', 'TX', 'UT', 'VA', 'WA',
 ];
 
 export async function fetchPushbuild(

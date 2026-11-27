@@ -47,10 +47,17 @@ const pres = csv<Record<string, string>>(`${COUNTYPRES}/countypres_2000-2024.tab
 }).filter((r) => r.year === '2024');
 const senateCounty = csv<Record<string, string>>(`${MEDSL}/2024-senate-county.csv`);
 
-/** Counties of the raw file that are documented as outside the 2024 map (CT, AK) or that cannot be units. */
-const LATER_PHASE = new Set(['AK', 'CT']);
-const PRES_PARTIAL = ['ME', 'MO', 'RI'];
-const SENATE_PARTIAL = ['ME', 'MS', 'RI', 'VA'];
+/** Counties of the raw file that are documented as outside the 2024 map (AK) or that cannot be units. */
+const LATER_PHASE = new Set(['AK']);
+/**
+ * Phase 14 moved Connecticut and Rhode Island to the town files (source `medsl-2024-town`, tests/data/new-england.test.ts):
+ * CT is rolled up to planning regions and RI keeps its federal-precinct ballots in unit 44999, so RI is no longer partial.
+ * These tests read the county files, so they cover the races built from them.
+ */
+const TOWN_STATES = ['CT', 'RI'];
+const fromCountyFiles = (m: Meta) => !m.source_ids.includes('medsl-2024-town');
+const PRES_PARTIAL = ['ME', 'MO'];
+const SENATE_PARTIAL = ['ME', 'MS', 'VA'];
 
 /** Independent re-implementation of the mode rule, straight from the raw rows. */
 function rawCounty(st: string, group: 'DEMOCRAT' | 'REPUBLICAN'): Map<string, number> {
@@ -88,7 +95,7 @@ describe('2024 raw snapshots', () => {
 });
 
 describe('2024 President: no county is dropped by mode handling', () => {
-  const presMeta = races24.filter((r) => r.office === 'president');
+  const presMeta = races24.filter((r) => r.office === 'president' && fromCountyFiles(r));
 
   it('the raw file really has counties with no TOTAL row (the trap this phase guards against)', () => {
     const noTotal = new Set<string>();
@@ -192,7 +199,7 @@ describe('2024 coverage and Tier 2', () => {
     const all = new Set(units.map((u) => u.state_po));
     const missing = [...all].filter((s) => !emitted.has(s)).sort();
     expect(missing).toEqual([...LATER_PHASE, ...PRES_PARTIAL].sort());
-    expect(emitted.size).toBe(46);
+    expect(emitted.size).toBe(48);
     for (const s of LATER_PHASE) {
       expect(manifest.coverage.find((c) => c.year === 2024 && c.state_po === s && c.office === 'all')!.state).toBe('pending');
     }
@@ -202,7 +209,8 @@ describe('2024 coverage and Tier 2', () => {
     const raw = new Set(senateCounty.map((r) => `${r.state_po}|${r.special}`));
     const want = [...raw].filter((k) => !LATER_PHASE.has(k.split('|')[0]!) && !k.startsWith('TX|')).map((k) => k.split('|')[0]!);
     const emitted = races24.filter((r) => r.office === 'us-senate').map((r) => r.state_po);
-    expect([...new Set(want.filter((s) => !SENATE_PARTIAL.includes(s)))].sort()).toEqual([...new Set(emitted)].sort());
+    // Connecticut and Rhode Island come from the town files; Connecticut is not in the Senate county file at all.
+    expect([...new Set([...want.filter((s) => !SENATE_PARTIAL.includes(s)), ...TOWN_STATES])].sort()).toEqual([...new Set(emitted)].sort());
     expect(emitted.filter((s) => s === 'NE')).toHaveLength(2);
     expect(byId('2024-NE-us-senate-special-gen')!.seat).toBe('special');
     expect(byId('2024-TX-us-senate-gen')).toBeDefined();
@@ -289,14 +297,16 @@ describe('Texas, Connecticut and the cross-check report', () => {
     expect(doc).toContain('## Texas: MEDSL county file vs Texas Legislative Council');
   });
 
-  it('Connecticut: the file has 8 old counties, none is a unit, none is emitted, and the report says so', () => {
+  it('Connecticut: the county file has 8 old counties, none is a unit or used; the races come from the town file', () => {
     const ct = pres.filter((r) => r.state_po === 'CT');
     const fips = new Set(ct.map((r) => r.county_fips!.padStart(5, '0')));
     expect(fips.size).toBe(8);
     const ids = new Set(units.map((u) => u.unit_id));
     for (const f of fips) expect(ids.has(f), f).toBe(false);
-    expect(manifest.races.filter((r) => r.year === 2024 && r.state_po === 'CT')).toEqual([]);
-    expect(doc).toMatch(/CT \(pending\): MEDSL reports Connecticut by the 8 old counties/);
+    const ctRaces = manifest.races.filter((r) => r.year === 2024 && r.state_po === 'CT' && FEDERAL.has(r.office));
+    expect(ctRaces.map((r) => r.race_id).sort()).toEqual(['2024-CT-president-gen', '2024-CT-us-senate-gen']);
+    for (const r of ctRaces) expect(r.source_ids).toEqual(['medsl-2024-town']);
+    expect(doc).not.toMatch(/CT \(pending\)/);
   });
 
   it('the report exists, lists every attempted race and every emitted President state against tonmcg', () => {

@@ -8,6 +8,8 @@ import { coverageMarkdown, officeOfRace, sortCoverage, statewideOfficesMarkdown,
 import { loadCrosswalk } from './crosswalk.ts';
 import { MEDSL_COUNTYPRES_SOURCE_ID, MEDSL_PINNED_SHA, MEDSL_SOURCE_ID, MEDSL_REPO, TONMCG_FILE, TONMCG_SOURCE_ID } from './fetch/medsl.ts';
 import { MEDSL_PRECINCT_SOURCE_ID } from './fetch/medsl-precinct.ts';
+import { MEDSL_TOWN_SOURCE_ID } from './fetch/medsl-town.ts';
+import { CENSUS_CT_SOURCE_ID } from './fetch/census.ts';
 import { buildGeo, GEO_VERSION } from './geo.ts';
 import { sha256, verifySnapshot } from './lib/hash.ts';
 import { latestSnapshot } from './lib/snapshot.ts';
@@ -15,6 +17,7 @@ import { buildRace } from './normalize.ts';
 import { medslReference, REFERENCE_COLUMNS } from './sources/medsl.ts';
 import { medslCountyAdapter } from './sources/medsl-county.ts';
 import { medslPrecinctAdapter, STATEWIDE_OFFICES } from './sources/medsl-precinct.ts';
+import { medslTownAdapter } from './sources/medsl-town.ts';
 import { medslSenateAdapter } from './sources/medsl-senate.ts';
 import { pushbuildAdapter } from './sources/pushbuild.ts';
 import { tlcAdapter } from './sources/tlc.ts';
@@ -91,7 +94,8 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   out.set(`${V1}/units.json`, geo.unitsJson);
   for (const [st, text] of Object.entries(geo.topos)) out.set(`${V1}/geo/states/${st}.topo.json`, text);
 
-  const xw = loadCrosswalk(root, geo.unitsCsv);
+  out.set('data/crosswalk/ct_town_to_region.csv', geo.ctTownCsv);
+  const xw = loadCrosswalk(root, geo.unitsCsv, geo.ctTownCsv);
   const mapPath = join(root, 'data/overrides/race_map.csv');
   const map = readCsv<RaceMapRow>(mapPath);
   const refs = readCsv<ReferenceRow>(referencePath(root));
@@ -108,6 +112,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     `unit_gaps.csv:${sha256(readFileSync(gapsPath))}`,
     `excluded_rows.csv:${sha256(readFileSync(join(root, 'data/overrides/excluded_rows.csv')))}`,
     `census:${sha256(readFileSync(join(snapshotFor(root, 'census-cb'), 'SOURCE.json')))}`,
+    `census-ct:${sha256(readFileSync(join(snapshotFor(root, CENSUS_CT_SOURCE_ID), 'SOURCE.json')))}`,
   ];
   const seenSnapshots = new Set<string>();
 
@@ -130,23 +135,29 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
         precinctText.text = gunzipSync(readFileSync(textPath)).toString('utf8');
       }
       text = precinctText.text;
-    } else text = readFileSync(textPath, 'utf8');
+    } else if (m.source_file.endsWith('.gz')) text = gunzipSync(readFileSync(textPath)).toString('utf8');
+    else text = readFileSync(textPath, 'utf8');
     let res: AdapterResult;
     if (m.source_id.startsWith('pushbuild')) res = pushbuildAdapter(text, [m], xw);
     else if (m.source_id.startsWith('tlc')) res = tlcAdapter(text, m, xw);
     else if (m.source_id === MEDSL_COUNTYPRES_SOURCE_ID) res = medslCountyAdapter(text, m, xw);
     else if (m.source_id === MEDSL_SOURCE_ID) res = medslSenateAdapter(text, m, xw);
     else if (isPrecinct) res = medslPrecinctAdapter(text, m, xw);
+    else if (m.source_id === MEDSL_TOWN_SOURCE_ID) res = medslTownAdapter(text, m, xw);
     else throw new Error(`No adapter for source ${m.source_id}`);
 
-    const units = xw.stateUnits(m.state_po);
+    // An unallocated unit (votes tied to no county) is part of a race only when the source reports votes there.
+    // Rhode Island's federal precinct has ballots for federal offices only, so the state offices have no such unit.
+    const unallocated = new Set(xw.units.filter((u) => u.kind === 'unallocated').map((u) => u.unit_id));
+    const reported = new Set(res.rows.map((r) => r.unit_id));
+    const units = xw.stateUnits(m.state_po).filter((u) => !unallocated.has(u) || reported.has(u));
     const race: RaceFile = buildRace(m.race_id, units, res.rows);
     // A unit listed in unit_gaps.csv has no row of its own in this source (its votes are reported inside
     // another unit). It stays null in the emitted race; every other unit must be complete.
     const gaps = new Set(unitGaps.filter((g) => g.source_id === m.source_id && g.state_po === m.state_po).map((g) => g.unit_id));
     const checked: RaceFile = gaps.size === 0 ? race : buildRace(m.race_id, units.filter((u) => !gaps.has(u)), res.rows);
     for (const g of gaps) if (res.rows.some((r) => r.unit_id === g)) throw new Error(`${m.race_id}: unit ${g} is declared a gap but has rows`);
-    const isMedsl = m.source_id === MEDSL_COUNTYPRES_SOURCE_ID || m.source_id === MEDSL_SOURCE_ID;
+    const isMedsl = m.source_id === MEDSL_COUNTYPRES_SOURCE_ID || m.source_id === MEDSL_SOURCE_ID || m.source_id === MEDSL_TOWN_SOURCE_ID;
 
     // A race that fails validation because of rows that cannot be assigned to a unit is "partial":
     // recorded in the coverage matrix, never emitted. This applies to unofficial feed races (Tier 1) and
@@ -251,7 +262,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   };
   out.set(`${V1}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
   const unitCounts = new Map<string, number>();
-  for (const u of xw.units) unitCounts.set(u.state_po, (unitCounts.get(u.state_po) ?? 0) + 1);
+  for (const u of xw.units.filter((x) => x.kind !== 'unallocated')) unitCounts.set(u.state_po, (unitCounts.get(u.state_po) ?? 0) + 1);
   const tonDir = snapshotFor(root, TONMCG_SOURCE_ID);
   hashInputs.push(`${TONMCG_SOURCE_ID}:${sha256(readFileSync(join(tonDir, 'SOURCE.json')))}`);
   const txMedsl = medslTexas(root, xw, map);

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "fd45606b67f545c01b40fc1b95fc7e9cdbce8a37bec65fd5da64f56a206576bf",
+  "build_hash": "2a800f4ab4731a9eed673e7a6166c76cb5c2fca49dc078c8df8f201db9b5c7f3",
   "races": [
     {
       "race_id": "2024-AL-president-gen",
@@ -231,6 +231,58 @@
       "has_dem": true,
       "has_rep": true,
       "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-CT-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "CT",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-04-28",
+      "source_ids": [
+        "medsl-2024-town"
+      ],
+      "source_label": "MEDSL 2024 town-level precinct results (2024-elections-official, individual_states)",
+      "file": "races/2024/CT/2024-CT-president-gen.json",
+      "unit_count": 9,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Summed from MEDSL town-level precinct rows. Each of the 169 towns is assigned to its planning region (Census 2025 crosswalk). Other candidates and write-ins are shown together as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-CT-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "CT",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-04-28",
+      "source_ids": [
+        "medsl-2024-town"
+      ],
+      "source_label": "MEDSL 2024 town-level precinct results (2024-elections-official, individual_states)",
+      "file": "races/2024/CT/2024-CT-us-senate-gen.json",
+      "unit_count": 9,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Summed from MEDSL town-level precinct rows. Each of the 169 towns is assigned to its planning region (Census 2025 crosswalk). Other candidates and write-ins are shown together as other votes.",
       "validation": {
         "tier1": "na",
         "tier2": "pass",
@@ -2188,6 +2240,58 @@
       }
     },
     {
+      "race_id": "2024-RI-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "RI",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-04-28",
+      "source_ids": [
+        "medsl-2024-town"
+      ],
+      "source_label": "MEDSL 2024 town-level precinct results (2024-elections-official, individual_states)",
+      "file": "races/2024/RI/2024-RI-president-gen.json",
+      "unit_count": 6,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Summed from MEDSL town-level precinct rows; each town is assigned to its county. Votes cast in the federal precinct belong to no county and are shown in the unit 'Not assigned to a county'. Other candidates and write-ins are shown together as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-RI-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "RI",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-04-28",
+      "source_ids": [
+        "medsl-2024-town"
+      ],
+      "source_label": "MEDSL 2024 town-level precinct results (2024-elections-official, individual_states)",
+      "file": "races/2024/RI/2024-RI-us-senate-gen.json",
+      "unit_count": 6,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Summed from MEDSL town-level precinct rows; each town is assigned to its county. Votes cast in the federal precinct belong to no county and are shown in the unit 'Not assigned to a county'. Other candidates and write-ins are shown together as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2024-SC-president-gen",
       "year": 2024,
       "election_date": "2024-11-05",
@@ -4060,6 +4164,136 @@
       }
     },
     {
+      "race_id": "2026-CT-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CT",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Connecticut Secretary of the State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CT/2026-CT-attorney-general-gen.json",
+      "unit_count": 9,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its planning region. A candidate on more than one party line (for example Democratic and Working Families) is one candidate with the lines added together.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CT-comptroller-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CT",
+      "office": "comptroller",
+      "office_label": "Comptroller",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Connecticut Secretary of the State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CT/2026-CT-comptroller-gen.json",
+      "unit_count": 9,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its planning region. A candidate on more than one party line (for example Democratic and Working Families) is one candidate with the lines added together.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CT-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CT",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Connecticut Secretary of the State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CT/2026-CT-governor-gen.json",
+      "unit_count": 9,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its planning region. A candidate on more than one party line (for example Democratic and Working Families) is one candidate with the lines added together.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CT-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CT",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Connecticut Secretary of the State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CT/2026-CT-secretary-of-state-gen.json",
+      "unit_count": 9,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its planning region. A candidate on more than one party line (for example Democratic and Working Families) is one candidate with the lines added together.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CT-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CT",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Connecticut Secretary of the State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/CT/2026-CT-treasurer-gen.json",
+      "unit_count": 9,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its planning region. A candidate on more than one party line (for example Democratic and Working Families) is one candidate with the lines added together.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-FL-agriculture-commissioner-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -5698,6 +5932,162 @@
       }
     },
     {
+      "race_id": "2026-RI-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "RI",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Rhode Island Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/RI/2026-RI-attorney-general-gen.json",
+      "unit_count": 5,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its county. Ballots cast in the federal precinct belong to no county and are shown in the unit 'Not assigned to a county'.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-RI-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "RI",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Rhode Island Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/RI/2026-RI-governor-gen.json",
+      "unit_count": 5,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its county. Ballots cast in the federal precinct belong to no county and are shown in the unit 'Not assigned to a county'.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-RI-lt-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "RI",
+      "office": "lt-governor",
+      "office_label": "Lieutenant Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Rhode Island Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/RI/2026-RI-lt-governor-gen.json",
+      "unit_count": 5,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its county. Ballots cast in the federal precinct belong to no county and are shown in the unit 'Not assigned to a county'.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-RI-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "RI",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Rhode Island Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/RI/2026-RI-secretary-of-state-gen.json",
+      "unit_count": 5,
+      "has_dem": true,
+      "has_rep": false,
+      "method_note": "Reported by town; each town is added to its county. Ballots cast in the federal precinct belong to no county and are shown in the unit 'Not assigned to a county'.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-RI-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "RI",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Rhode Island Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/RI/2026-RI-treasurer-gen.json",
+      "unit_count": 5,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its county. Ballots cast in the federal precinct belong to no county and are shown in the unit 'Not assigned to a county'.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-RI-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "RI",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Rhode Island Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/RI/2026-RI-us-senate-gen.json",
+      "unit_count": 6,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Reported by town; each town is added to its county. Ballots cast in the federal precinct belong to no county and are shown in the unit 'Not assigned to a county'.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-SC-agriculture-commissioner-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -6611,9 +7001,16 @@
     {
       "year": 2024,
       "state_po": "CT",
-      "office": "all",
-      "state": "pending",
-      "note": "MEDSL reports Connecticut by the 8 old counties, which are not the 9 planning regions that are the map's units. Excluded until Phase 14."
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "CT",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2024,
@@ -7256,15 +7653,15 @@
       "year": 2024,
       "state_po": "RI",
       "office": "president",
-      "state": "partial",
-      "note": "Not emitted: Tier 2 2024-RI-president-gen FAILED: KAMALA D HARRIS: got 283750, expected 285156 (diff 1406, 0.4931%) DONALD J TRUMP: got 214291, expected 214406 (diff 115, 0.0536%)"
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2024,
       "state_po": "RI",
       "office": "us-senate",
-      "state": "partial",
-      "note": "Not emitted: Tier 2 2024-RI-us-senate-gen FAILED: SHELDON WHITEHOUSE: got 293309, expected 294665 (diff 1356, 0.4602%) PATRICIA MORGAN: got 195927, expected 196039 (diff 112, 0.0571%)"
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2024,
@@ -7801,9 +8198,37 @@
     {
       "year": 2026,
       "state_po": "CT",
-      "office": "all",
-      "state": "pending",
-      "note": "Feed has town rows. Needs the planning-region rollup from Phase 14."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CT",
+      "office": "comptroller",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CT",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CT",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CT",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -8403,9 +8828,44 @@
     {
       "year": 2026,
       "state_po": "RI",
-      "office": "all",
-      "state": "pending",
-      "note": "Feed has town rows. Needs a town rollup; planned for Phase 14."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "RI",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "RI",
+      "office": "lt-governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "RI",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "RI",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "RI",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,

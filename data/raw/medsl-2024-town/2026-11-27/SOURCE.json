@@ -1,0 +1,25 @@
+{
+  "source_id": "medsl-2024-town",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T14:03:28.033Z",
+  "method": "scripted",
+  "urls": [
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ct24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ri24.zip"
+  ],
+  "upstream_commit": "df531089c78e6d0098db1a6bfb3849a066a06995",
+  "license": "Repository has no license file. Used with citation (MASTER_PLAN §9 item 6, resolved by the owner); owner to ask MEDSL if redistribution is a concern.",
+  "files": [
+    {
+      "path": "ct.csv.gz",
+      "sha256": "fe0e97fc64fdcde171ed764ddcd2dc808f884490cbcf76ed16d94ef3caf87d5c",
+      "bytes": 582441
+    },
+    {
+      "path": "ri.csv.gz",
+      "sha256": "6c24edaf4ed924873f07704066d8ac29dfdd759c94f73eba2512ac755b558f65",
+      "bytes": 137363
+    }
+  ],
+  "notes": "MEDSL 2024 precinct results (town level) for CT, RI: President and U.S. Senate, general election only. Each file is a row subset of the state's upstream csv, gzip-compressed. Upstream zips: {\"CT\":{\"sha256\":\"e997c5e0b734e334625814871d464fb70d93a3d9720f295e06c8f124c0b508da\",\"bytes\":1207731,\"rows\":81788},\"RI\":{\"sha256\":\"351b15dc031b83626e16b1d63f2b93fd47cb997018c1541dcdff9a6c9a97ef1e\",\"bytes\":705441,\"rows\":21400}}"
+}

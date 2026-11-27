@@ -1,0 +1,19 @@
+{
+  "source_id": "census-cb-ct-cousub",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T14:00:21.075Z",
+  "method": "scripted",
+  "urls": [
+    "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_09_cousub_500k.zip"
+  ],
+  "upstream_commit": null,
+  "license": "Public domain (U.S. Census Bureau work); not confirmed in writing",
+  "files": [
+    {
+      "path": "cb_2025_09_cousub_500k.zip",
+      "sha256": "750845ad8c9a108a16042d1c3ab4c78027ca2055d338d1d93b3a27c563d50d10",
+      "bytes": 128780
+    }
+  ],
+  "notes": "Cartographic boundary county subdivision file for Connecticut, 1:500,000, vintage 2025. COUNTYFP is the planning region."
+}

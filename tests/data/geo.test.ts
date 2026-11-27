@@ -18,7 +18,8 @@ describe('unit registry', () => {
     expect(new Set(units.map((u) => u.unit_id)).size).toBe(units.length);
     for (const u of units) {
       expect(u.unit_id).toMatch(/^\d{5}$/);
-      expect(u.geo_key).toBe(u.unit_id);
+      // A unit that holds votes tied to no county has no geometry, hence no geo key (MASTER_PLAN §3.3).
+      expect(u.geo_key).toBe(u.kind === 'unallocated' ? '' : u.unit_id);
     }
   });
 

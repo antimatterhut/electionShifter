@@ -10,6 +10,16 @@ export function parseVotes(v: string, context: string): number | null {
   return Number(s);
 }
 
+/**
+ * Only Rhode Island's feed writes the party after the name (`Name (DEM)`, `Name (Ind)`). The tag repeats the party column, so it is
+ * removed when it equals that column; any other parenthesis is part of the name and stays.
+ */
+export function candidateName(statePo: string, candidate: string, party: string): string {
+  if (statePo !== 'RI') return candidate; // other states' feeds use parentheses for running mates and keep them in the name
+  const m = /^(.*\S)\s+\(([^()]*)\)$/.exec(candidate.trim());
+  return m !== null && m[2]!.trim().toUpperCase() === party.trim().toUpperCase() ? m[1]! : candidate;
+}
+
 /** Pushbuild feed rows for the contests listed in race_map. State rows become `statewide`. */
 export function pushbuildAdapter(csvText: string, map: RaceMapRow[], xw: Crosswalk): AdapterResult {
   const src = parse(csvText, { columns: true, skip_empty_lines: true }) as Record<string, string>[];
@@ -22,13 +32,13 @@ export function pushbuildAdapter(csvText: string, map: RaceMapRow[], xw: Crosswa
     const ctx = `${r.state} ${r.contest} ${r.county} ${r.candidate}`;
     const votes = parseVotes(r.votes!, ctx);
     if (r.level === 'state') {
-      statewide.push({ race_id: m.race_id, unit_id: STATEWIDE_UNIT, candidate: r.candidate!, party: r.party!, votes });
+      statewide.push({ race_id: m.race_id, unit_id: STATEWIDE_UNIT, candidate: candidateName(m.state_po, r.candidate!, r.party!), party: r.party!, votes });
     } else if (r.level === 'county') {
       // The feed has some county rows with no county label (statewide subtotals); they are not units.
       if (r.county!.trim() === '') continue;
       if (xw.isExcluded(m.source_id, m.state_po, r.county!)) continue;
       const unit_id = xw.resolve(m.source_id, m.state_po, r.county!);
-      rows.push({ race_id: m.race_id, unit_id, candidate: r.candidate!, party: r.party!, votes });
+      rows.push({ race_id: m.race_id, unit_id, candidate: candidateName(m.state_po, r.candidate!, r.party!), party: r.party!, votes });
     } else {
       throw new Error(`Unexpected level "${r.level}" at ${ctx}`);
     }

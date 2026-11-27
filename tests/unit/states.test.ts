@@ -38,6 +38,8 @@ describe('state names and unit wording', () => {
     expect(unitTitle('Acadia', 'county', 'LA')).toBe('Acadia Parish');
     expect(unitTitle('Fairfax', 'independent_city', 'VA')).toBe('Fairfax (city)');
     expect(unitTitle('Fairfax', 'county', 'VA')).toBe('Fairfax County');
+    expect(unitTitle('Capitol', 'planning_region', 'CT')).toBe('Capitol Planning Region');
+    expect(unitTitle('Not assigned to a county', 'unallocated', 'RI')).toBe('Not assigned to a county');
     expect(unitLabel('Fairfax', 'independent_city')).toBe('Fairfax (city)');
     expect(unitLabel('Fairfax', 'county')).toBe('Fairfax');
   });

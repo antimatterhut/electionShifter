@@ -21,7 +21,7 @@ value is null, never 0, and a race with any null county is not emitted; it is li
 | AZ | none | corporation-commissioner |  |
 | CA | none | none | No statewide executive office found in the MEDSL file for 2024. |
 | CO | none | none | No statewide executive office found in the MEDSL file for 2024. |
-| CT | none | none | MEDSL reports Connecticut by the 8 old counties, which are not the 9 planning regions that are the map's units. Excluded until Phase 14. |
+| CT | none | none | No statewide executive office found in the MEDSL file for 2024. |
 | DC | none | none | No statewide executive office found in the MEDSL file for 2024. |
 | DE | Governor, Insurance Commissioner, Lieutenant Governor | none |  |
 | FL | none | none | No statewide executive office found in the MEDSL file for 2024. |

@@ -18,6 +18,8 @@ look and is never used as data. Tolerances are MASTER_PLAN §6; none were widene
 | 2024-CA-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-CA-us-senate-gen | unofficial | yes | pass | 0.0000 | 0 |  |
 | 2024-CO-president-gen | certified | yes | pass | 0.0000 | 0 |  |
+| 2024-CT-president-gen | certified | yes | pass | 0.0000 | 0 |  |
+| 2024-CT-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-DC-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-DE-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-DE-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
@@ -71,8 +73,8 @@ look and is never used as data. Tolerances are MASTER_PLAN §6; none were widene
 | 2024-OR-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-PA-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-PA-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
-| 2024-RI-president-gen | certified | no | fail | 0.0000 | 0 | Tier 2 2024-RI-president-gen FAILED: KAMALA D HARRIS: got 283750, expected 285156 (diff 1406, 0.4931%) DONALD J TRUMP: got 214291, expected 214406 (diff 115, 0.0536%) |
-| 2024-RI-us-senate-gen | certified | no | fail | 0.0000 | 0 | Tier 2 2024-RI-us-senate-gen FAILED: SHELDON WHITEHOUSE: got 293309, expected 294665 (diff 1356, 0.4602%) PATRICIA MORGAN: got 195927, expected 196039 (diff 112, 0.0571%) |
+| 2024-RI-president-gen | certified | yes | pass | 0.0000 | 0 |  |
+| 2024-RI-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-SC-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-SD-president-gen | unofficial | yes | pass | 0.0000 | 0 |  |
 | 2024-TN-president-gen | certified | yes | pass | 0.0000 | 0 |  |
@@ -92,7 +94,7 @@ look and is never used as data. Tolerances are MASTER_PLAN §6; none were widene
 | 2024-WY-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-WY-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
 
-80 MEDSL races attempted (Texas uses the Texas Legislative Council instead); 73 emitted; 7 not emitted (listed above with the reason).
+82 MEDSL races attempted (Texas uses the Texas Legislative Council instead); 77 emitted; 5 not emitted (listed above with the reason).
 
 "Derived zeros" counts county cells where the source has no number for a candidate and the other candidates
 already add up to the county's own total, so the cell is 0. A blank that does not reconcile stays null and
@@ -110,6 +112,7 @@ differs when either party differs by more than max(50 votes, 0.1%).
 | AZ | 15 | 0 | 1,582,860 | 1,582,860 | 0.0000 | 1,770,242 | 1,770,242 | 0.0000 |
 | CA | 58 | 0 | 9,276,179 | 9,276,179 | 0.0000 | 6,081,697 | 6,081,697 | 0.0000 |
 | CO | 64 | 0 | 1,728,159 | 1,728,159 | 0.0000 | 1,377,441 | 1,377,441 | 0.0000 |
+| CT | 9 | 0 | 992,053 | 992,053 | 0.0000 | 736,918 | 736,918 | 0.0000 |
 | DC | 1 | 1 | 294,185 | 36,882 | 697.6384 | 21,076 | 2,056 | 925.0973 |
 | DE | 3 | 0 | 289,758 | 289,758 | 0.0000 | 214,351 | 214,351 | 0.0000 |
 | FL | 67 | 0 | 4,683,038 | 4,683,038 | 0.0000 | 6,110,125 | 6,110,125 | 0.0000 |
@@ -196,10 +199,8 @@ Counties differing by more than max(50 votes, 0.1%): 1 of 254. Largest single co
 ## Geography left out of 2024
 
 - AK (pending): MEDSL reports Alaska by 40 state house districts, not boroughs. Alaska is built in Phase 15.
-- CT (pending): MEDSL reports Connecticut by the 8 old counties, which are not the 9 planning regions that are the map's units. Excluded until Phase 14.
 - medsl-countypres MO "KANSAS CITY": Kansas City's separate election board reports its own results. They cover parts of Jackson, Clay and Platte counties and cannot be assigned to a county without an allocation estimate, so they are left out of every county unit. The race fails Tier 2 and is marked partial.
 - medsl-2024 MO "KANSAS CITY": Kansas City's separate election board reports its own results. They cover parts of Jackson, Clay and Platte counties and cannot be assigned to a county without an allocation estimate, so they are left out of every county unit. The race fails Tier 2 and is marked partial.
 - medsl-2024 ME "STATEWIDE UOCAVA": Overseas and military ballots are reported statewide and are not tied to a county, so they are left out of every county unit. The race is marked partial if that makes it fail Tier 2.
-- medsl-2024 RI "FEDERAL PRECINCT": Votes cast in a federal precinct are not tied to a county, so they are left out of every county unit. The race is marked partial if that makes it fail Tier 2.
 - medsl-countypres HI unit 15005: Kalawao County (population about 80) is not a row in this source; its votes are reported inside Maui County. The unit stays blank (not zero) in the emitted race.
 - medsl-2024 HI unit 15005: Kalawao County (population about 80) is not a row in this source; its votes are reported inside Maui County. The unit stays blank (not zero) in the emitted race.

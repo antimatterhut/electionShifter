@@ -24,8 +24,13 @@ export function unitLabel(name: string, kind: string): string {
   return kind === 'independent_city' ? `${name} (city)` : name;
 }
 
-/** Heading for one unit: "Collin County", "Acadia Parish", "Fairfax (city)". */
+/**
+ * Heading for one unit: "Collin County", "Acadia Parish", "Fairfax (city)", "Capitol Planning Region". The unit that
+ * holds votes tied to no county keeps its own name.
+ */
 export function unitTitle(name: string, kind: string, statePo: string): string {
   if (kind === 'independent_city') return unitLabel(name, kind);
+  if (kind === 'planning_region') return `${name} Planning Region`;
+  if (kind === 'unallocated') return name;
   return `${name} ${statePo === 'LA' ? 'Parish' : 'County'}`;
 }

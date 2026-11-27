@@ -87,7 +87,14 @@ export class Crosswalk {
   }
 }
 
-export function loadCrosswalk(root: string, unitsCsv: string): Crosswalk {
+/**
+ * Sources that report Connecticut by town. Their town labels resolve through ct_town_to_region.csv. It is not a
+ * generic alias, because MEDSL's county file names the 8 old counties with words that are also town names (Fairfield).
+ */
+export const CT_TOWN_SOURCES = ['pushbuild-2026', 'medsl-2024-town'];
+
+/** `ctTownCsv` is the freshly built table (the build passes it); otherwise the committed file is read. */
+export function loadCrosswalk(root: string, unitsCsv: string, ctTownCsv?: string): Crosswalk {
   const units = parse(unitsCsv, { columns: true, skip_empty_lines: true }) as Unit[];
   const aliases = parse(readFileSync(join(root, 'data/crosswalk/aliases.csv'), 'utf8'), {
     columns: true,
@@ -97,5 +104,7 @@ export function loadCrosswalk(root: string, unitsCsv: string): Crosswalk {
     columns: true,
     skip_empty_lines: true,
   }) as Exclusion[];
+  const towns = parse(ctTownCsv ?? readFileSync(join(root, 'data/crosswalk/ct_town_to_region.csv'), 'utf8'), { columns: true, skip_empty_lines: true }) as { town: string; unit_id: string }[];
+  for (const t of towns) for (const source_id of CT_TOWN_SOURCES) aliases.push({ source_id, state_po: 'CT', source_label: t.town, unit_id: t.unit_id });
   return new Crosswalk(units, aliases, exclusions);
 }

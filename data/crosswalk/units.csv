@@ -2317,6 +2317,7 @@ unit_id,state_po,name,kind,geo_key,valid_from,valid_to
 44005,RI,Newport,county,44005,2025c,
 44007,RI,Providence,county,44007,2025c,
 44009,RI,Washington,county,44009,2025c,
+44999,RI,Not assigned to a county,unallocated,,2025c,
 45001,SC,Abbeville,county,45001,2025c,
 45003,SC,Aiken,county,45003,2025c,
 45005,SC,Allendale,county,45005,2025c,

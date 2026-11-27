@@ -73,7 +73,8 @@ describe('registry and geometry', () => {
       expect(existsSync(join(root, p)), st).toBe(true);
       const topo = JSON.parse(read(p));
       const ids: string[] = topo.objects.counties.geometries.map((g: { id: string }) => g.id).sort();
-      expect(ids, st).toEqual(units.filter((u) => u.state_po === st).map((u) => u.unit_id).sort());
+      // Units that hold votes tied to no county (Rhode Island 44999) have no geometry.
+      expect(ids, st).toEqual(units.filter((u) => u.state_po === st && u.kind !== 'unallocated').map((u) => u.unit_id).sort());
       expect(Buffer.byteLength(read(p)), st).toBeLessThan(400 * 1024);
     }
   });
@@ -158,6 +159,8 @@ describe('geography labels', () => {
         if (r.level === 'county' && r.county!.trim() !== '' && mine.some((m) => m.source_contest === r.contest)) labels.add(r.county!);
       }
       const ids = [...labels].filter((l) => !xw.isExcluded('pushbuild-2026', st, l)).map((l) => xw.resolve('pushbuild-2026', st, l));
+      // Connecticut and Rhode Island report by town, so many labels share one unit by design (tests/data/new-england.test.ts).
+      if (st === 'CT' || st === 'RI') continue;
       expect(new Set(ids).size, `${st} labels map to distinct units`).toBe(ids.length);
     }
   }, 120_000);
@@ -219,7 +222,9 @@ describe('coverage matrix', () => {
     for (const st of PHASE_11.filter((s) => s !== 'MO' && s !== 'UT')) expect(status(st), st).toBe('ok');
     expect(status('MO')).toBe('partial');
     expect(status('UT')).toBe('pending');
-    for (const st of ['AK', 'CT', 'RI']) expect(status(st), st).toBe('pending');
+    expect(status('AK')).toBe('pending');
+    // Phase 14: the town-reporting states roll up to planning regions (CT) and counties (RI).
+    for (const st of ['CT', 'RI']) expect(status(st), st).toBe('ok');
     expect(status('TX')).toBe('ok');
   });
 

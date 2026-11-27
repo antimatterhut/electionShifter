@@ -73,8 +73,9 @@ export function medslReference(
   }
   const out: ReferenceRow[] = [];
   for (const [cand, rs] of byCand) {
-    const total = rs.find((r) => r.mode === 'TOTAL');
-    const use = total !== undefined ? [total] : rs;
+    // One candidate can have several TOTAL rows (fusion: a party line and a Working Families line); all are summed.
+    const totalRows = rs.filter((r) => r.mode === 'TOTAL');
+    const use = totalRows.length > 0 ? totalRows : rs;
     let votes = 0;
     for (const r of use) {
       const v = parseVotes(r.votes!, `${q.state_po} ${cand}`);

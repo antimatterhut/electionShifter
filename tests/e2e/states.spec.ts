@@ -23,9 +23,11 @@ test('the state picker lists every state with races and opens one with its own m
   // Phase 12 added 2024 President and Senate, so Utah (2024 only) and Missouri (2024 Senate) now have races.
   expect(options).toContain('Utah');
   expect(options).toContain('Missouri');
-  // No emitted race at all: Alaska and Connecticut wait for Phases 14-15; Maine and Rhode Island are partial.
-  for (const none of ['Alaska', 'Connecticut', 'Maine', 'Rhode Island']) expect(options).not.toContain(none);
-  expect(options).toHaveLength(47);
+  // Phase 14 added Connecticut and Rhode Island. No emitted race at all: Alaska (Phase 15) and Maine (overseas ballots).
+  expect(options).toContain('Connecticut');
+  expect(options).toContain('Rhode Island');
+  for (const none of ['Alaska', 'Maine']) expect(options).not.toContain(none);
+  expect(options).toHaveLength(49);
 
   await page.locator('#state-pick').selectOption('GA');
   await expect(page.locator('h1')).toContainText('Georgia');
@@ -94,8 +96,38 @@ test('Phase 12: Hawaii leaves Kalawao blank (hatched), not zero, and the other f
 
 test('Phase 12: Nebraska offers both 2024 Senate races', async ({ page }) => {
   await page.goto('./?state=NE');
+  // Wait for the page to render before reading the pickers; reading them straight after goto raced the render.
+  await expect(page.locator('#map path[data-unit]')).toHaveCount(93);
   const labels = (await page.locator('#race-a option').allTextContents()).map((l) => l.trim());
   expect(labels).toContain('U.S. Senate (special)');
   expect(labels).toContain('U.S. Senate');
   expect(labels).toContain('President');
+});
+
+test('Phase 14: Connecticut opens on 2026 Governor vs 2024 President, with all 9 planning regions painted', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('./?state=CT');
+  await expect(page.locator('h1')).toContainText('Connecticut');
+  await expect(page.locator('#map path[data-unit]')).toHaveCount(9);
+  await expect(page.locator('#map path[data-fill="missing"]')).toHaveCount(0);
+  await expect(page.locator('#year-a option:checked')).toHaveText('2024');
+  await expect(page.locator('#race-a option:checked')).toHaveText('President');
+  await expect(page.locator('#year-b option:checked')).toHaveText('2026');
+  await expect(page.locator('#race-b option:checked')).toHaveText('Governor');
+  await expect(page.locator('#map path[data-unit="09110"]')).toHaveAttribute('aria-label', /^Capitol Planning Region:/);
+  await expect(page.getByText('UNOFFICIAL', { exact: false }).first()).toBeVisible();
+  await expect(page.locator('#not-comparable')).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test('Phase 14: Rhode Island has 5 counties on the map and the federal-precinct ballots in the data table', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('./?state=RI');
+  await expect(page.locator('h1')).toContainText('Rhode Island');
+  await expect(page.locator('#map path[data-unit]')).toHaveCount(5);
+  await expect(page.locator('#map path[data-fill="missing"]')).toHaveCount(0);
+  await expect(page.locator('#map path[data-unit="44007"]')).toHaveAttribute('aria-label', /^Providence County:/);
+  await page.locator('#table-wrap summary').click();
+  await expect(page.locator('#table')).toContainText('Not assigned to a county');
+  expect(problems).toEqual([]);
 });

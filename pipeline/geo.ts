@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'csv-parse/sync';
 import mapshaper from 'mapshaper';
-import { CENSUS_FILE, latestCensusSnapshot } from './fetch/census.ts';
+import { CENSUS_CT_FILE, CENSUS_CT_SOURCE_ID, CENSUS_FILE, latestCensusSnapshot } from './fetch/census.ts';
+import { latestSnapshot } from './lib/snapshot.ts';
 import { verifySnapshot } from './lib/hash.ts';
 
 export const GEO_VERSION = '2025c';
@@ -19,7 +20,15 @@ export const STATE_POS = [
  */
 export const TOPO_STATES = STATE_POS.filter((s) => s !== 'AK');
 
-export type UnitKind = 'county' | 'independent_city' | 'planning_region';
+export type UnitKind = 'county' | 'independent_city' | 'planning_region' | 'unallocated';
+
+/**
+ * Votes a source reports for a state but cannot tie to any county (MASTER_PLAN §3.3): unit `{state FIPS}999`, kind
+ * `unallocated`, no geometry. Only states that need one have it. Rhode Island: ballots cast in the federal
+ * precinct (federal-office ballots of voters outside any town).
+ */
+export const UNALLOCATED_STATES: Record<string, string> = { RI: '44' };
+export const UNALLOCATED_NAME = 'Not assigned to a county';
 
 export interface Unit {
   unit_id: string;
@@ -64,6 +73,23 @@ export interface GeoOutputs {
   unitsJson: string;
   /** County TopoJSON text by state postal code, for TOPO_STATES. */
   topos: Record<string, string>;
+  /** ct_town_to_region.csv: the 169 Connecticut towns and the planning region each belongs to (Census 2025). */
+  ctTownCsv: string;
+}
+
+export const CT_TOWN_COLUMNS = ['town', 'unit_id', 'town_geoid'] as const;
+
+/** Town to planning region from the Census county-subdivision file, whose COUNTYFP is the planning region. */
+async function buildCtTowns(rawRoot: string): Promise<string> {
+  const snap = latestSnapshot(rawRoot, CENSUS_CT_SOURCE_ID);
+  const problems = verifySnapshot(snap);
+  if (problems.length > 0) throw new Error(`Raw integrity failed:\n${problems.join('\n')}`);
+  const attrs = parse(await runZip(join(snap, CENSUS_CT_FILE), '-i in.zip -o format=csv out.csv', 'out.csv'), { columns: true, skip_empty_lines: true }) as Record<string, string>[];
+  const rows = attrs
+    .filter((r) => r.STUSPS === 'CT')
+    .map((r) => ({ town: r.NAME!, unit_id: `${r.STATEFP}${r.COUNTYFP}`, town_geoid: r.GEOID! }))
+    .sort((a, b) => (a.town < b.town ? -1 : a.town > b.town ? 1 : 0));
+  return [CT_TOWN_COLUMNS.join(','), ...rows.map((r) => CT_TOWN_COLUMNS.map((c) => csvCell(r[c])).join(','))].join('\n') + '\n';
 }
 
 export async function buildGeo(rawRoot: string): Promise<GeoOutputs> {
@@ -88,7 +114,11 @@ export async function buildGeo(rawRoot: string): Promise<GeoOutputs> {
       valid_from: GEO_VERSION,
       valid_to: '',
     }))
-    .sort((a, b) => (a.unit_id < b.unit_id ? -1 : a.unit_id > b.unit_id ? 1 : 0));
+    ;
+  for (const [st, fips] of Object.entries(UNALLOCATED_STATES)) {
+    units.push({ unit_id: `${fips}999`, state_po: st, name: UNALLOCATED_NAME, kind: 'unallocated', geo_key: '', valid_from: GEO_VERSION, valid_to: '' });
+  }
+  units.sort((a, b) => (a.unit_id < b.unit_id ? -1 : a.unit_id > b.unit_id ? 1 : 0));
 
   // Unprojected, topology-preserving simplification, quantized; geometry id = GEOID.
   const fipsOf = new Map<string, string>();
@@ -109,5 +139,6 @@ export async function buildGeo(rawRoot: string): Promise<GeoOutputs> {
     unitsCsv: unitsToCsv(units),
     unitsJson: JSON.stringify(units) + '\n',
     topos,
+    ctTownCsv: await buildCtTowns(rawRoot),
   };
 }

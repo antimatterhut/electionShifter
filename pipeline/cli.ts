@@ -1,10 +1,11 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchCensus } from './fetch/census.ts';
+import { fetchCensus, fetchCensusCtCousub } from './fetch/census.ts';
 import { fetchMedsl, fetchTonmcg, ingestMedslCounty } from './fetch/medsl.ts';
 import { latestSnapshot } from './lib/snapshot.ts';
 import { fetchMedslPrecinct, MEDSL_PRECINCT_SOURCE_ID, writePrecinctRaceMap } from './fetch/medsl-precinct.ts';
 import { fetchPushbuild, PUSHBUILD_STATES } from './fetch/pushbuild.ts';
+import { fetchMedslTown } from './fetch/medsl-town.ts';
 import { fetchTlc } from './fetch/tlc.ts';
 import { buildAll, verifyBuild, writeAll, writeReference } from './build.ts';
 
@@ -17,6 +18,10 @@ if (cmd === 'fetch-census') {
   console.log('Wrote snapshot', await fetchCensus(rawRoot, date));
 } else if (cmd === 'fetch-pushbuild') {
   console.log('Wrote snapshot', await fetchPushbuild(rawRoot, date, process.argv[4], process.argv[5]?.split(',') ?? PUSHBUILD_STATES));
+} else if (cmd === 'fetch-census-ct') {
+  console.log('Wrote snapshot', await fetchCensusCtCousub(rawRoot, date));
+} else if (cmd === 'fetch-medsl-town') {
+  console.log('Wrote snapshot', await fetchMedslTown(rawRoot, date, process.argv[4]));
 } else if (cmd === 'fetch-tlc') {
   console.log('Wrote snapshot', await fetchTlc(rawRoot, date));
 } else if (cmd === 'fetch-medsl') {
@@ -44,7 +49,7 @@ if (cmd === 'fetch-census') {
   console.log('verify OK: rebuilt output is byte-identical to the committed output');
 } else {
   console.error(
-    'usage: node pipeline/cli.ts <fetch-census|fetch-pushbuild|fetch-tlc|fetch-medsl [YYYY-MM-DD] [sha] | ingest-medsl-county [YYYY-MM-DD] [inbox-dir] | fetch-tonmcg [YYYY-MM-DD] [sha] | fetch-medsl-precinct [YYYY-MM-DD] [sha] [ST,ST] | map-medsl-precinct | fill-reference | build | verify>',
+    'usage: node pipeline/cli.ts <fetch-census|fetch-census-ct|fetch-pushbuild|fetch-tlc|fetch-medsl [YYYY-MM-DD] [sha] | ingest-medsl-county [YYYY-MM-DD] [inbox-dir] | fetch-tonmcg [YYYY-MM-DD] [sha] | fetch-medsl-town [YYYY-MM-DD] [sha] | fetch-medsl-precinct [YYYY-MM-DD] [sha] [ST,ST] | map-medsl-precinct | fill-reference | build | verify>',
   );
   process.exit(1);
 }

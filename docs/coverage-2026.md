@@ -13,7 +13,7 @@ All 2026 results are unofficial (pushbuild feed, results as of 2026-11-06) until
 | AZ | ok | 7 | 0 | 15 |  |
 | CA | statewide_only | 0 | 0 | 58 | Feed has statewide totals only (no county rows). Planned for Phase 16. |
 | CO | ok | 5 | 0 | 64 |  |
-| CT | pending | 0 | 0 | 9 | Feed has town rows. Needs the planning-region rollup from Phase 14. |
+| CT | ok | 5 | 0 | 9 |  |
 | DC | pending | 0 | 0 | 1 | Not in the feed. Planned for Phase 17. |
 | DE | statewide_only | 0 | 0 | 3 | Feed has statewide totals only (no county rows). Planned for Phase 16. |
 | FL | ok | 5 | 0 | 67 |  |
@@ -46,7 +46,7 @@ All 2026 results are unofficial (pushbuild feed, results as of 2026-11-06) until
 | OK | statewide_only | 0 | 0 | 77 | Feed has statewide totals only (no county rows). Oklahoma is not named in the Phase 16 or 17 scope lists in MASTER_PLAN.md; architect to assign it. |
 | OR | pending | 0 | 0 | 36 | Not in the feed. Planned for Phase 17. |
 | PA | ok | 1 | 0 | 67 |  |
-| RI | pending | 0 | 0 | 5 | Feed has town rows. Needs a town rollup; planned for Phase 14. |
+| RI | ok | 6 | 0 | 5 |  |
 | SC | ok | 8 | 0 | 46 |  |
 | SD | statewide_only | 0 | 0 | 66 | Feed has statewide totals only (no county rows). Planned for Phase 16. |
 | TN | pending | 0 | 0 | 95 | Not in the feed. Planned for Phase 17. |
@@ -59,7 +59,7 @@ All 2026 results are unofficial (pushbuild feed, results as of 2026-11-06) until
 | WV | pending | 0 | 0 | 55 | Not in the feed. Planned for Phase 17. |
 | WY | pending | 0 | 0 | 23 | Feed has a candidate list only, with no results. Planned for Phase 17. |
 
-States by status: ok 18, partial 5, pending 20, statewide_only 8.
+States by status: ok 20, partial 5, pending 18, statewide_only 8.
 
 ## Races
 
@@ -85,6 +85,11 @@ States by status: ok 18, partial 5, pending 20, statewide_only 8.
 | 2026-CO-secretary-of-state-gen | 64 | pass | pending | 0 |
 | 2026-CO-treasurer-gen | 64 | pass | pending | 0 |
 | 2026-CO-us-senate-gen | 64 | pass | pending | 0 |
+| 2026-CT-attorney-general-gen | 9 | pass | pending | 0 |
+| 2026-CT-comptroller-gen | 9 | pass | pending | 0 |
+| 2026-CT-governor-gen | 9 | pass | pending | 0 |
+| 2026-CT-secretary-of-state-gen | 9 | pass | pending | 0 |
+| 2026-CT-treasurer-gen | 9 | pass | pending | 0 |
 | 2026-FL-agriculture-commissioner-gen | 67 | pass | pending | 0 |
 | 2026-FL-attorney-general-gen | 67 | pass | pending | 0 |
 | 2026-FL-chief-financial-officer-gen | 67 | pass | pending | 0 |
@@ -148,6 +153,12 @@ States by status: ok 18, partial 5, pending 20, statewide_only 8.
 | 2026-OH-treasurer-gen | 88 | pass | pending | 0 |
 | 2026-OH-us-senate-special-gen | 88 | pass | pending | 0 |
 | 2026-PA-governor-gen | 67 | pass | pending | 0 |
+| 2026-RI-attorney-general-gen | 5 | pass | pending | 0 |
+| 2026-RI-governor-gen | 5 | pass | pending | 0 |
+| 2026-RI-lt-governor-gen | 5 | pass | pending | 0 |
+| 2026-RI-secretary-of-state-gen | 5 | pass | pending | 0 |
+| 2026-RI-treasurer-gen | 5 | pass | pending | 0 |
+| 2026-RI-us-senate-gen | 6 | pass | pending | 0 |
 | 2026-SC-agriculture-commissioner-gen | 46 | pass | pending | 0 |
 | 2026-SC-attorney-general-gen | 46 | pass | pending | 0 |
 | 2026-SC-comptroller-gen | 46 | pass | pending | 0 |

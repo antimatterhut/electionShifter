@@ -40,3 +40,26 @@ export function latestCensusSnapshot(rawRoot: string): string {
   if (last === undefined) throw new Error(`No snapshot in ${base}. Run npm run data:fetch:census.`);
   return join(base, last);
 }
+
+export const CENSUS_CT_SOURCE_ID = 'census-cb-ct-cousub';
+export const CENSUS_CT_FILE = 'cb_2025_09_cousub_500k.zip';
+export const CENSUS_CT_URL = `https://www2.census.gov/geo/tiger/GENZ2025/shp/${CENSUS_CT_FILE}`;
+
+/**
+ * Connecticut county subdivisions (towns), vintage 2025. In this vintage the COUNTYFP of each town is its
+ * planning region (09110 to 09190), which is the source of ct_town_to_region.csv.
+ */
+export async function fetchCensusCtCousub(rawRoot: string, today: string): Promise<string> {
+  const { writeSnapshot, download } = await import('../lib/snapshot.ts');
+  return writeSnapshot(
+    rawRoot,
+    {
+      source_id: CENSUS_CT_SOURCE_ID,
+      snapshot: today,
+      upstream_commit: null,
+      license: 'Public domain (U.S. Census Bureau work); not confirmed in writing',
+      notes: 'Cartographic boundary county subdivision file for Connecticut, 1:500,000, vintage 2025. COUNTYFP is the planning region.',
+    },
+    [{ name: CENSUS_CT_FILE, url: CENSUS_CT_URL, data: await download(CENSUS_CT_URL) }],
+  );
+}
