@@ -5,10 +5,10 @@ export interface MetricInfo {
   /** Short noun used in aria-labels, e.g. "swing +23.18 pts". */
   short: string;
   /** One-sentence definition shown next to the selector. */
-  define: (a: string, b: string) => string;
+  define: (a: string, b: string, unit?: string) => string;
   /** What the colors mean, for the subtitle. */
   colors: string;
-  /** Plain-English reading of the scale direction, for the legend. */
+  /** Plain-language reading of the scale direction, for the legend. */
   direction: { neg: string; pos: string };
 }
 
@@ -81,8 +81,8 @@ export const METRICS: Record<MetricId, MetricInfo> = {
   head_to_head: {
     label: 'Hypothetical head-to-head',
     short: 'head-to-head',
-    define: (a, b) =>
-      `Imagines the chosen candidate from ${a} running against the chosen candidate from ${b}, using the votes each actually got in every county. The margin is the lead as points of the two candidates' combined votes.`,
+    define: (a, b, unit = 'county') =>
+      `Imagines the chosen candidate from ${a} running against the chosen candidate from ${b}, using the votes each actually got in every ${unit}. The margin is the lead as points of the two candidates' combined votes.`,
     colors: 'Blue = the Democratic-side candidate leads. Red = the Republican-side candidate leads.',
     direction: LEAD,
   },

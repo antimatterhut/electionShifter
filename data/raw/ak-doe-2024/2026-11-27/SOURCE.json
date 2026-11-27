@@ -1,0 +1,25 @@
+{
+  "source_id": "ak-doe-2024",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T23:02:41.434Z",
+  "method": "scripted",
+  "urls": [
+    "https://www.elections.alaska.gov/results/24GENR/ENRbyPrecinct.csv",
+    "https://www.elections.alaska.gov/results/24GENR/ElectionSummaryReport.pdf"
+  ],
+  "upstream_commit": null,
+  "license": "Official State of Alaska election results (public record); no license statement found",
+  "files": [
+    {
+      "path": "ENRbyPrecinct.csv",
+      "sha256": "aca7ab6e949d1319b48692ab8e8b694835ff6a9bd862fc9efbac91550c25f957",
+      "bytes": 3645454
+    },
+    {
+      "path": "ElectionSummaryReport.pdf",
+      "sha256": "28ad3a6eac9a0976965995060f2223249f0a31d49da31fa1bfdcb4ee0a0d8953",
+      "bytes": 276645
+    }
+  ],
+  "notes": "Alaska Division of Elections 2024 general election: results by precinct and the statewide summary report, both marked official by the Division. First-choice (first-round) votes."
+}

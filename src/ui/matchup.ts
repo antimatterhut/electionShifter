@@ -2,6 +2,7 @@
 // and exact votes for the county under the pointer. Also the (short) hover text for that mode.
 import { fmtCount } from '../domain/format.ts';
 import type { HeadToHeadSummary } from '../domain/totals.ts';
+import { COUNTY_NOUN, type UnitNoun } from '../domain/states.ts';
 
 export const D_COLOR = '#2166ac';
 export const R_COLOR = '#b2182b';
@@ -27,12 +28,13 @@ function leadText(s: HeadToHeadSummary, n: MatchupNames, where: string): string 
   return `${esc(dWins ? n.dShort : n.rShort)} wins ${where} by ${fmtCount(Math.abs(s.rawMargin))} votes (${Math.abs(s.margin).toFixed(1)} points).`;
 }
 
-function rows(s: HeadToHeadSummary, n: MatchupNames, countiesCol: boolean): string {
+/** `countUnit` adds "N counties" (units won) to each row; null leaves it out. */
+function rows(s: HeadToHeadSummary, n: MatchupNames, countUnit: UnitNoun | null): string {
   const row = (cls: 'd' | 'r', name: string, side: HeadToHeadSummary['d']) =>
     `<li class="${cls}"><span class="swatch" style="background:${cls === 'd' ? D_COLOR : R_COLOR}"></span>
       <span class="who-name">${esc(name)}</span>
       <span class="who-pct">${pct(side.share)}</span>
-      <span class="who-votes">${fmtCount(side.votes)} votes${countiesCol ? `, ${side.counties} counties` : ''}</span></li>`;
+      <span class="who-votes">${fmtCount(side.votes)} votes${countUnit ? `, ${side.counties} ${countUnit.many}` : ''}</span></li>`;
   // Winner first.
   const order: ('d' | 'r')[] = s.d.votes >= s.r.votes ? ['d', 'r'] : ['r', 'd'];
   return order.map((k) => (k === 'd' ? row('d', n.d, s.d) : row('r', n.r, s.r))).join('');
@@ -45,6 +47,7 @@ export interface MatchupInput {
   statewide: HeadToHeadSummary | null;
   blockedMessage: string | null;
   county: { name: string; summary: HeadToHeadSummary | null } | null;
+  noun?: UnitNoun;
 }
 
 export function renderMatchup(host: HTMLElement, m: MatchupInput): void {
@@ -55,18 +58,19 @@ export function renderMatchup(host: HTMLElement, m: MatchupInput): void {
   const n = m.names;
   const s = m.statewide;
   const county = m.county;
-  let countyHtml = `<p class="hint">Hover or tap a county on the map to see its exact votes here.</p>`;
+  const noun = m.noun ?? COUNTY_NOUN;
+  let countyHtml = `<p class="hint">Hover or tap a ${noun.one} on the map to see its exact votes here.</p>`;
   if (county !== null) {
     countyHtml =
       county.summary === null
-        ? `<h3>${esc(county.name)}</h3><p class="missing">No data for this county in both races.</p>`
+        ? `<h3>${esc(county.name)}</h3><p class="missing">No data for this ${noun.one} in both races.</p>`
         : `<h3>${esc(county.name)}</h3>
-           <ul class="matchup-rows">${rows(county.summary, n, false)}</ul>
-           <p class="lead">${leadText(county.summary, n, 'this county')}</p>`;
+           <ul class="matchup-rows">${rows(county.summary, n, null)}</ul>
+           <p class="lead">${leadText(county.summary, n, `this ${noun.one}`)}</p>`;
   }
   host.innerHTML = `
     <h2>${esc(m.stateName)} matchup</h2>
-    <ul class="matchup-rows" id="matchup-state">${rows(s, n, true)}</ul>
+    <ul class="matchup-rows" id="matchup-state">${rows(s, n, noun)}</ul>
     <div class="split" role="img" aria-label="${esc(n.dShort)} ${pct(s.d.share)}, ${esc(n.rShort)} ${pct(s.r.share)}">
       <span style="width:${s.d.share}%;background:${D_COLOR}"></span><span style="width:${s.r.share}%;background:${R_COLOR}"></span>
     </div>
@@ -76,8 +80,8 @@ export function renderMatchup(host: HTMLElement, m: MatchupInput): void {
 }
 
 /** Hover text for one county in head-to-head mode. */
-export function matchupTooltip(name: string, s: HeadToHeadSummary | null, n: MatchupNames): string {
-  if (s === null) return `<h3>${esc(name)}</h3><p class="missing">No data for this county in both races.</p>`;
+export function matchupTooltip(name: string, s: HeadToHeadSummary | null, n: MatchupNames, noun: UnitNoun = COUNTY_NOUN): string {
+  if (s === null) return `<h3>${esc(name)}</h3><p class="missing">No data for this ${noun.one} in both races.</p>`;
   return `<h3>${esc(name)}</h3>
     <p><span class="swatch" style="background:${D_COLOR}"></span> <strong>${esc(n.dShort)}</strong>: ${fmtCount(s.d.votes)} votes (${pct(s.d.share)})</p>
     <p><span class="swatch" style="background:${R_COLOR}"></span> <strong>${esc(n.rShort)}</strong>: ${fmtCount(s.r.votes)} votes (${pct(s.r.share)})</p>

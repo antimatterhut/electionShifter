@@ -23,11 +23,12 @@ test('the state picker lists every state with races and opens one with its own m
   // Phase 12 added 2024 President and Senate, so Utah (2024 only) and Missouri (2024 Senate) now have races.
   expect(options).toContain('Utah');
   expect(options).toContain('Missouri');
-  // Phase 14 added Connecticut and Rhode Island. No emitted race at all: Alaska (Phase 15) and Maine (overseas ballots).
+  // Phase 14 added Connecticut and Rhode Island, Phase 15 Alaska. No emitted race at all: Maine (overseas ballots).
   expect(options).toContain('Connecticut');
   expect(options).toContain('Rhode Island');
-  for (const none of ['Alaska', 'Maine']) expect(options).not.toContain(none);
-  expect(options).toHaveLength(49);
+  expect(options).toContain('Alaska');
+  expect(options).not.toContain('Maine');
+  expect(options).toHaveLength(50);
 
   await page.locator('#state-pick').selectOption('GA');
   await expect(page.locator('h1')).toContainText('Georgia');

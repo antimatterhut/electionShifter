@@ -2,7 +2,7 @@ import { aggregateUnits, commonUnits } from '../domain/aggregate.ts';
 import { headToHeadSummary } from '../domain/totals.ts';
 import { fmtMetric, titleCase } from '../domain/format.ts';
 import { defaultPair, raceLabel } from '../domain/races.ts';
-import { stateName, unitLabel, unitTitle } from '../domain/states.ts';
+import { stateName, unitLabel, unitNoun, unitTitle } from '../domain/states.ts';
 import { colorForScale } from '../domain/scales.ts';
 import type { RaceFile, RaceMeta } from '../domain/types.ts';
 import {
@@ -76,6 +76,7 @@ async function render(root: HTMLElement): Promise<void> {
   const STATE =
     asked !== null && available.includes(asked) ? asked : available.includes(FALLBACK_STATE) ? FALLBACK_STATE : available[0]!;
   const STATE_NAME = stateName(STATE);
+  const noun = unitNoun(STATE);
   const races = manifest.races.filter((r) => r.state_po === STATE);
   const dflt = defaultPair(races);
   if (dflt === null) throw new Error(`No races for ${STATE}`);
@@ -106,7 +107,7 @@ async function render(root: HTMLElement): Promise<void> {
       <aside id="side" aria-label="Legend and matchup"><div id="legend-wrap"></div><section id="matchup" hidden></section></aside>
     </div>
     <section id="totals" aria-label="Total votes"></section>
-    <section id="group" aria-label="County group"></section>
+    <section id="group" aria-label="${noun.title} group"></section>
     <details id="table-wrap"><summary>Data table</summary><div id="table"></div></details>
     <footer id="source"></footer>`;
   const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
@@ -180,7 +181,7 @@ async function render(root: HTMLElement): Promise<void> {
   let noticeText: string | null = null;
   let syncControls: (s: ViewSpec) => void = () => {};
 
-  const svg = renderMap(topo, () => ({ fill: null, label: '' }));
+  const svg = renderMap(topo, () => ({ fill: null, label: '' }), STATE);
   $('#map-wrap').appendChild(svg);
   attachTooltip(svg, $('#tooltip'), (id) =>
     spec.metric === 'head_to_head'
@@ -192,7 +193,7 @@ async function render(root: HTMLElement): Promise<void> {
       nameB: nameLookup(pair.raceB.candidates),
     }),
   );
-  const updateTable = renderTable($('#table'));
+  const updateTable = renderTable($('#table'), noun.title);
 
   const groupCtx = () => ({
     spec,
@@ -201,6 +202,7 @@ async function render(root: HTMLElement): Promise<void> {
     labelA: pair.labelA,
     labelB: pair.labelB,
     unitName,
+    noun,
   });
   let group!: GroupPanel;
   const highlight = (ids: string[]) => {
@@ -300,7 +302,7 @@ async function render(root: HTMLElement): Promise<void> {
   function matchupTooltipFor(id: string): string | null {
     const n = matchupNames();
     if (n === null) return null;
-    return matchupTooltip(unitHeading(id), h2hFor([id]), n);
+    return matchupTooltip(unitHeading(id), h2hFor([id]), n, noun);
   }
   function renderSide(): void {
     const on = spec.metric === 'head_to_head';
@@ -308,6 +310,7 @@ async function render(root: HTMLElement): Promise<void> {
     if (!on) return;
     const names = matchupNames();
     renderMatchup($('#matchup'), {
+      noun,
       stateName: STATE_NAME,
       names,
       statewide: names === null ? null : h2hFor(unitIds),
@@ -365,17 +368,17 @@ async function render(root: HTMLElement): Promise<void> {
       ...h2hNames(),
     };
     lastBlocked = blocked;
-    lastLegend = blocked === null ? legendModel(spec.metric, scale, spec.basis, labelA, labelB, legendCands) : null;
+    lastLegend = blocked === null ? legendModel(spec.metric, scale, spec.basis, labelA, labelB, legendCands, noun) : null;
     $('#legend-wrap').replaceChildren(
       blocked === null
-        ? renderLegend(spec.metric, scale, spec.basis, labelA, labelB, legendCands)
+        ? renderLegend(spec.metric, scale, spec.basis, labelA, labelB, legendCands, noun)
         : document.createElement('div'),
     );
 
     const focused = document.activeElement?.id;
     renderTotals(
       $('#totals'),
-      { raceA, raceB, labelA, labelB, unitIds, candA: spec.candA, candB: spec.candB, stateName: STATE_NAME },
+      { raceA, raceB, labelA, labelB, unitIds, candA: spec.candA, candB: spec.candB, stateName: STATE_NAME, noun },
       (side, id) => {
         spec = side === 'A' ? { ...spec, candA: id } : { ...spec, candB: id };
         update();

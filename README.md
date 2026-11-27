@@ -36,8 +36,8 @@ Geometry (Phase 3):
 - `npm run data:fetch:census` downloads the Census county file into a new dated snapshot under
   `data/raw/census-cb/` with SOURCE.json hashes. It refuses to overwrite an existing snapshot.
 - `npm run data:build` regenerates `data/crosswalk/units.csv`, `public/data/v1/units.json` and
-  `public/data/v1/geo/states/<ST>.topo.json` (every state and DC except Alaska, which uses House districts
-  in Phase 15) from the latest verified snapshot. Output is deterministic.
+  `public/data/v1/geo/states/<ST>.topo.json` (county geometry for every state and DC; Alaska's is its 40 House
+  districts, see Phase 15 below) from the latest verified snapshots. Output is deterministic.
 
 Texas results (Phase 4). Each fetch writes a new dated snapshot with SOURCE.json hashes and refuses to
 overwrite an existing one. Arguments after `--` are `YYYY-MM-DD [upstream sha]`:
@@ -117,6 +117,26 @@ Phase 14 (Connecticut and Rhode Island, results reported by town):
 - Maine, Massachusetts, New Hampshire and Vermont are unchanged: MA, NH and VT 2024 President use MEDSL's county
   file; Maine stays partial (overseas ballots belong to no town file) and the 2026 feed has no Maine or New Hampshire
   file, only a candidate list for Massachusetts, and Vermont statewide totals only.
+
+Phase 15 (Alaska, mapped by its 40 state House districts, units `02H01` to `02H40`):
+- `npm run data:fetch:census-sldl -- YYYY-MM-DD` stores the Census 2024 lower-chamber district file for Alaska
+  (`census-sldl`).
+- `npm run data:fetch:ak-doe -- YYYY-MM-DD 2024` (or `2026`) stores the Alaska Division of Elections "results by
+  precinct" CSV and the statewide summary report PDF (`ak-doe-2024`, `ak-doe-2026`). A new snapshot of 2026 also needs
+  its statewide totals re-read from the PDF into `data/reference/ak_summary_totals.csv` (typed by hand; the build fails
+  unless they match the precinct sums) and the `as_of` date updated in `race_map.csv`.
+- `pipeline/sources/ak-doe.ts` sums precinct, absentee, early and question rows to districts, using first-choice
+  (first-round) votes. The district number is read from the precinct label by two strict patterns and checked against
+  the House District contests in the same file. "HD99 Fed Overseas Absentee" goes to `02999` through `aliases.csv`
+  (federal races only). The file has no write-in line: write-ins are ballots minus undervotes, overvotes and named votes.
+- 2026 races are `unofficial` and Tier 1 checked against the summary report. 2024 President is `certified`: Tier 2
+  against the MEDSL state file.
+- Both years use the House plan in the Alaska Redistricting Board's May 15, 2023 Final Proclamation
+  (https://www.akredistrict.org/2023-may-final-proclamation/; the Division's 2026 media packet names it). The two
+  precinct files list the same 523 precincts, which `tests/data/alaska.test.ts` checks. Do not add a pre-2022 year
+  without a plan crosswalk.
+- `npm run data:fetch:pushbuild-ak -- YYYY-MM-DD` stores the feed's Alaska file (`pushbuild-2026-ak`). No race is built
+  from it (it stopped at a partial count on 2026-11-06); a test uses it to show that its blank county rows are HD99.
 
 Full refresh and certification workflow: Phase 19.
 

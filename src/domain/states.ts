@@ -24,6 +24,26 @@ export function unitLabel(name: string, kind: string): string {
   return kind === 'independent_city' ? `${name} (city)` : name;
 }
 
+/** The word for a state's map units, used in interface text. Alaska reports by state House district. */
+export interface UnitNoun {
+  one: string;
+  many: string;
+  /** Capitalized singular, for headings. */
+  title: string;
+}
+
+export const COUNTY_NOUN: UnitNoun = { one: 'county', many: 'counties', title: 'County' };
+const DISTRICT_NOUN: UnitNoun = { one: 'district', many: 'districts', title: 'District' };
+
+export function unitNoun(statePo: string): UnitNoun {
+  return statePo === 'AK' ? DISTRICT_NOUN : COUNTY_NOUN;
+}
+
+/** True for the unit `{state FIPS}999`: votes tied to no map unit. It is in totals and the table, not on the map. */
+export function isUnallocated(unitId: string): boolean {
+  return /^\d{2}999$/.test(unitId);
+}
+
 /**
  * Heading for one unit: "Collin County", "Acadia Parish", "Fairfax (city)", "Capitol Planning Region". The unit that
  * holds votes tied to no county keeps its own name.
@@ -32,5 +52,6 @@ export function unitTitle(name: string, kind: string, statePo: string): string {
   if (kind === 'independent_city') return unitLabel(name, kind);
   if (kind === 'planning_region') return `${name} Planning Region`;
   if (kind === 'unallocated') return name;
+  if (kind === 'ak_house_district') return `House ${name}`;
   return `${name} ${statePo === 'LA' ? 'Parish' : 'County'}`;
 }

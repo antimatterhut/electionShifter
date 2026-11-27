@@ -19,6 +19,8 @@ import { medslCountyAdapter } from './sources/medsl-county.ts';
 import { medslPrecinctAdapter, STATEWIDE_OFFICES } from './sources/medsl-precinct.ts';
 import { medslTownAdapter } from './sources/medsl-town.ts';
 import { medslSenateAdapter } from './sources/medsl-senate.ts';
+import { akDoeAdapter, akSummaryRows } from './sources/ak-doe.ts';
+import { CENSUS_SLDL_SOURCE_ID } from './fetch/alaska.ts';
 import { pushbuildAdapter } from './sources/pushbuild.ts';
 import { tlcAdapter } from './sources/tlc.ts';
 import { STATEWIDE_UNIT, type AdapterResult, type RaceFile, type RaceMapRow, type ReferenceRow } from './types.ts';
@@ -103,7 +105,10 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   const unitGaps = readCsv<{ source_id: string; state_po: string; unit_id: string; reason: string }>(gapsPath);
   for (const g of unitGaps) if (!xw.unitIds.has(g.unit_id)) throw new Error(`unit_gaps.csv: unknown unit ${g.unit_id}`);
 
+  const akSummary = readFileSync(join(root, 'data/reference/ak_summary_totals.csv'), 'utf8');
   const hashInputs: string[] = [
+    `ak_summary_totals.csv:${sha256(akSummary)}`,
+    `census-sldl:${sha256(readFileSync(join(snapshotFor(root, CENSUS_SLDL_SOURCE_ID), 'SOURCE.json')))}`,
     `units.csv:${sha256(geo.unitsCsv)}`,
     `race_map.csv:${sha256(readFileSync(mapPath))}`,
     `statewide_totals.csv:${sha256(readFileSync(referencePath(root)))}`,
@@ -144,10 +149,11 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     else if (m.source_id === MEDSL_SOURCE_ID) res = medslSenateAdapter(text, m, xw);
     else if (isPrecinct) res = medslPrecinctAdapter(text, m, xw);
     else if (m.source_id === MEDSL_TOWN_SOURCE_ID) res = medslTownAdapter(text, m, xw);
+    else if (m.source_id.startsWith('ak-doe')) res = akDoeAdapter(text, m, xw, akSummaryRows(akSummary, m.race_id));
     else throw new Error(`No adapter for source ${m.source_id}`);
 
     // An unallocated unit (votes tied to no county) is part of a race only when the source reports votes there.
-    // Rhode Island's federal precinct has ballots for federal offices only, so the state offices have no such unit.
+    // Rhode Island's federal precinct and Alaska's HD99 have ballots for federal offices only, so state offices have no such unit.
     const unallocated = new Set(xw.units.filter((u) => u.kind === 'unallocated').map((u) => u.unit_id));
     const reported = new Set(res.rows.map((r) => r.unit_id));
     const units = xw.stateUnits(m.state_po).filter((u) => !unallocated.has(u) || reported.has(u));

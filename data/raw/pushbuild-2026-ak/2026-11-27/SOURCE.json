@@ -1,0 +1,19 @@
+{
+  "source_id": "pushbuild-2026-ak",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T23:02:44.622Z",
+  "method": "scripted",
+  "urls": [
+    "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/56b4b499507f5b8fce9433640de34a56df4ad619/data/ak.csv"
+  ],
+  "upstream_commit": "56b4b499507f5b8fce9433640de34a56df4ad619",
+  "license": "CC0 (per upstream repository)",
+  "files": [
+    {
+      "path": "ak.csv",
+      "sha256": "13246172436dd5b2ed9a2daf9428701faf57b22f2cab0774509560aa007e5cc9",
+      "bytes": 1149638
+    }
+  ],
+  "notes": "Alaska feed file, partial count as of 2026-11-06. Cross-check only: no race is built from it."
+}

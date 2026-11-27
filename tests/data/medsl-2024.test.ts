@@ -31,7 +31,9 @@ interface Manifest {
 const manifest = json<Manifest>('public/data/v1/manifest.json');
 // Phase 12 scope: President and U.S. Senate. Phase 13 added other statewide offices (tests/data/medsl-precinct.test.ts).
 const FEDERAL = new Set(['president', 'us-senate']);
-const races24 = manifest.races.filter((r) => r.year === 2024 && r.state_po !== 'TX' && FEDERAL.has(r.office));
+// Texas (Texas Legislative Council) and Alaska (Division of Elections, Phase 15, tests/data/alaska.test.ts) are not built from MEDSL.
+const OTHER_SOURCE = new Set(['AK']);
+const races24 = manifest.races.filter((r) => r.year === 2024 && r.state_po !== 'TX' && !OTHER_SOURCE.has(r.state_po) && FEDERAL.has(r.office));
 const race = (m: Meta) => json<RaceFile>(`public/data/v1/${m.file}`);
 const byId = (id: string) => manifest.races.find((r) => r.race_id === id);
 const refs = csv<ReferenceRow>('data/reference/statewide_totals.csv');
@@ -47,8 +49,6 @@ const pres = csv<Record<string, string>>(`${COUNTYPRES}/countypres_2000-2024.tab
 }).filter((r) => r.year === '2024');
 const senateCounty = csv<Record<string, string>>(`${MEDSL}/2024-senate-county.csv`);
 
-/** Counties of the raw file that are documented as outside the 2024 map (AK) or that cannot be units. */
-const LATER_PHASE = new Set(['AK']);
 /**
  * Phase 14 moved Connecticut and Rhode Island to the town files (source `medsl-2024-town`, tests/data/new-england.test.ts):
  * CT is rolled up to planning regions and RI keeps its federal-precinct ballots in unit 44999, so RI is no longer partial.
@@ -198,16 +198,14 @@ describe('2024 coverage and Tier 2', () => {
     const emitted = new Set(manifest.races.filter((r) => r.year === 2024 && r.office === 'president').map((r) => r.state_po));
     const all = new Set(units.map((u) => u.state_po));
     const missing = [...all].filter((s) => !emitted.has(s)).sort();
-    expect(missing).toEqual([...LATER_PHASE, ...PRES_PARTIAL].sort());
-    expect(emitted.size).toBe(48);
-    for (const s of LATER_PHASE) {
-      expect(manifest.coverage.find((c) => c.year === 2024 && c.state_po === s && c.office === 'all')!.state).toBe('pending');
-    }
+    expect(missing).toEqual([...PRES_PARTIAL].sort());
+    expect(emitted.size).toBe(49);
+    expect(byId('2024-AK-president-gen')!.source_ids).toEqual(['ak-doe-2024']);
   });
 
   it('Senate is emitted for every state race in the file except the named ones', () => {
     const raw = new Set(senateCounty.map((r) => `${r.state_po}|${r.special}`));
-    const want = [...raw].filter((k) => !LATER_PHASE.has(k.split('|')[0]!) && !k.startsWith('TX|')).map((k) => k.split('|')[0]!);
+    const want = [...raw].filter((k) => !OTHER_SOURCE.has(k.split('|')[0]!) && !k.startsWith('TX|')).map((k) => k.split('|')[0]!);
     const emitted = races24.filter((r) => r.office === 'us-senate').map((r) => r.state_po);
     // Connecticut and Rhode Island come from the town files; Connecticut is not in the Senate county file at all.
     expect([...new Set([...want.filter((s) => !SENATE_PARTIAL.includes(s)), ...TOWN_STATES])].sort()).toEqual([...new Set(emitted)].sort());

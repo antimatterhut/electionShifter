@@ -1,0 +1,25 @@
+{
+  "source_id": "ak-doe-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T23:02:43.616Z",
+  "method": "scripted",
+  "urls": [
+    "https://www.elections.alaska.gov/enr/26GENR/results/GA_ENR_Precinct_State_of_Alaska.csv",
+    "https://www.elections.alaska.gov/enr/26GENR/results/ElectionSummaryReportRPT.pdf"
+  ],
+  "upstream_commit": null,
+  "license": "Official State of Alaska election results (public record); no license statement found",
+  "files": [
+    {
+      "path": "GA_ENR_Precinct_State_of_Alaska.csv",
+      "sha256": "448d82a6beba47904a1460b250d41b9f560a7e6f358a35f32ffbf9b6607d871b",
+      "bytes": 3335767
+    },
+    {
+      "path": "ElectionSummaryReportRPT.pdf",
+      "sha256": "5f18ac111e5a3208abc1aeb5dc85e64ffeeca51c9dd0ec60be2992b0454b11a7",
+      "bytes": 272776
+    }
+  ],
+  "notes": "Alaska Division of Elections 2026 general election: results by precinct and the statewide summary report, both marked official by the Division. First-choice (first-round) votes."
+}

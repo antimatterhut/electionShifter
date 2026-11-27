@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultPair } from '../../src/domain/races.ts';
-import { STATE_NAMES, stateName, unitLabel, unitTitle } from '../../src/domain/states.ts';
+import { STATE_NAMES, stateName, unitLabel, unitTitle, isUnallocated, unitNoun } from '../../src/domain/states.ts';
 import type { RaceMeta } from '../../src/domain/types.ts';
 
 function meta(st: string, year: number, office: string, seat: string | null = null): RaceMeta {
@@ -40,6 +40,13 @@ describe('state names and unit wording', () => {
     expect(unitTitle('Fairfax', 'county', 'VA')).toBe('Fairfax County');
     expect(unitTitle('Capitol', 'planning_region', 'CT')).toBe('Capitol Planning Region');
     expect(unitTitle('Not assigned to a county', 'unallocated', 'RI')).toBe('Not assigned to a county');
+    expect(unitTitle('District 7', 'ak_house_district', 'AK')).toBe('House District 7');
+    expect(unitTitle('Not assigned to a district', 'unallocated', 'AK')).toBe('Not assigned to a district');
+    expect(unitNoun('AK')).toEqual({ one: 'district', many: 'districts', title: 'District' });
+    expect(unitNoun('LA').one).toBe('county');
+    expect(isUnallocated('02999')).toBe(true);
+    expect(isUnallocated('02H39')).toBe(false);
+    expect(isUnallocated('48085')).toBe(false);
     expect(unitLabel('Fairfax', 'independent_city')).toBe('Fairfax (city)');
     expect(unitLabel('Fairfax', 'county')).toBe('Fairfax');
   });

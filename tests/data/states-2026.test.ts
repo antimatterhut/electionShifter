@@ -65,7 +65,7 @@ describe('registry and geometry', () => {
     }
   });
 
-  it('every state except Alaska has a TopoJSON whose ids equal its registry units', () => {
+  it('every state except Alaska has a county TopoJSON whose ids equal its registry units (Alaska: tests/data/alaska.test.ts)', () => {
     expect(TOPO_STATES).not.toContain('AK');
     expect(TOPO_STATES).toHaveLength(50);
     for (const st of TOPO_STATES) {
@@ -222,7 +222,7 @@ describe('coverage matrix', () => {
     for (const st of PHASE_11.filter((s) => s !== 'MO' && s !== 'UT')) expect(status(st), st).toBe('ok');
     expect(status('MO')).toBe('partial');
     expect(status('UT')).toBe('pending');
-    expect(status('AK')).toBe('pending');
+    expect(status('AK')).toBe('ok'); // Phase 15
     // Phase 14: the town-reporting states roll up to planning regions (CT) and counties (RI).
     for (const st of ['CT', 'RI']) expect(status(st), st).toBe('ok');
     expect(status('TX')).toBe('ok');

@@ -14,10 +14,10 @@ describe('unit registry', () => {
     expect([...new Set(units.map((u) => u.state_po))].sort()).toEqual([...STATE_POS].sort());
   });
 
-  it('has unique 5-digit unit ids and geo keys', () => {
+  it('has unique unit ids (5-digit FIPS, or 02Hnn for an Alaska House district) and geo keys', () => {
     expect(new Set(units.map((u) => u.unit_id)).size).toBe(units.length);
     for (const u of units) {
-      expect(u.unit_id).toMatch(/^\d{5}$/);
+      expect(u.unit_id).toMatch(u.kind === 'ak_house_district' ? /^02H\d{2}$/ : /^\d{5}$/);
       // A unit that holds votes tied to no county has no geometry, hence no geo key (MASTER_PLAN §3.3).
       expect(u.geo_key).toBe(u.kind === 'unallocated' ? '' : u.unit_id);
     }

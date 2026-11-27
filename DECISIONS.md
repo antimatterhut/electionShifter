@@ -63,6 +63,9 @@ Format: ID, decision, reason. Changes require a new entry; don't rewrite history
 - D-070 A feed race that fails Tier 1 or lacks a county is marked `partial` and not emitted, rather than failing the whole build. Other sources still fail the build.
 - D-071 Rows whose candidate name is a write-in bucket (e.g. `Unofficial Write-in`) go to `other_votes`, matched by name as well as party.
 - D-072 The State picker reloads the page with `?state=XX`: new geometry, races and defaults, no cross-state state to carry over.
+- D-073 Alaska 2026 and 2024 come from the Division of Elections precinct files, not the pinned feed (owner-approved, Phase 15). The feed stopped at a partial count; the state's file is the one the feed was parsed from. Supersedes D-068 for Alaska only.
+- D-074 Alaska's HD99 (federal overseas absentee) votes go to unit `02999` (owner-approved, Phase 15). The feed's blank county rows are these votes, not copies of the statewide rows as MASTER_PLAN Phase 15 assumed.
+- D-075 Alaska write-ins are derived per precinct as ballots minus undervotes, overvotes and named votes; the sums equal the summary report's write-in lines.
 
 ## Process
 - D-080 Texas slice first, then features, then geographic breadth. Proves the path before scaling.

@@ -15,7 +15,7 @@ value is null, never 0, and a race with any null county is not emitted; it is li
 
 | State | On the map | Not emitted | Note |
 |---|---|---|---|
-| AK | none | none | MEDSL reports Alaska by 40 state house districts, not boroughs. Alaska is built in Phase 15. |
+| AK | none | none | No statewide executive office found in the MEDSL file for 2024. |
 | AL | Public Service Commission President | none |  |
 | AR | Treasurer | none |  |
 | AZ | none | corporation-commissioner |  |

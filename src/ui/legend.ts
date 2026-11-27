@@ -2,6 +2,7 @@ import { fmtCount } from '../domain/format.ts';
 import { binsForScale, gradientLegend, type ScaleSpec } from '../domain/scales.ts';
 import { BASIS_NOTE, METRICS } from './explain.ts';
 import type { Basis, MetricId } from '../domain/types.ts';
+import { COUNTY_NOUN, type UnitNoun } from '../domain/states.ts';
 import type { Bin } from '../domain/scales.ts';
 import { BASIS_METRICS, CANDIDATE_METRICS } from '../domain/view.ts';
 
@@ -41,6 +42,7 @@ export function legendModel(
   labelA: string,
   labelB: string,
   cands?: { a: string; b: string; d?: string; r?: string },
+  noun: UnitNoun = COUNTY_NOUN,
 ): LegendModel {
   const info = METRICS[metric];
   const fmt = edgeFormatter(spec.unit);
@@ -70,12 +72,12 @@ export function legendModel(
     const to = `${cands.b} (${labelB})`;
     neg = `◀ ${to} got fewer votes than ${from} (purple)`;
     pos = `${to} got more votes than ${from} (green) ▶`;
-    who = `Green counties: ${cands.b} did better than ${cands.a}. Purple counties: ${cands.b} did worse than ${cands.a}.`;
+    who = `Green ${noun.many}: ${cands.b} did better than ${cands.a}. Purple ${noun.many}: ${cands.b} did worse than ${cands.a}.`;
   }
   if (metric === 'head_to_head' && cands?.d && cands.r) {
     neg = `◀ ${cands.r} leads (red)`;
     pos = `${cands.d} leads (blue) ▶`;
-    who = `Red counties: ${cands.r} gets more votes. Blue counties: ${cands.d} gets more votes.`;
+    who = `Red ${noun.many}: ${cands.r} gets more votes. Blue ${noun.many}: ${cands.d} gets more votes.`;
   }
   return {
     title: `${info.label} (${UNIT_TITLE[spec.unit]})`,
@@ -96,12 +98,13 @@ export function renderLegend(
   labelA: string,
   labelB: string,
   cands?: { a: string; b: string; d?: string; r?: string },
+  noun: UnitNoun = COUNTY_NOUN,
 ): HTMLElement {
   const el = document.createElement('section');
   el.id = 'legend';
   el.setAttribute('aria-label', 'Legend');
   const info = METRICS[metric];
-  const m = legendModel(metric, spec, basis, labelA, labelB, cands);
+  const m = legendModel(metric, spec, basis, labelA, labelB, cands, noun);
   let scaleHtml: string;
   if (m.gradient) {
     const css = m.gradient.stops.map((x) => `${x.color} ${(x.pos * 100).toFixed(1)}%`).join(', ');
@@ -121,7 +124,7 @@ export function renderLegend(
     <p class="dir"><span class="${m.cls[0]}">${esc(m.neg)}</span> · <span class="${m.cls[1]}">${esc(m.pos)}</span></p>
     ${m.who ? `<p class="who">${esc(m.who)}</p>` : ''}
     ${scaleHtml}
-    <details class="more"><summary>About this scale</summary><p class="note">${info.define(labelA, labelB)} ${m.notes.join(' ')}</p></details>`;
+    <details class="more"><summary>About this scale</summary><p class="note">${info.define(labelA, labelB, noun.one)} ${m.notes.join(' ')}</p></details>`;
   return el;
 }
 

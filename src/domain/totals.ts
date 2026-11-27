@@ -1,5 +1,6 @@
 // Statewide candidate vote totals for a pair of races. Pure; no DOM.
 import { aggregateCandidate, aggregateUnits, commonUnits } from './aggregate.ts';
+import { isUnallocated } from './states.ts';
 import type { RaceFile } from './types.ts';
 import { headToHeadSides, type ViewSpec } from './view.ts';
 
@@ -91,6 +92,8 @@ export function headToHeadSummary(
     if (dv === null || rv === null) continue;
     dTotal += dv;
     rTotal += rv;
+    // Votes tied to no map unit count in the totals but are not a county or district that anyone wins.
+    if (isUnallocated(u)) continue;
     if (dv > rv) dWon++;
     else if (rv > dv) rWon++;
     else ties++;

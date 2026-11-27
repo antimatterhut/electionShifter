@@ -1,9 +1,16 @@
 import { geoConicEqualArea, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
+import { unitNoun } from '../domain/states.ts';
 
 const W = 800;
 const H = 760;
 const NS = 'http://www.w3.org/2000/svg';
+
+/** Conic equal-area settings. Alaska is far from the other states and crosses the antimeridian, so it has its own. */
+function projectionFor(statePo: string) {
+  const [lon, parallels]: [number, [number, number]] = statePo === 'AK' ? [154, [55, 65]] : [100, [27.5, 35]];
+  return geoConicEqualArea().rotate([lon, 0]).parallels(parallels);
+}
 
 export interface UnitPaint {
   fill: string | null; // null = missing (hatched)
@@ -14,12 +21,9 @@ export interface UnitPaint {
  * Draws one SVG path per unit, projected with a conic equal-area projection
  * fit to the state. Returns the svg element.
  */
-export function renderMap(topo: any, paint: (unitId: string, name: string) => UnitPaint): SVGSVGElement {
+export function renderMap(topo: any, paint: (unitId: string, name: string) => UnitPaint, statePo = ''): SVGSVGElement {
   const fc = feature(topo, topo.objects.counties) as unknown as GeoJSON.FeatureCollection;
-  const projection = geoConicEqualArea()
-    .rotate([100, 0])
-    .parallels([27.5, 35])
-    .fitExtent(
+  const projection = projectionFor(statePo).fitExtent(
     [
       [10, 10],
       [W - 10, H - 10],
@@ -31,7 +35,7 @@ export function renderMap(topo: any, paint: (unitId: string, name: string) => Un
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'County map');
+  svg.setAttribute('aria-label', `${unitNoun(statePo).title} map`);
   svg.id = 'map';
 
   const defs = document.createElementNS(NS, 'defs');

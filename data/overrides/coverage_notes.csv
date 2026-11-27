@@ -1,5 +1,4 @@
 year,state_po,office,state,note
-2026,AK,all,pending,"Feed has county rows. Alaska uses House districts; built in Phase 15."
 2026,AL,all,statewide_only,"Feed has statewide totals only (no county rows). Planned for Phase 16."
 2026,CA,all,statewide_only,"Feed has statewide totals only (no county rows). Planned for Phase 16."
 2026,DC,all,pending,"Not in the feed. Planned for Phase 17."
@@ -30,4 +29,3 @@ year,state_po,office,state,note
 2026,WI,all,partial,"Feed has results for two counties only. Planned for Phase 16."
 2026,WV,all,pending,"Not in the feed. Planned for Phase 17."
 2026,WY,all,pending,"Feed has a candidate list only, with no results. Planned for Phase 17."
-2024,AK,all,pending,"MEDSL reports Alaska by 40 state house districts, not boroughs. Alaska is built in Phase 15."

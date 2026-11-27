@@ -26,10 +26,10 @@ for (const m of manifest.races) {
 }
 
 /**
- * Name parts that are also ordinary words in code (e.g. mapshaper's `id-field`, the CSS color `white`, the state name Washington, the Green party and color, a `short` label field, the CSS keyword `block`). They are still
+ * Name parts that are also ordinary words in code (e.g. mapshaper's `id-field`, the CSS color `white`, the state name Washington, the Green party and color, a `short` label field, the CSS keyword `block`, the state name West Virginia). They are still
  * caught as part of a full name; only the bare word is exempt.
  */
-const COMMON_WORDS = new Set(['FIELD', 'WHITE', 'WASHINGTON', 'GREEN', 'SHORT', 'BLOCK']);
+const COMMON_WORDS = new Set(['FIELD', 'WHITE', 'WASHINGTON', 'GREEN', 'SHORT', 'BLOCK', 'WEST']);
 
 /** Full names plus each name part of 4+ letters (so a surname alone is caught). */
 const needles = new Set<string>();

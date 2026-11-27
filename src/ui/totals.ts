@@ -1,6 +1,8 @@
 // Statewide vote totals per candidate, plus a head-to-head line for the two chosen candidates.
 import { fmtCount, titleCase } from '../domain/format.ts';
 import { headToHeadSummary, pairTotals, votesFor, type RaceTotals } from '../domain/totals.ts';
+import { commonUnits } from '../domain/aggregate.ts';
+import { COUNTY_NOUN, isUnallocated, type UnitNoun } from '../domain/states.ts';
 import type { RaceFile } from '../domain/types.ts';
 import { defaultCandidate } from '../domain/view.ts';
 
@@ -17,18 +19,43 @@ export interface TotalsContext {
   candA: string | null;
   candB: string | null;
   stateName: string;
+  noun?: UnitNoun;
+}
+
+/**
+ * Says which map units the totals cover. Votes tied to no map unit are not counted as a unit; the text says whether
+ * they are in the totals (both races report them) or left out (only one race does).
+ */
+export function coverageText(a: RaceFile, b: RaceFile, unitIds: readonly string[], noun: UnitNoun = COUNTY_NOUN): string {
+  const used = commonUnits(a, b, unitIds);
+  const mapped = unitIds.filter((u) => !isUnallocated(u));
+  const usedMapped = used.filter((u) => !isUnallocated(u)).length;
+  let text =
+    mapped.length > usedMapped
+      ? `Counted over the ${usedMapped} of ${mapped.length} ${noun.many} with data in both races.`
+      : `All ${usedMapped} ${noun.many} counted.`;
+  const loose = unitIds.filter(isUnallocated);
+  if (loose.some((u) => used.includes(u))) text += ` Votes not assigned to a ${noun.one} are included.`;
+  else if (loose.some((u) => a.units.includes(u) || b.units.includes(u)))
+    text += ` Votes not assigned to a ${noun.one} are left out because only one of the races reports them.`;
+  return text;
 }
 
 const candName = (race: RaceFile, id: string | null) => {
   const c = race.candidates.find((x) => x.candidate_id === id);
-  return c ? `${titleCase(c.name)} (${c.party})` : null;
+  return c ? `${titleCase(c.name)}${c.party === '' ? '' : ` (${c.party})`}` : null;
 };
+
+/** " (DEM)", or nothing for a candidate the source lists with no party. */
+function partyTag(party: string): string {
+  return party === '' ? '' : ` (${esc(party)})`;
+}
 
 function table(label: string, t: RaceTotals, chosen: string | null): string {
   const rows = t.rows
     .map(
       (r) =>
-        `<tr${r.candidateId === chosen ? ' class="chosen"' : ''}><th scope="row">${esc(titleCase(r.name))} <span class="party">(${esc(r.party)})</span></th><td>${fmtCount(r.votes)}</td><td>${r.share === null ? 'n/a' : r.share.toFixed(1) + '%'}</td></tr>`,
+        `<tr${r.candidateId === chosen ? ' class="chosen"' : ''}><th scope="row">${esc(titleCase(r.name))} <span class="party">${partyTag(r.party)}</span></th><td>${fmtCount(r.votes)}</td><td>${r.share === null ? 'n/a' : r.share.toFixed(1) + '%'}</td></tr>`,
     )
     .join('');
   return `<table class="totals-table"><caption>${esc(label)}</caption>
@@ -48,7 +75,7 @@ export function renderTotals(host: HTMLElement, ctx: TotalsContext, onPick: (sid
 
   const opts = (race: RaceFile, sel: string | null) =>
     race.candidates
-      .map((c) => `<option value="${esc(c.candidate_id)}"${c.candidate_id === sel ? ' selected' : ''}>${esc(titleCase(c.name))} (${esc(c.party)})</option>`)
+      .map((c) => `<option value="${esc(c.candidate_id)}"${c.candidate_id === sel ? ' selected' : ''}>${esc(titleCase(c.name))}${partyTag(c.party)}</option>`)
       .join('');
 
   const nameOf = (race: RaceFile, id: string | null) => {
@@ -76,7 +103,6 @@ export function renderTotals(host: HTMLElement, ctx: TotalsContext, onPick: (sid
         ? `${A} and ${B} have exactly the same number of votes: ${fmtCount(va)}.`
         : `${diff > 0 ? A : B} has ${fmtCount(Math.abs(diff))} more votes: ${fmtCount(diff > 0 ? va : vb)} to ${fmtCount(diff > 0 ? vb : va)}.`;
   }
-  const missing = t.requested - t.used;
   host.innerHTML = `
     <h2>Total votes, ${esc(ctx.stateName)}</h2>
     <div class="row">
@@ -87,9 +113,7 @@ export function renderTotals(host: HTMLElement, ctx: TotalsContext, onPick: (sid
     </div>
     <p id="totals-verdict"><strong>${esc(verdict)}</strong></p>
     <div class="totals-grid">${table(ctx.labelA, t.a, ia)}${table(ctx.labelB, t.b, ib)}</div>
-    <p class="sub">This is a what-if built from two different elections: each candidate's real votes, with no adjustment for turnout differences between the years.${
-      missing > 0 ? ` Counted over the ${t.used} of ${t.requested} counties with data in both races.` : ` All ${t.used} counties counted.`
-    }</p>`;
+    <p class="sub">This is a what-if built from two different elections: each candidate's real votes, with no adjustment for turnout differences between the years. ${esc(coverageText(ctx.raceA, ctx.raceB, ctx.unitIds, ctx.noun))}</p>`;
   host.querySelector('#tot-a')!.addEventListener('change', (e) => onPick('A', (e.target as HTMLSelectElement).value));
   host.querySelector('#tot-b')!.addEventListener('change', (e) => onPick('B', (e.target as HTMLSelectElement).value));
 }

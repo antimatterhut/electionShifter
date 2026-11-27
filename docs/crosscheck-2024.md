@@ -198,7 +198,6 @@ Counties differing by more than max(50 votes, 0.1%): 1 of 254. Largest single co
 
 ## Geography left out of 2024
 
-- AK (pending): MEDSL reports Alaska by 40 state house districts, not boroughs. Alaska is built in Phase 15.
 - medsl-countypres MO "KANSAS CITY": Kansas City's separate election board reports its own results. They cover parts of Jackson, Clay and Platte counties and cannot be assigned to a county without an allocation estimate, so they are left out of every county unit. The race fails Tier 2 and is marked partial.
 - medsl-2024 MO "KANSAS CITY": Kansas City's separate election board reports its own results. They cover parts of Jackson, Clay and Platte counties and cannot be assigned to a county without an allocation estimate, so they are left out of every county unit. The race fails Tier 2 and is marked partial.
 - medsl-2024 ME "STATEWIDE UOCAVA": Overseas and military ballots are reported statewide and are not tied to a county, so they are left out of every county unit. The race is marked partial if that makes it fail Tier 2.

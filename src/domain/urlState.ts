@@ -1,5 +1,6 @@
 // Shareable view state <-> URL query string. Pure; no DOM. Invalid input never throws: each bad
 // value falls back to the default and adds a notice.
+import { unitNoun } from './states.ts';
 import type { Basis, MetricId } from './types.ts';
 import { METRIC_IDS, type Which } from './view.ts';
 
@@ -110,7 +111,7 @@ export function parseUrlState(search: string, known: UrlKnown): ParsedUrl {
         state.group.push(id);
       } else dropped++;
     }
-    if (dropped > 0) notices.push(`Ignored ${dropped} invalid or repeated county id${dropped === 1 ? '' : 's'} in the group.`);
+    if (dropped > 0) notices.push(`Ignored ${dropped} invalid or repeated ${unitNoun(known.defaults.state).one} id${dropped === 1 ? '' : 's'} in the group.`);
   }
   const gname = p.get('gname');
   if (gname !== null) state.groupName = gname.slice(0, MAX_NAME);

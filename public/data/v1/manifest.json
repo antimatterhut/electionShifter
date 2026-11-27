@@ -1,8 +1,34 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "2a800f4ab4731a9eed673e7a6166c76cb5c2fca49dc078c8df8f201db9b5c7f3",
+  "build_hash": "f26d5135923b8fd1374b214f620fb0e5fe9d1581d6c596c5630e4b30b543570a",
   "races": [
+    {
+      "race_id": "2024-AK-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "AK",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2024-11-30",
+      "source_ids": [
+        "ak-doe-2024"
+      ],
+      "source_label": "Alaska Division of Elections official results by precinct",
+      "file": "races/2024/AK/2024-AK-president-gen.json",
+      "unit_count": 41,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Alaska uses ranked-choice voting: these are first-round (first-choice) votes. HD99 federal overseas ballots belong to no district ('Not assigned to a district'). Write-ins are derived from ballot counts.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
     {
       "race_id": "2024-AL-president-gen",
       "year": 2024,
@@ -3644,6 +3670,58 @@
       }
     },
     {
+      "race_id": "2026-AK-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AK",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-23",
+      "source_ids": [
+        "ak-doe-2026"
+      ],
+      "source_label": "Alaska Division of Elections results by precinct (marked official 2026-11-23)",
+      "file": "races/2026/AK/2026-AK-governor-gen.json",
+      "unit_count": 40,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Alaska uses ranked-choice voting: these are first-round (first-choice) votes. DEM/NON counts as Democratic. Write-ins are derived from ballot counts. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-AK-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AK",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-23",
+      "source_ids": [
+        "ak-doe-2026"
+      ],
+      "source_label": "Alaska Division of Elections results by precinct (marked official 2026-11-23)",
+      "file": "races/2026/AK/2026-AK-us-senate-gen.json",
+      "unit_count": 41,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Alaska uses ranked-choice voting: these are first-round (first-choice) votes. HD99 federal overseas ballots belong to no district ('Not assigned to a district'). Write-ins are derived from ballot counts. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-AR-attorney-general-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -6924,9 +7002,9 @@
     {
       "year": 2024,
       "state_po": "AK",
-      "office": "all",
-      "state": "pending",
-      "note": "MEDSL reports Alaska by 40 state house districts, not boroughs. Alaska is built in Phase 15."
+      "office": "president",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2024,
@@ -8037,9 +8115,16 @@
     {
       "year": 2026,
       "state_po": "AK",
-      "office": "all",
-      "state": "pending",
-      "note": "Feed has county rows. Alaska uses House districts; built in Phase 15."
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AK",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,

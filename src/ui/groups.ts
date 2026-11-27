@@ -11,6 +11,7 @@ import {
   rawShift,
   turnoutChange,
 } from '../domain/metrics.ts';
+import { COUNTY_NOUN, type UnitNoun } from '../domain/states.ts';
 import type { MetricId, MetricResult, RaceFile, Totals } from '../domain/types.ts';
 import { defaultCandidate, headToHeadSides, notComparable, type ViewSpec } from '../domain/view.ts';
 import { METRICS } from './explain.ts';
@@ -111,9 +112,9 @@ export function summarizeGroup(spec: ViewSpec, a: RaceFile, b: RaceFile, unitIds
 }
 
 /** "2 of 5 counties have data", or null when nothing is missing. */
-export function disclosure(s: GroupSummary): string | null {
+export function disclosure(s: GroupSummary, noun: UnitNoun = COUNTY_NOUN): string | null {
   if (s.missing.length === 0) return null;
-  return `${s.used.length} of ${s.requested.length} ${s.requested.length === 1 ? 'county has' : 'counties have'} data in both races.`;
+  return `${s.used.length} of ${s.requested.length} ${s.requested.length === 1 ? `${noun.one} has` : `${noun.many} have`} data in both races.`;
 }
 
 function esc(s: string): string {
@@ -127,6 +128,8 @@ export interface GroupContext {
   labelA: string;
   labelB: string;
   unitName: (id: string) => string;
+  /** Word for the map units; county when omitted. */
+  noun?: UnitNoun;
 }
 
 export interface GroupPanel {
@@ -154,9 +157,10 @@ export function mountGroupPanel(
   let name = restore && restore.ids.length > 0 ? restore.name : '';
 
   const render = () => {
+    const noun = ctx.noun ?? COUNTY_NOUN;
     const keepFocus = host.contains(document.activeElement) && (document.activeElement as HTMLElement).id === 'group-name';
     if (selected.length === 0) {
-      host.innerHTML = `<h2>County group</h2><p class="hint">Click counties on the map (or press Enter on a focused county) to add them to a group.</p>`;
+      host.innerHTML = `<h2>${noun.title} group</h2><p class="hint">Click ${noun.many} on the map (or press Enter on a focused ${noun.one}) to add them to a group.</p>`;
       return;
     }
     const s = summarizeGroup(ctx.spec, ctx.raceA, ctx.raceB, selected);
@@ -165,7 +169,7 @@ export function mountGroupPanel(
     const cur =
       blocked !== null ? blocked : s.current.value === null ? 'n/a' : fmtMetric(ctx.spec.metric, s.current.value);
     const na = (r: MetricResult, f: (n: number) => string) => (r.value === null ? 'n/a' : f(r.value));
-    const note = disclosure(s);
+    const note = disclosure(s, noun);
     const list = selected
       .map((id) => {
         const gone = s.missing.includes(id);
@@ -175,7 +179,7 @@ export function mountGroupPanel(
     const row = (label: string, t: Totals | null) =>
       `<tr><th scope="row">${esc(label)}</th><td>${t ? fmtCount(t.d) : 'n/a'}</td><td>${t ? fmtCount(t.r) : 'n/a'}</td><td>${t ? fmtCount(t.t) : 'n/a'}</td></tr>`;
     host.innerHTML = `
-      <h2>${name ? esc(name) : 'County group'}</h2>
+      <h2>${name ? esc(name) : `${noun.title} group`}</h2>
       <label>Group name (optional) <input id="group-name" type="text" maxlength="60" value="${esc(name)}"></label>
       <ul id="group-list">${list}</ul>
       <button type="button" id="group-clear">Clear group</button>
@@ -190,7 +194,7 @@ export function mountGroupPanel(
         <li><strong>Raw margin shift:</strong> <span id="group-raw">${esc(na(s.rawShift, fmtVotes))}</span></li>
         <li><strong>Turnout change:</strong> <span id="group-turnout">${esc(na(s.turnoutPct, fmtPct))}</span></li>
       </ul>
-      <p class="sub">Votes are summed across the counties first; percentages are computed from the sums.</p>`;
+      <p class="sub">Votes are summed across the ${noun.many} first; percentages are computed from the sums.</p>`;
     if (keepFocus) {
       const input = host.querySelector<HTMLInputElement>('#group-name')!;
       input.focus();
@@ -217,7 +221,7 @@ export function mountGroupPanel(
     if (t.id === 'group-name') {
       name = t.value;
       const h = host.querySelector('h2');
-      if (h) h.textContent = name || 'County group';
+      if (h) h.textContent = name || `${(ctx.noun ?? COUNTY_NOUN).title} group`;
       onChange([...selected]);
     }
   });

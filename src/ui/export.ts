@@ -143,12 +143,20 @@ export function buildExportSvg(i: ExportInput): string {
   races += textLines(LEGEND_BOX.x, racesY + 62, wrap(`To: ${i.races.b}`, 62), 20, '#222');
   body += `<g id="x-races">${races}</g>`;
 
-  // Footer: sources, status, link.
-  const src = wrap(`Sources: ${i.sources.join(' ')}`, 200);
+  // Footer: sources, status, link. Long method notes shrink the source text so the status and link stay on the image.
   const urlLines = wrap(i.url, 190);
+  let size = 14;
+  let src: string[];
+  let statusY: number;
+  for (;;) {
+    src = wrap(`Sources: ${i.sources.join(' ')}`, Math.floor((200 * 14) / size));
+    statusY = 892 + src.length * Math.ceil(size * 1.35) + 4;
+    const lastBaseline = statusY + 22 + (urlLines.length - 1) * 13 * 1.35;
+    if (lastBaseline <= EXPORT_H - 6 || size <= 9) break;
+    size--;
+  }
   let foot = `<line x1="40" x2="${EXPORT_W - 40}" y1="868" y2="868" stroke="#ccc"/>`;
-  foot += textLines(40, 892, src, 14, '#444');
-  const statusY = 892 + src.length * 19 + 4;
+  foot += textLines(40, 892, src, size, '#444');
   foot += `<text x="40" y="${statusY}" font-size="14" font-weight="700" fill="${i.unofficial ? '#8a5a00' : '#1a7f37'}">Status: ${esc(i.statusText)}</text>`;
   foot += textLines(40, statusY + 22, urlLines, 13, '#555');
   body += `<g id="x-footer">${foot}</g>`;
