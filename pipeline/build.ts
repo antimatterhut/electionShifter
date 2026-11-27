@@ -2,14 +2,17 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, wr
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { parse } from 'csv-parse/sync';
+import { crosscheckMarkdown, type CheckedRace } from './crosscheck.ts';
 import { coverageMarkdown, sortCoverage, type CoverageRace, type CoverageRow } from './coverage.ts';
 import { loadCrosswalk } from './crosswalk.ts';
-import { MEDSL_PINNED_SHA, MEDSL_SOURCE_ID, MEDSL_REPO } from './fetch/medsl.ts';
+import { MEDSL_COUNTYPRES_SOURCE_ID, MEDSL_PINNED_SHA, MEDSL_SOURCE_ID, MEDSL_REPO, TONMCG_FILE, TONMCG_SOURCE_ID } from './fetch/medsl.ts';
 import { buildGeo, GEO_VERSION } from './geo.ts';
 import { sha256, verifySnapshot } from './lib/hash.ts';
 import { latestSnapshot } from './lib/snapshot.ts';
 import { buildRace } from './normalize.ts';
 import { medslReference, REFERENCE_COLUMNS } from './sources/medsl.ts';
+import { medslCountyAdapter } from './sources/medsl-county.ts';
+import { medslSenateAdapter } from './sources/medsl-senate.ts';
 import { pushbuildAdapter } from './sources/pushbuild.ts';
 import { tlcAdapter } from './sources/tlc.ts';
 import { STATEWIDE_UNIT, type AdapterResult, type RaceFile, type RaceMapRow, type ReferenceRow } from './types.ts';
@@ -37,25 +40,32 @@ export function referencePath(root: string): string {
   return join(root, 'data/reference/statewide_totals.csv');
 }
 
-/** MEDSL state files that serve as the independent Tier 2 reference, by race. */
-const MEDSL_REFERENCE_RACES = [
-  { race_id: '2024-TX-president-gen', file: '2024-president-state.csv', office: 'US PRESIDENT' },
-  { race_id: '2024-TX-us-senate-gen', file: '2024-senate-state.csv', office: 'US SENATE' },
-];
+/** MEDSL state files that serve as the independent Tier 2 reference, by office. */
+const MEDSL_REFERENCE_FILES: Record<string, { file: string; office: string }> = {
+  president: { file: '2024-president-state.csv', office: 'US PRESIDENT' },
+  'us-senate': { file: '2024-senate-state.csv', office: 'US SENATE' },
+};
 
-/** Regenerate the Tier 2 reference file for 2024 President and Senate from the pinned MEDSL snapshot. */
+/**
+ * Regenerate the Tier 2 reference file for every 2024 President and Senate race in race_map.csv from
+ * the pinned MEDSL state files. A race the state file does not cover (Nebraska's special election)
+ * gets no rows, so it cannot be marked certified.
+ */
 export function writeReference(root: string): string {
   const map = readCsv<RaceMapRow>(join(root, 'data/overrides/race_map.csv'));
   const dir = snapshotFor(root, MEDSL_SOURCE_ID);
   const snapshot = dir.split(/[\\/]/).pop()!;
   const lines = [REFERENCE_COLUMNS.join(',')];
-  for (const q of MEDSL_REFERENCE_RACES) {
-    const m = map.find((x) => x.race_id === q.race_id);
-    if (m === undefined) throw new Error(`${q.race_id} missing from race_map.csv`);
+  const wanted = map
+    .filter((m) => m.year === '2024' && MEDSL_REFERENCE_FILES[m.office] !== undefined)
+    .sort((a, b) => (a.race_id < b.race_id ? -1 : 1));
+  for (const m of wanted) {
+    const q = MEDSL_REFERENCE_FILES[m.office]!;
     const rows = medslReference(readFileSync(join(dir, q.file), 'utf8'), {
       race_id: m.race_id,
       state_po: m.state_po,
       office: q.office,
+      special: m.seat === 'special',
       source_url: `https://github.com/${MEDSL_REPO}/blob/${MEDSL_PINNED_SHA}/${q.file}`,
       retrieved: snapshot,
       commit: MEDSL_PINNED_SHA,
@@ -82,6 +92,9 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   const mapPath = join(root, 'data/overrides/race_map.csv');
   const map = readCsv<RaceMapRow>(mapPath);
   const refs = readCsv<ReferenceRow>(referencePath(root));
+  const gapsPath = join(root, 'data/overrides/unit_gaps.csv');
+  const unitGaps = readCsv<{ source_id: string; state_po: string; unit_id: string; reason: string }>(gapsPath);
+  for (const g of unitGaps) if (!xw.unitIds.has(g.unit_id)) throw new Error(`unit_gaps.csv: unknown unit ${g.unit_id}`);
 
   const hashInputs: string[] = [
     `units.csv:${sha256(geo.unitsCsv)}`,
@@ -89,11 +102,13 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     `statewide_totals.csv:${sha256(readFileSync(referencePath(root)))}`,
     `aliases.csv:${sha256(readFileSync(join(root, 'data/crosswalk/aliases.csv')))}`,
     `coverage_notes.csv:${sha256(readFileSync(join(root, 'data/overrides/coverage_notes.csv')))}`,
+    `unit_gaps.csv:${sha256(readFileSync(gapsPath))}`,
     `excluded_rows.csv:${sha256(readFileSync(join(root, 'data/overrides/excluded_rows.csv')))}`,
     `census:${sha256(readFileSync(join(snapshotFor(root, 'census-cb'), 'SOURCE.json')))}`,
   ];
   const seenSnapshots = new Set<string>();
 
+  const checkedRaces: CheckedRace[] = [];
   const metas: Record<string, unknown>[] = [];
   const coverage: CoverageRow[] = [];
   for (const m of [...map].sort((a, b) => (a.race_id < b.race_id ? -1 : 1))) {
@@ -106,25 +121,62 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     let res: AdapterResult;
     if (m.source_id.startsWith('pushbuild')) res = pushbuildAdapter(text, [m], xw);
     else if (m.source_id.startsWith('tlc')) res = tlcAdapter(text, m, xw);
+    else if (m.source_id === MEDSL_COUNTYPRES_SOURCE_ID) res = medslCountyAdapter(text, m, xw);
+    else if (m.source_id === MEDSL_SOURCE_ID) res = medslSenateAdapter(text, m, xw);
     else throw new Error(`No adapter for source ${m.source_id}`);
 
     const units = xw.stateUnits(m.state_po);
     const race: RaceFile = buildRace(m.race_id, units, res.rows);
+    // A unit listed in unit_gaps.csv has no row of its own in this source (its votes are reported inside
+    // another unit). It stays null in the emitted race; every other unit must be complete.
+    const gaps = new Set(unitGaps.filter((g) => g.source_id === m.source_id && g.state_po === m.state_po).map((g) => g.unit_id));
+    const checked: RaceFile = gaps.size === 0 ? race : buildRace(m.race_id, units.filter((u) => !gaps.has(u)), res.rows);
+    for (const g of gaps) if (res.rows.some((r) => r.unit_id === g)) throw new Error(`${m.race_id}: unit ${g} is declared a gap but has rows`);
+    const isMedsl = m.source_id === MEDSL_COUNTYPRES_SOURCE_ID || m.source_id === MEDSL_SOURCE_ID;
 
-    // An unofficial feed race whose county rows do not reproduce the feed's own statewide row (or
-    // that lacks a county) is "partial": recorded in the coverage matrix, never emitted.
-    // Everything else, including every other source, still fails the build.
+    // A race that fails validation because of rows that cannot be assigned to a unit is "partial":
+    // recorded in the coverage matrix, never emitted. This applies to unofficial feed races (Tier 1) and
+    // to MEDSL races (completeness or Tier 2). Every other source still fails the build.
+    // Tier 2 as reported for every MEDSL race, whether or not the race is certified or emitted.
+    let report: Pick<CheckedRace, 'tier2' | 'max_diff_pct' | 'note'> = { tier2: 'not checked', max_diff_pct: 0, note: '' };
+    if (isMedsl) {
+      try {
+        assertComplete(checked);
+        report = { tier2: 'pass', max_diff_pct: stable(tier2(checked, refs)), note: '' };
+      } catch (e) {
+        const msg = String((e as Error).message).split('\n').slice(0, 3).join(' ').replace(/\s+/g, ' ').trim();
+        report = { tier2: msg.includes('FAILED') ? 'fail' : 'not checked', max_diff_pct: 0, note: msg };
+      }
+    }
+    const record = (emitted: boolean) => {
+      if (!isMedsl) return;
+      checkedRaces.push({
+        race_id: m.race_id,
+        state_po: m.state_po,
+        office: m.office,
+        status: m.status,
+        emitted,
+        ...report,
+        derived_zero: res.derived_zero?.length ?? 0,
+        race,
+      });
+    };
     let t1: 'pass' | 'na' = 'na';
     let t2: 'pass' | 'pending' = 'pending';
     let maxDiff = 0;
+    const mayBePartial = (m.source_id.startsWith('pushbuild') && m.status === 'unofficial') || isMedsl;
     try {
-      assertComplete(race);
+      assertComplete(checked);
       if (res.statewide.length > 0) {
-        maxDiff = Math.max(maxDiff, tier1(race, buildRace(m.race_id, [STATEWIDE_UNIT], res.statewide)));
+        maxDiff = Math.max(maxDiff, tier1(checked, buildRace(m.race_id, [STATEWIDE_UNIT], res.statewide)));
         t1 = 'pass';
       }
+      if (m.status === 'certified') {
+        maxDiff = Math.max(maxDiff, tier2(checked, refs));
+        t2 = 'pass';
+      }
     } catch (e) {
-      if (!(m.source_id.startsWith('pushbuild') && m.status === 'unofficial')) throw e;
+      if (!mayBePartial) throw e;
       coverage.push({
         year: Number(m.year),
         state_po: m.state_po,
@@ -132,12 +184,10 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
         state: 'partial',
         note: `Not emitted: ${String((e as Error).message).split('\n').slice(0, 3).join(' ').replace(/\s+/g, ' ').trim()}`,
       });
+      record(false);
       continue;
     }
-    if (m.status === 'certified') {
-      maxDiff = Math.max(maxDiff, tier2(race, refs));
-      t2 = 'pass';
-    }
+    record(true);
 
     const file = `races/${m.year}/${m.state_po}/${m.race_id}.json`;
     out.set(`${V1}/${file}`, JSON.stringify(race) + '\n');
@@ -179,8 +229,42 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   out.set(`${V1}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
   const unitCounts = new Map<string, number>();
   for (const u of xw.units) unitCounts.set(u.state_po, (unitCounts.get(u.state_po) ?? 0) + 1);
+  const tonDir = snapshotFor(root, TONMCG_SOURCE_ID);
+  hashInputs.push(`${TONMCG_SOURCE_ID}:${sha256(readFileSync(join(tonDir, 'SOURCE.json')))}`);
+  const txMedsl = medslTexas(root, xw, map);
+  const tlcPres = metas.find((x) => x.race_id === '2024-TX-president-gen');
+  if (tlcPres === undefined) throw new Error('2024-TX-president-gen missing; cannot compare Texas with MEDSL');
+  const tlcRace = JSON.parse(out.get(`${V1}/${(tlcPres as { file: string }).file}`)!) as RaceFile;
+  const geography = [
+    ...coverage2024Notes(root),
+    ...readCsv<{ source_id: string; state_po: string; source_label: string; reason: string }>(join(root, 'data/overrides/excluded_rows.csv'))
+      .filter((r) => r.source_id.startsWith('medsl'))
+      .map((r) => `${r.source_id} ${r.state_po} "${r.source_label}": ${r.reason}`),
+    ...unitGaps.map((g) => `${g.source_id} ${g.state_po} unit ${g.unit_id}: ${g.reason}`),
+  ];
+  out.set(
+    'docs/crosscheck-2024.md',
+    crosscheckMarkdown(checkedRaces, readFileSync(join(tonDir, TONMCG_FILE), 'utf8'), { medsl: txMedsl, tlc: tlcRace }, { geography }),
+  );
   out.set('docs/coverage-2026.md', coverageMarkdown(2026, manifest.coverage, metas as unknown as CoverageRace[], unitCounts));
   return out;
+}
+
+/** 2024 coverage rows that say a state is waiting for a later phase. */
+function coverage2024Notes(root: string): string[] {
+  return readCsv<{ year: string; state_po: string; office: string; state: string; note: string }>(join(root, 'data/overrides/coverage_notes.csv'))
+    .filter((r) => r.year === '2024')
+    .map((r) => `${r.state_po} (${r.state}): ${r.note}`);
+}
+
+/** The MEDSL county file read for Texas only, to compare with the Texas Legislative Council race. */
+function medslTexas(root: string, xw: ReturnType<typeof loadCrosswalk>, map: RaceMapRow[]): RaceFile {
+  const any = map.find((m) => m.source_id === MEDSL_COUNTYPRES_SOURCE_ID);
+  if (any === undefined) throw new Error('No MEDSL president row in race_map.csv');
+  const dir = snapshotFor(root, MEDSL_COUNTYPRES_SOURCE_ID);
+  const m: RaceMapRow = { ...any, state_po: 'TX', race_id: '2024-TX-president-gen' };
+  const res = medslCountyAdapter(readFileSync(join(dir, any.source_file), 'utf8'), m, xw);
+  return buildRace(m.race_id, xw.stateUnits('TX'), res.rows);
 }
 
 export function writeAll(root: string, files: Map<string, string>): void {

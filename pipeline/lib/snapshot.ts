@@ -23,6 +23,8 @@ export function writeSnapshot(
     upstream_commit: string | null;
     license: string;
     notes: string;
+    /** 'manual' when a person downloaded the files (for example from a site that blocks scripts). Default 'scripted'. */
+    method?: 'scripted' | 'manual';
   },
   files: FetchedFile[],
 ): string {
@@ -36,7 +38,7 @@ export function writeSnapshot(
     source_id: meta.source_id,
     snapshot: meta.snapshot,
     retrieved_at: new Date().toISOString(),
-    method: 'scripted',
+    method: meta.method ?? 'scripted',
     urls: files.map((f) => f.url),
     upstream_commit: meta.upstream_commit,
     license: meta.license,

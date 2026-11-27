@@ -20,9 +20,12 @@ test('the state picker lists every state with races and opens one with its own m
   expect(options).toContain('Texas');
   expect(options).toContain('Virginia');
   expect(options).toContain('Georgia');
-  expect(options).not.toContain('Utah'); // no statewide candidate contest
-  expect(options).not.toContain('Missouri'); // its only race is partial
-  expect(options).toHaveLength(18);
+  // Phase 12 added 2024 President and Senate, so Utah (2024 only) and Missouri (2024 Senate) now have races.
+  expect(options).toContain('Utah');
+  expect(options).toContain('Missouri');
+  // No emitted race at all: Alaska and Connecticut wait for Phases 14-15; Maine and Rhode Island are partial.
+  for (const none of ['Alaska', 'Connecticut', 'Maine', 'Rhode Island']) expect(options).not.toContain(none);
+  expect(options).toHaveLength(47);
 
   await page.locator('#state-pick').selectOption('GA');
   await expect(page.locator('h1')).toContainText('Georgia');
@@ -66,4 +69,33 @@ test('a shared link for another state restores its races and a group of its unit
   await expect(page.locator('#race-a')).toHaveValue('2026-OH-governor-gen');
   await expect(page.locator('#group li[data-unit]')).toHaveCount(2);
   await expect(page.locator('#share-link')).toHaveValue(/^https:\/\/antimatterhut\.github\.io\/electionShifter\/\?.*state=OH/);
+});
+
+test('Phase 12: a state opens on 2024 President vs its 2026 Senate race and every county is painted', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('./?state=GA');
+  await expect(page.locator('#map path[data-unit]')).toHaveCount(159);
+  await expect(page.locator('#map path[data-fill="missing"]')).toHaveCount(0);
+  await expect(page.locator('#year-a option:checked')).toHaveText('2024');
+  await expect(page.locator('#race-a option:checked')).toHaveText('President');
+  await expect(page.locator('#year-b option:checked')).toHaveText('2026');
+  await expect(page.locator('#race-b option:checked')).toHaveText('U.S. Senate');
+  expect(problems).toEqual([]);
+});
+
+test('Phase 12: Hawaii leaves Kalawao blank (hatched), not zero, and the other four counties are painted', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('./?state=HI');
+  await expect(page.locator('#map path[data-unit]')).toHaveCount(5);
+  await expect(page.locator('#map path[data-unit="15005"]')).toHaveAttribute('data-fill', 'missing');
+  await expect(page.locator('#map path[data-fill="missing"]')).toHaveCount(1);
+  expect(problems).toEqual([]);
+});
+
+test('Phase 12: Nebraska offers both 2024 Senate races', async ({ page }) => {
+  await page.goto('./?state=NE');
+  const labels = (await page.locator('#race-a option').allTextContents()).map((l) => l.trim());
+  expect(labels).toContain('U.S. Senate (special)');
+  expect(labels).toContain('U.S. Senate');
+  expect(labels).toContain('President');
 });

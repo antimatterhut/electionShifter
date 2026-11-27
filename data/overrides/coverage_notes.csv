@@ -32,3 +32,5 @@ year,state_po,office,state,note
 2026,WI,all,partial,"Feed has results for two counties only. Planned for Phase 16."
 2026,WV,all,pending,"Not in the feed. Planned for Phase 17."
 2026,WY,all,pending,"Feed has a candidate list only, with no results. Planned for Phase 17."
+2024,AK,all,pending,"MEDSL reports Alaska by 40 state house districts, not boroughs. Alaska is built in Phase 15."
+2024,CT,all,pending,"MEDSL reports Connecticut by the 8 old counties, which are not the 9 planning regions that are the map's units. Excluded until Phase 14."

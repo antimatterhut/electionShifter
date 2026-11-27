@@ -11,6 +11,8 @@
     "data:fetch:pushbuild": "node pipeline/cli.ts fetch-pushbuild",
     "data:fetch:tlc": "node pipeline/cli.ts fetch-tlc",
     "data:fetch:medsl": "node pipeline/cli.ts fetch-medsl",
+    "data:ingest:medsl-county": "node pipeline/cli.ts ingest-medsl-county",
+    "data:fetch:tonmcg": "node pipeline/cli.ts fetch-tonmcg",
     "data:reference": "node pipeline/cli.ts fill-reference",
     "data:build": "node pipeline/cli.ts build",
     "data:verify": "node pipeline/cli.ts verify"

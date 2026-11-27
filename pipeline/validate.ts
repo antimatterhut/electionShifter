@@ -34,6 +34,11 @@ function check(what: string, actual: number, expected: number, tol: Tolerance): 
   };
 }
 
+/** Upper case, no periods or commas, single spaces: "First M. Last" and "FIRST M LAST" match. */
+export function matchKey(s: string): string {
+  return s.toUpperCase().replace(/[.,]/g, '').replace(/s+/g, ' ').trim();
+}
+
 export function sumColumn(col: (number | null)[]): number {
   let s = 0;
   for (const v of col) {
@@ -86,7 +91,7 @@ export function tier2(race: RaceFile, refs: ReferenceRow[], tol: Tolerance = TOL
   for (const { c, sum } of sums) {
     const major = partyInfo(c.party).group === 'D' || partyInfo(c.party).group === 'R';
     if (!major && !top3.has(c.candidate_id)) continue;
-    const hits = mine.filter((r) => c.name.toUpperCase().includes(r.candidate_match.toUpperCase()));
+    const hits = mine.filter((r) => matchKey(c.name).includes(matchKey(r.candidate_match)));
     if (hits.length !== 1) {
       throw new Error(`Tier 2 ${race.race_id}: ${hits.length} reference rows match ${c.name}; need exactly 1`);
     }
@@ -101,9 +106,11 @@ export function assertComplete(race: RaceFile): void {
   const cols = [...race.votes, race.other_votes, race.total_votes];
   for (const col of cols) {
     if (col.length !== n) throw new Error(`${race.race_id}: column length ${col.length} != ${n} units`);
-    for (const v of col) {
-      if (v === null || !Number.isInteger(v) || v < 0) throw new Error(`${race.race_id}: bad vote value ${String(v)}`);
-    }
+    col.forEach((v, i) => {
+      if (v === null || !Number.isInteger(v) || v < 0) {
+        throw new Error(`${race.race_id}: bad vote value ${String(v)} at unit ${race.units[i]}`);
+      }
+    });
   }
   race.units.forEach((u, i) => {
     const t = race.votes.reduce((s, c) => s + c[i]!, 0) + race.other_votes[i]!;

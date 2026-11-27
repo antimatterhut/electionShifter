@@ -206,7 +206,7 @@ describe('coverage matrix', () => {
   });
 
   it('Missouri is the only partial race and says why', () => {
-    const partial = manifest.coverage.filter((c) => c.state === 'partial' && c.office !== 'all');
+    const partial = manifest.coverage.filter((c) => c.year === 2026 && c.state === 'partial' && c.office !== 'all');
     expect(partial.map((c) => `${c.state_po} ${c.office}`)).toEqual(['MO auditor']);
     expect(partial[0]!.note).toMatch(/Tier 1/);
   });

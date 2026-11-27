@@ -1,0 +1,24 @@
+{
+  "source_id": "medsl-countypres",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T10:28:51.242Z",
+  "method": "manual",
+  "urls": [
+    "https://doi.org/10.7910/DVN/VOQCHQ"
+  ],
+  "upstream_commit": null,
+  "license": "CC0 (MEDSL Dataverse dataset, verified in MASTER_PLAN §6)",
+  "files": [
+    {
+      "path": "countypres_2000-2024.tab",
+      "sha256": "aac3d9acf9c5b1bd152a3e9b331f4f18dedfac5907cd617886d4f43308d927d1",
+      "bytes": 9845506
+    },
+    {
+      "path": "codebook.md",
+      "sha256": "12447fa5e7a7a823bc4416f34a6c624313cc703b745fcbfb2fe64902d2b37c70",
+      "bytes": 2604
+    }
+  ],
+  "notes": "MEDSL county presidential returns 2000-2024 (Dataverse v20, rows version 20260225). Downloaded by the owner in a browser because the Dataverse API requires a guestbook response, then copied from data/inbox/. Only year 2024 is used."
+}

@@ -1,0 +1,19 @@
+{
+  "source_id": "tonmcg-2024",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T10:28:52.676Z",
+  "method": "scripted",
+  "urls": [
+    "https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/39178fd297e52dc8d92808cf5008ce0c1d8d1a52/2024_US_County_Level_Presidential_Results.csv"
+  ],
+  "upstream_commit": "39178fd297e52dc8d92808cf5008ce0c1d8d1a52",
+  "license": "MIT (verified in MASTER_PLAN §6)",
+  "files": [
+    {
+      "path": "2024_US_County_Level_Presidential_Results.csv",
+      "sha256": "538a8fbe2d7a20524b049dd1b3b9ec7e215c4433d99f91fbd7b0dea05270136a",
+      "bytes": 352475
+    }
+  ],
+  "notes": "tonmcg 2024 county presidential results (scraped, not authoritative). Cross-check only; never used as race data or as a Tier 2 reference."
+}

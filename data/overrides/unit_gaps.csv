@@ -1,0 +1,3 @@
+source_id,state_po,unit_id,reason
+medsl-countypres,HI,15005,"Kalawao County (population about 80) is not a row in this source; its votes are reported inside Maui County. The unit stays blank (not zero) in the emitted race."
+medsl-2024,HI,15005,"Kalawao County (population about 80) is not a row in this source; its votes are reported inside Maui County. The unit stays blank (not zero) in the emitted race."

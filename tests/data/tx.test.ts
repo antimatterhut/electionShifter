@@ -122,7 +122,8 @@ describe('statewide golden values', () => {
 
 describe('validation tiers', () => {
   const mapRows = csv<RaceMapRow>('data/overrides/race_map.csv');
-  const refs = csv<ReferenceRow>('data/reference/statewide_totals.csv');
+  // The reference file now covers every state (Phase 12); the Texas tests read the Texas rows only.
+  const refs = csv<ReferenceRow>('data/reference/statewide_totals.csv').filter((r) => r.race_id.includes('-TX-'));
 
   it('Tier 1 (2026): county sums equal the feed statewide rows within tolerance', () => {
     const m = mapRows.find((x) => x.race_id === B)!;
@@ -138,6 +139,9 @@ describe('validation tiers', () => {
   });
 
   it('reference rows equal the pinned MEDSL raw files', () => {
+    // Phase 12: the reference holds every named line of the state file (a named write-in counts; generic
+    // write-in, scatter and blank rows do not). Each reference row must still equal exactly one raw row.
+    const GENERIC_LINES = new Set(['WRITE-IN', 'WRITE IN', 'SCATTERING', 'OTHER WRITE INS', 'OTHER CANDIDATES', 'OTHER', 'NONE OF THESE CANDIDATES', 'UNDERVOTES', 'OVERVOTES', 'VOID', 'BLANK', 'SPOILED', 'TOTAL VOTES CAST']);
     const files: Record<string, string> = {
       '2024-TX-president-gen': '2024-president-state.csv',
       '2024-TX-us-senate-gen': '2024-senate-state.csv',
@@ -146,7 +150,7 @@ describe('validation tiers', () => {
     expect(new Set(refs.map((r) => r.race_id))).toEqual(new Set(Object.keys(files)));
     for (const ref of refs) {
       const medsl = csv<Record<string, string>>(`data/raw/medsl-2024/2026-11-09b/${files[ref.race_id]}`).filter(
-        (r) => r.state_po === 'TX' && r.writein === 'FALSE' && r.mode === 'TOTAL',
+        (r) => r.state_po === 'TX' && r.mode === 'TOTAL' && !GENERIC_LINES.has(r.candidate!.toUpperCase()),
       );
       const src = medsl.filter((r) => r.candidate!.toUpperCase().includes(ref.candidate_match));
       expect(src, ref.candidate_match).toHaveLength(1);

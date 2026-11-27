@@ -49,6 +49,8 @@ export interface RaceMapRow {
 export interface AdapterResult {
   rows: Row[];
   statewide: Row[];
+  /** "unit_id|candidate" cells with no number in the source that were set to 0 because the county's other candidates already add up to its own total. Reported, not hidden. */
+  derived_zero?: string[];
 }
 
 export interface ReferenceRow {

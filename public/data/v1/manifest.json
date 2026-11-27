@@ -1,8 +1,1568 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "91aa801a09530440250427aca3e909c44af83e9139b8b231953c5cd8b6205ce7",
+  "build_hash": "c1893a635dc38275002ee00fbda8a601900e326235106820efb43523195f4c6c",
   "races": [
+    {
+      "race_id": "2024-AL-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "AL",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/AL/2024-AL-president-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-AR-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "AR",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/AR/2024-AR-president-gen.json",
+      "unit_count": 75,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-AZ-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "AZ",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/AZ/2024-AZ-president-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed. MEDSL marks this state's statewide results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-AZ-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "AZ",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2025-11-13",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/AZ/2024-AZ-us-senate-gen.json",
+      "unit_count": 15,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes. MEDSL marks some of this state's results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-CA-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "CA",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/CA/2024-CA-president-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-CA-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "CA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2025-11-20",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/CA/2024-CA-us-senate-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes. MEDSL marks some of this state's results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-CO-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "CO",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/CO/2024-CO-president-gen.json",
+      "unit_count": 64,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-DC-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "DC",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/DC/2024-DC-president-gen.json",
+      "unit_count": 1,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-DE-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "DE",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/DE/2024-DE-president-gen.json",
+      "unit_count": 3,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-DE-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "DE",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-20",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/DE/2024-DE-us-senate-gen.json",
+      "unit_count": 3,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-FL-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "FL",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/FL/2024-FL-president-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-FL-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "FL",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-20",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/FL/2024-FL-us-senate-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-GA-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "GA",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/GA/2024-GA-president-gen.json",
+      "unit_count": 159,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-HI-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "HI",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/HI/2024-HI-president-gen.json",
+      "unit_count": 5,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-HI-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "HI",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-21",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/HI/2024-HI-us-senate-gen.json",
+      "unit_count": 5,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-IA-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "IA",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/IA/2024-IA-president-gen.json",
+      "unit_count": 99,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-ID-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "ID",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/ID/2024-ID-president-gen.json",
+      "unit_count": 44,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-IL-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "IL",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/IL/2024-IL-president-gen.json",
+      "unit_count": 102,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-IN-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "IN",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/IN/2024-IN-president-gen.json",
+      "unit_count": 92,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-IN-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "IN",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-21",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/IN/2024-IN-us-senate-gen.json",
+      "unit_count": 92,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-KS-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "KS",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/KS/2024-KS-president-gen.json",
+      "unit_count": 105,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-KY-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "KY",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/KY/2024-KY-president-gen.json",
+      "unit_count": 120,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed. MEDSL marks this state's statewide results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-LA-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "LA",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/LA/2024-LA-president-gen.json",
+      "unit_count": 64,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MA-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MA",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/MA/2024-MA-president-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MA-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-21",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/MA/2024-MA-us-senate-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MD-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MD",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/MD/2024-MD-president-gen.json",
+      "unit_count": 24,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MD-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MD",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-21",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/MD/2024-MD-us-senate-gen.json",
+      "unit_count": 24,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MI-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MI",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/MI/2024-MI-president-gen.json",
+      "unit_count": 83,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MI-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MI",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-21",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/MI/2024-MI-us-senate-gen.json",
+      "unit_count": 83,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MN-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MN",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/MN/2024-MN-president-gen.json",
+      "unit_count": 87,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MN-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MN",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-21",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/MN/2024-MN-us-senate-gen.json",
+      "unit_count": 87,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MO-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MO",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-21",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/MO/2024-MO-us-senate-gen.json",
+      "unit_count": 115,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MS-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MS",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/MS/2024-MS-president-gen.json",
+      "unit_count": 82,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MT-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MT",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/MT/2024-MT-president-gen.json",
+      "unit_count": 56,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed. MEDSL marks this state's statewide results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-MT-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "MT",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2025-11-24",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/MT/2024-MT-us-senate-gen.json",
+      "unit_count": 56,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes. MEDSL marks some of this state's results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NC-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NC",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/NC/2024-NC-president-gen.json",
+      "unit_count": 100,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-ND-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "ND",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/ND/2024-ND-president-gen.json",
+      "unit_count": 53,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-ND-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "ND",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-24",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/ND/2024-ND-us-senate-gen.json",
+      "unit_count": 53,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NE-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NE",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/NE/2024-NE-president-gen.json",
+      "unit_count": 93,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NE-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NE",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "20251110",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/NE/2024-NE-us-senate-gen.json",
+      "unit_count": 93,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NE-us-senate-special-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NE",
+      "office": "us-senate",
+      "office_label": "U.S. Senate (special)",
+      "seat": "special",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "20251110",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/NE/2024-NE-us-senate-special-gen.json",
+      "unit_count": 93,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes. MEDSL has no statewide total for this race, so there is no independent check and it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NH-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NH",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/NH/2024-NH-president-gen.json",
+      "unit_count": 10,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NJ-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NJ",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/NJ/2024-NJ-president-gen.json",
+      "unit_count": 21,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NJ-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NJ",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-24",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/NJ/2024-NJ-us-senate-gen.json",
+      "unit_count": 21,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NM-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NM",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/NM/2024-NM-president-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0.0534
+      }
+    },
+    {
+      "race_id": "2024-NM-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NM",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-24",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/NM/2024-NM-us-senate-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NV-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NV",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/NV/2024-NV-president-gen.json",
+      "unit_count": 17,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NV-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NV",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-21",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/NV/2024-NV-us-senate-gen.json",
+      "unit_count": 17,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NY-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NY",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/NY/2024-NY-president-gen.json",
+      "unit_count": 62,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-NY-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "NY",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-24",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/NY/2024-NY-us-senate-gen.json",
+      "unit_count": 62,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-OH-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "OH",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/OH/2024-OH-president-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-OH-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "OH",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-24",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/OH/2024-OH-us-senate-gen.json",
+      "unit_count": 88,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-OK-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "OK",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/OK/2024-OK-president-gen.json",
+      "unit_count": 77,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-OR-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "OR",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/OR/2024-OR-president-gen.json",
+      "unit_count": 36,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-PA-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "PA",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/PA/2024-PA-president-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-PA-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "PA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-25",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/PA/2024-PA-us-senate-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-SC-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "SC",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/SC/2024-SC-president-gen.json",
+      "unit_count": 46,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-SD-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "SD",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/SD/2024-SD-president-gen.json",
+      "unit_count": 66,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed. MEDSL marks this state's statewide results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-TN-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "TN",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/TN/2024-TN-president-gen.json",
+      "unit_count": 95,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-TN-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "TN",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-25",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/TN/2024-TN-us-senate-gen.json",
+      "unit_count": 95,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
     {
       "race_id": "2024-TX-cca-p7-gen",
       "year": 2024,
@@ -235,6 +1795,318 @@
         "tier1": "na",
         "tier2": "pass",
         "max_diff_pct": 0.0356
+      }
+    },
+    {
+      "race_id": "2024-UT-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "UT",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/UT/2024-UT-president-gen.json",
+      "unit_count": 29,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-UT-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "UT",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-25",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/UT/2024-UT-us-senate-gen.json",
+      "unit_count": 29,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-VT-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "VT",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/VT/2024-VT-president-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-VT-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "VT",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-25",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/VT/2024-VT-us-senate-gen.json",
+      "unit_count": 14,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-WA-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "WA",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/WA/2024-WA-president-gen.json",
+      "unit_count": 39,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed. MEDSL marks this state's statewide results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-WA-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "WA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2025-11-25",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/WA/2024-WA-us-senate-gen.json",
+      "unit_count": 39,
+      "has_dem": true,
+      "has_rep": false,
+      "method_note": "Write-ins and scattering are shown as other votes. MEDSL marks some of this state's results as unofficial, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-WI-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "WI",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/WI/2024-WI-president-gen.json",
+      "unit_count": 72,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-WI-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "WI",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-12-10",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/WI/2024-WI-us-senate-gen.json",
+      "unit_count": 72,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-WV-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "WV",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/WV/2024-WV-president-gen.json",
+      "unit_count": 55,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-WV-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "WV",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-25",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/WV/2024-WV-us-senate-gen.json",
+      "unit_count": 55,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-WY-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "WY",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/WY/2024-WY-president-gen.json",
+      "unit_count": 23,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-WY-us-senate-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "WY",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "certified",
+      "as_of": "2025-11-13",
+      "source_ids": [
+        "medsl-2024"
+      ],
+      "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
+      "file": "races/2024/WY/2024-WY-us-senate-gen.json",
+      "unit_count": 23,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Write-ins and scattering are shown as other votes.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pass",
+        "max_diff_pct": 0
       }
     },
     {
@@ -3231,6 +5103,482 @@
   "coverage": [
     {
       "year": 2024,
+      "state_po": "AK",
+      "office": "all",
+      "state": "pending",
+      "note": "MEDSL reports Alaska by 40 state house districts, not boroughs. Alaska is built in Phase 15."
+    },
+    {
+      "year": 2024,
+      "state_po": "AL",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "AR",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "AZ",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "AZ",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "CA",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "CA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "CO",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "CT",
+      "office": "all",
+      "state": "pending",
+      "note": "MEDSL reports Connecticut by the 8 old counties, which are not the 9 planning regions that are the map's units. Excluded until Phase 14."
+    },
+    {
+      "year": 2024,
+      "state_po": "DC",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "DE",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "DE",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "FL",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "FL",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "GA",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "HI",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "HI",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "IA",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "ID",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "IL",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "IN",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "IN",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "KS",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "KY",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "LA",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MA",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MD",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MD",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "ME",
+      "office": "president",
+      "state": "partial",
+      "note": "Not emitted: Tier 2 2024-ME-president-gen FAILED: KAMALA D HARRIS: got 430342, expected 435652 (diff 5310, 1.2189%) DONALD J TRUMP: got 376991, expected 377977 (diff 986, 0.2609%)"
+    },
+    {
+      "year": 2024,
+      "state_po": "ME",
+      "office": "us-senate",
+      "state": "partial",
+      "note": "Not emitted: Tier 2 2024-ME-us-senate-gen FAILED: DAVID ALLEN COSTELLO: got 86464, expected 88875 (diff 2411, 2.7128%) DEMI KOUZOUNAS: got 283638, expected 284434 (diff 796, 0.2799%)"
+    },
+    {
+      "year": 2024,
+      "state_po": "MI",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MI",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MN",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MN",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MO",
+      "office": "president",
+      "state": "partial",
+      "note": "Not emitted: Tier 2 2024-MO-president-gen FAILED: KAMALA D HARRIS: got 1104939, expected 1200599 (diff 95660, 7.9677%) DONALD J TRUMP: got 1725761, expected 1751986 (diff 26225, 1.4969%)"
+    },
+    {
+      "year": 2024,
+      "state_po": "MO",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MS",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MS",
+      "office": "us-senate",
+      "state": "partial",
+      "note": "Not emitted: Tier 2 2024-MS-us-senate-gen FAILED: TY PINKINS: got 450749, expected 451981 (diff 1232, 0.2726%) ROGER F. WICKER: got 761934, expected 763420 (diff 1486, 0.1947%)"
+    },
+    {
+      "year": 2024,
+      "state_po": "MT",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "MT",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NC",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "ND",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "ND",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NE",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NE",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NE",
+      "office": "us-senate-special",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NH",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NJ",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NJ",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NM",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NM",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NV",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NV",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NY",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "NY",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "OH",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "OH",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "OK",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "OR",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "PA",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "PA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "RI",
+      "office": "president",
+      "state": "partial",
+      "note": "Not emitted: Tier 2 2024-RI-president-gen FAILED: KAMALA D HARRIS: got 283750, expected 285156 (diff 1406, 0.4931%) DONALD J TRUMP: got 214291, expected 214406 (diff 115, 0.0536%)"
+    },
+    {
+      "year": 2024,
+      "state_po": "RI",
+      "office": "us-senate",
+      "state": "partial",
+      "note": "Not emitted: Tier 2 2024-RI-us-senate-gen FAILED: SHELDON WHITEHOUSE: got 293309, expected 294665 (diff 1356, 0.4602%) PATRICIA MORGAN: got 195927, expected 196039 (diff 112, 0.0571%)"
+    },
+    {
+      "year": 2024,
+      "state_po": "SC",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "SD",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "TN",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "TN",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
       "state_po": "TX",
       "office": "cca-p7",
       "state": "ok",
@@ -3288,6 +5636,104 @@
     {
       "year": 2024,
       "state_po": "TX",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "UT",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "UT",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "VA",
+      "office": "president",
+      "state": "partial",
+      "note": "Not emitted: Tier 2 2024-VA-president-gen FAILED: KAMALA D HARRIS: got 2335395, expected 2333778 (diff 1617, 0.0693%)"
+    },
+    {
+      "year": 2024,
+      "state_po": "VA",
+      "office": "us-senate",
+      "state": "partial",
+      "note": "Not emitted: 2024-VA-us-senate-gen: bad vote value null at unit 51760"
+    },
+    {
+      "year": 2024,
+      "state_po": "VT",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "VT",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "WA",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "WA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "WI",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "WI",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "WV",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "WV",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "WY",
+      "office": "president",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "state_po": "WY",
       "office": "us-senate",
       "state": "ok",
       "note": ""
