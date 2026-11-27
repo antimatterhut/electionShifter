@@ -135,6 +135,48 @@ export function precinctValue(lines: { mode: string; votes: number | null }[]): 
  *   sum is not a county total. Those cells are listed in `suppressed`.
  * - Write-ins, scatter and "none of these" go to other_votes; undervotes, overvotes and totals are dropped.
  */
+const byUnitCandidate = (a: Row, b: Row): number =>
+  a.unit_id !== b.unit_id ? (a.unit_id < b.unit_id ? -1 : 1) : a.candidate !== b.candidate ? (a.candidate < b.candidate ? -1 : 1) : a.party < b.party ? -1 : a.party > b.party ? 1 : 0;
+
+/** A candidate counts as "common" when listed in at least this share of the counties that report the race. */
+export const COMMON_SHARE = 0.9;
+
+/**
+ * Owner decision (Phase 13): a named candidate with no rows at all in a county is read as 0 when the county's
+ * other candidates have rows. Guards, so a name-spelling problem is never turned into zeros: the candidate must be
+ * common (listed in at least 90% of counties) and not a Democratic or Republican nominee, and the county must contain only common candidates (no variant
+ * spelling, no one-county name). Everything else stays null and the race is a gap. Reported as derived zeros.
+ */
+export function deriveZeros(raceId: string, rows: Row[]): { rows: Row[]; cells: string[] } {
+  const units = new Set(rows.map((r) => r.unit_id));
+  const cand = new Map<string, { candidate: string; party: string; units: Set<string> }>();
+  const byUnit = new Map<string, Set<string>>();
+  for (const r of rows) {
+    if (r.party === 'WRITE-IN') continue;
+    const k = `${r.candidate}|${r.party}`;
+    const e = cand.get(k) ?? { candidate: r.candidate, party: r.party, units: new Set<string>() };
+    e.units.add(r.unit_id);
+    cand.set(k, e);
+    byUnit.set(r.unit_id, (byUnit.get(r.unit_id) ?? new Set()).add(k));
+  }
+  // A Democratic or Republican nominee always gets votes, so a missing county is missing data, never a zero.
+  const major = (p: string) => p === 'DEMOCRAT' || p === 'REPUBLICAN';
+  const common = [...cand.entries()].filter(([, e]) => e.units.size >= COMMON_SHARE * units.size && !major(e.party));
+  const commonKeys = new Set([...cand.entries()].filter(([, e]) => e.units.size >= COMMON_SHARE * units.size).map(([k]) => k));
+  const out: Row[] = [];
+  const cells: string[] = [];
+  for (const u of [...units].sort()) {
+    const here = byUnit.get(u) ?? new Set<string>();
+    if (![...here].every((k) => commonKeys.has(k))) continue;
+    for (const [k, e] of common) {
+      if (here.has(k)) continue;
+      out.push({ race_id: raceId, unit_id: u, candidate: e.candidate, party: e.party, votes: 0 });
+      cells.push(`${u}|${e.candidate}`);
+    }
+  }
+  return { rows: out, cells };
+}
+
 let parsed: { text: string; rows: Record<string, string>[] } | null = null;
 
 /** Parse a state file once for all of its offices (a build reads the same file for every race of the state). */
@@ -191,5 +233,6 @@ export function medslPrecinctAdapter(csvText: string, m: RaceMapRow, xw: Crosswa
     if (sum === null) suppressed.push(`${c.unit_id}|${c.candidate}`);
     rows.push({ race_id: m.race_id, unit_id: c.unit_id, candidate: c.candidate, party: c.party, votes: sum });
   }
-  return { rows, statewide: [], suppressed, excluded: [...excluded].sort() };
+  const derived_zero = deriveZeros(m.race_id, rows);
+  return { rows: [...rows, ...derived_zero.rows].sort(byUnitCandidate), statewide: [], suppressed, excluded: [...excluded].sort(), derived_zero: derived_zero.cells };
 }

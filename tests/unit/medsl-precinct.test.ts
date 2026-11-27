@@ -6,6 +6,7 @@ import { readZip } from '../../pipeline/lib/zip.ts';
 import { buildRace } from '../../pipeline/normalize.ts';
 import {
   classifyOffice,
+  deriveZeros,
   extractStatewideRows,
   isNonCandidateLine,
   medslPrecinctAdapter,
@@ -195,6 +196,30 @@ describe('precinct rollup to counties', () => {
   it('errors when the contest has no rows, and on an unmatched county label', () => {
     expect(() => medslPrecinctAdapter(csv(cand('Aa', '99001', 'p1', '1', '2'), 'ZZ'), { ...map, source_contest: 'TREASURER' }, xw)).toThrow(/no rows/);
     expect(() => rowsFor(cand('Nowhere', '', 'p1', '1', '2'))).toThrow();
+  });
+});
+
+describe('derived zeros (owner decision)', () => {
+  const row = (unit_id: string, candidate: string, party: string, votes = 5) => ({ race_id: 'r', unit_id, candidate, party, votes });
+  const base = (u: string) => [row(u, 'A', 'DEMOCRAT'), row(u, 'B', 'REPUBLICAN'), row(u, 'M', 'LIBERTARIAN')];
+  const ids = Array.from({ length: 10 }, (_, i) => `9900${i}`);
+  it('fills a minor common candidate that has no rows in a county that has other rows', () => {
+    const rows = ids.flatMap((u) => (u === '99003' ? [row(u, 'A', 'DEMOCRAT'), row(u, 'B', 'REPUBLICAN')] : base(u)));
+    const z = deriveZeros('r', rows);
+    expect(z.cells).toEqual(['99003|M']);
+    expect(z.rows[0]!.votes).toBe(0);
+  });
+  it('never fills a Democratic or Republican nominee', () => {
+    const rows = ids.flatMap((u) => (u === '99003' ? [row(u, 'B', 'REPUBLICAN'), row(u, 'M', 'LIBERTARIAN')] : base(u)));
+    expect(deriveZeros('r', rows).cells).toEqual([]);
+  });
+  it('never fills a county that holds a variant spelling or a one-county name', () => {
+    const rows = ids.flatMap((u) => (u === '99003' ? [row(u, 'A', 'DEMOCRAT'), row(u, 'B', 'REPUBLICAN'), row(u, 'B VARIANT', 'LIBERTARIAN')] : base(u)));
+    expect(deriveZeros('r', rows).cells).toEqual([]);
+  });
+  it('does not fill a candidate that is listed in few counties', () => {
+    const rows = ids.flatMap((u) => (u === '99001' ? base(u) : [row(u, 'A', 'DEMOCRAT'), row(u, 'B', 'REPUBLICAN')]));
+    expect(deriveZeros('r', rows).cells).toEqual([]);
   });
 });
 
