@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "c1893a635dc38275002ee00fbda8a601900e326235106820efb43523195f4c6c",
+  "build_hash": "55dcb860daa49eb00519d5746f4244ba98651a2c508fad0b3e6552267024a474",
   "races": [
     {
       "race_id": "2024-AL-president-gen",
@@ -1846,6 +1846,32 @@
       "validation": {
         "tier1": "na",
         "tier2": "pass",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2024-VA-president-gen",
+      "year": 2024,
+      "election_date": "2024-11-05",
+      "state_po": "VA",
+      "office": "president",
+      "office_label": "President",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-02-25",
+      "source_ids": [
+        "medsl-countypres"
+      ],
+      "source_label": "MEDSL county presidential returns 2000-2024 (Harvard Dataverse, version 2026-02-25)",
+      "file": "races/2024/VA/2024-VA-president-gen.json",
+      "unit_count": 133,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Other candidates and write-ins are shown together as other votes. Votes use the source's TOTAL mode where it has one, otherwise every mode is summed. The MEDSL county file and the MEDSL state file differ by 1,617 Harris votes (0.07%, above the 0.05% tolerance); the county file matches tonmcg, so it is not marked certified.",
+      "validation": {
+        "tier1": "na",
+        "tier2": "pending",
         "max_diff_pct": 0
       }
     },
@@ -5658,8 +5684,8 @@
       "year": 2024,
       "state_po": "VA",
       "office": "president",
-      "state": "partial",
-      "note": "Not emitted: Tier 2 2024-VA-president-gen FAILED: KAMALA D HARRIS: got 2335395, expected 2333778 (diff 1617, 0.0693%)"
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2024,

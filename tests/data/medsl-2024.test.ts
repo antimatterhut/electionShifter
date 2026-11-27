@@ -47,7 +47,7 @@ const senateCounty = csv<Record<string, string>>(`${MEDSL}/2024-senate-county.cs
 
 /** Counties of the raw file that are documented as outside the 2024 map (CT, AK) or that cannot be units. */
 const LATER_PHASE = new Set(['AK', 'CT']);
-const PRES_PARTIAL = ['ME', 'MO', 'RI', 'VA'];
+const PRES_PARTIAL = ['ME', 'MO', 'RI'];
 const SENATE_PARTIAL = ['ME', 'MS', 'RI', 'VA'];
 
 /** Independent re-implementation of the mode rule, straight from the raw rows. */
@@ -190,7 +190,7 @@ describe('2024 coverage and Tier 2', () => {
     const all = new Set(units.map((u) => u.state_po));
     const missing = [...all].filter((s) => !emitted.has(s)).sort();
     expect(missing).toEqual([...LATER_PHASE, ...PRES_PARTIAL].sort());
-    expect(emitted.size).toBe(45);
+    expect(emitted.size).toBe(46);
     for (const s of LATER_PHASE) {
       expect(manifest.coverage.find((c) => c.year === 2024 && c.state_po === s && c.office === 'all')!.state).toBe('pending');
     }
@@ -310,5 +310,14 @@ describe('Texas, Connecticut and the cross-check report', () => {
     const src = json<{ source_id: string; license: string; notes: string }>('data/raw/tonmcg-2024/2026-11-27/SOURCE.json');
     expect(src.notes).toMatch(/Cross-check only/);
     expect(manifest.races.every((r) => !r.source_ids.includes('tonmcg-2024'))).toBe(true);
+  });
+});
+
+describe('Virginia President (owner-approved as unofficial)', () => {
+  it('is emitted as unofficial with the reference disagreement stated, and the report still shows Tier 2 failing', () => {
+    const m = byId('2024-VA-president-gen')!;
+    expect(m.status).toBe('unofficial');
+    expect(m.method_note).toMatch(/1,617 Harris votes/);
+    expect(read('docs/crosscheck-2024.md')).toMatch(/2024-VA-president-gen \| unofficial \| yes \| fail/);
   });
 });

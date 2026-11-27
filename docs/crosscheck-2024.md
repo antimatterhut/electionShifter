@@ -79,7 +79,7 @@ look and is never used as data. Tolerances are MASTER_PLAN §6; none were widene
 | 2024-TN-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-UT-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-UT-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
-| 2024-VA-president-gen | certified | no | fail | 0.0000 | 0 | Tier 2 2024-VA-president-gen FAILED: KAMALA D HARRIS: got 2335395, expected 2333778 (diff 1617, 0.0693%) |
+| 2024-VA-president-gen | unofficial | yes | fail | 0.0000 | 0 | Tier 2 2024-VA-president-gen FAILED: KAMALA D HARRIS: got 2335395, expected 2333778 (diff 1617, 0.0693%) |
 | 2024-VA-us-senate-gen | certified | no | not checked | 0.0000 | 0 | 2024-VA-us-senate-gen: bad vote value null at unit 51760 |
 | 2024-VT-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-VT-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
@@ -92,7 +92,7 @@ look and is never used as data. Tolerances are MASTER_PLAN §6; none were widene
 | 2024-WY-president-gen | certified | yes | pass | 0.0000 | 0 |  |
 | 2024-WY-us-senate-gen | certified | yes | pass | 0.0000 | 0 |  |
 
-80 MEDSL races attempted (Texas uses the Texas Legislative Council instead); 72 emitted; 8 not emitted (listed above with the reason).
+80 MEDSL races attempted (Texas uses the Texas Legislative Council instead); 73 emitted; 7 not emitted (listed above with the reason).
 
 "Derived zeros" counts county cells where the source has no number for a candidate and the other candidates
 already add up to the county's own total, so the cell is 0. A blank that does not reconcile stays null and
