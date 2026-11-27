@@ -1,17 +1,20 @@
+import { gunzipSync } from 'node:zlib';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { parse } from 'csv-parse/sync';
 import { crosscheckMarkdown, type CheckedRace } from './crosscheck.ts';
-import { coverageMarkdown, sortCoverage, type CoverageRace, type CoverageRow } from './coverage.ts';
+import { coverageMarkdown, officeOfRace, sortCoverage, statewideOfficesMarkdown, type CoverageRace, type CoverageRow } from './coverage.ts';
 import { loadCrosswalk } from './crosswalk.ts';
 import { MEDSL_COUNTYPRES_SOURCE_ID, MEDSL_PINNED_SHA, MEDSL_SOURCE_ID, MEDSL_REPO, TONMCG_FILE, TONMCG_SOURCE_ID } from './fetch/medsl.ts';
+import { MEDSL_PRECINCT_SOURCE_ID } from './fetch/medsl-precinct.ts';
 import { buildGeo, GEO_VERSION } from './geo.ts';
 import { sha256, verifySnapshot } from './lib/hash.ts';
 import { latestSnapshot } from './lib/snapshot.ts';
 import { buildRace } from './normalize.ts';
 import { medslReference, REFERENCE_COLUMNS } from './sources/medsl.ts';
 import { medslCountyAdapter } from './sources/medsl-county.ts';
+import { medslPrecinctAdapter, STATEWIDE_OFFICES } from './sources/medsl-precinct.ts';
 import { medslSenateAdapter } from './sources/medsl-senate.ts';
 import { pushbuildAdapter } from './sources/pushbuild.ts';
 import { tlcAdapter } from './sources/tlc.ts';
@@ -108,6 +111,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   ];
   const seenSnapshots = new Set<string>();
 
+  const precinctText = { path: '', text: '' }; // races are sorted by id, so one state's precinct file is read once
   const checkedRaces: CheckedRace[] = [];
   const metas: Record<string, unknown>[] = [];
   const coverage: CoverageRow[] = [];
@@ -117,12 +121,22 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
       seenSnapshots.add(dir);
       hashInputs.push(`${m.source_id}:${sha256(readFileSync(join(dir, 'SOURCE.json')))}`);
     }
-    const text = readFileSync(join(dir, m.source_file), 'utf8');
+    const isPrecinct = m.source_id === MEDSL_PRECINCT_SOURCE_ID;
+    const textPath = join(dir, m.source_file);
+    let text: string;
+    if (isPrecinct) {
+      if (precinctText.path !== textPath) {
+        precinctText.path = textPath;
+        precinctText.text = gunzipSync(readFileSync(textPath)).toString('utf8');
+      }
+      text = precinctText.text;
+    } else text = readFileSync(textPath, 'utf8');
     let res: AdapterResult;
     if (m.source_id.startsWith('pushbuild')) res = pushbuildAdapter(text, [m], xw);
     else if (m.source_id.startsWith('tlc')) res = tlcAdapter(text, m, xw);
     else if (m.source_id === MEDSL_COUNTYPRES_SOURCE_ID) res = medslCountyAdapter(text, m, xw);
     else if (m.source_id === MEDSL_SOURCE_ID) res = medslSenateAdapter(text, m, xw);
+    else if (isPrecinct) res = medslPrecinctAdapter(text, m, xw);
     else throw new Error(`No adapter for source ${m.source_id}`);
 
     const units = xw.stateUnits(m.state_po);
@@ -164,8 +178,11 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     let t1: 'pass' | 'na' = 'na';
     let t2: 'pass' | 'pending' = 'pending';
     let maxDiff = 0;
-    const mayBePartial = (m.source_id.startsWith('pushbuild') && m.status === 'unofficial') || isMedsl;
+    const mayBePartial = (m.source_id.startsWith('pushbuild') && m.status === 'unofficial') || isMedsl || isPrecinct;
     try {
+      if (isPrecinct && (res.excluded?.length ?? 0) > 0) {
+        throw new Error(`votes reported outside any county were left out (${res.excluded!.join(", ")}); county totals would be too low, and there is no independent total to check them against`);
+      }
       assertComplete(checked);
       if (res.statewide.length > 0) {
         maxDiff = Math.max(maxDiff, tier1(checked, buildRace(m.race_id, [STATEWIDE_UNIT], res.statewide)));
@@ -182,7 +199,13 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
         state_po: m.state_po,
         office: m.race_id.slice(`${m.year}-${m.state_po}-`.length, -'-gen'.length),
         state: 'partial',
-        note: `Not emitted: ${String((e as Error).message).split('\n').slice(0, 3).join(' ').replace(/\s+/g, ' ').trim()}`,
+        note: `Not emitted: ${
+          isPrecinct
+            ? (res.excluded?.length ?? 0) > 0
+              ? (e as Error).message
+              : gapNote(checked, res)
+            : String((e as Error).message).split('\n').slice(0, 3).join(' ').replace(/\s+/g, ' ').trim()
+        }`,
       });
       record(false);
       continue;
@@ -238,7 +261,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   const geography = [
     ...coverage2024Notes(root),
     ...readCsv<{ source_id: string; state_po: string; source_label: string; reason: string }>(join(root, 'data/overrides/excluded_rows.csv'))
-      .filter((r) => r.source_id.startsWith('medsl'))
+      .filter((r) => r.source_id.startsWith('medsl') && r.source_id !== MEDSL_PRECINCT_SOURCE_ID)
       .map((r) => `${r.source_id} ${r.state_po} "${r.source_label}": ${r.reason}`),
     ...unitGaps.map((g) => `${g.source_id} ${g.state_po} unit ${g.unit_id}: ${g.reason}`),
   ];
@@ -247,7 +270,42 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     crosscheckMarkdown(checkedRaces, readFileSync(join(tonDir, TONMCG_FILE), 'utf8'), { medsl: txMedsl, tlc: tlcRace }, { geography }),
   );
   out.set('docs/coverage-2026.md', coverageMarkdown(2026, manifest.coverage, metas as unknown as CoverageRace[], unitCounts));
+  const inScope = new Set(Object.values(STATEWIDE_OFFICES).map((s) => s.office));
+  const slim = metas.map((x) => ({ race_id: x.race_id as string, year: x.year as number, state_po: x.state_po as string, office_label: x.office_label as string }));
+  const gov2026 = new Set(slim.filter((r) => r.year === 2026 && officeOfRace(r.race_id, 2026, r.state_po) === 'governor').map((r) => r.state_po));
+  out.set('docs/coverage-2024-statewide.md', statewideOfficesMarkdown(inScope, manifest.coverage, slim, gov2026));
   return out;
+}
+
+/**
+ * Why a precinct-built race is incomplete: counties with a suppressed (`*`) or blank precinct value, and counties
+ * where a candidate has no rows at all. Both stay null; nothing is estimated.
+ */
+function gapNote(race: RaceFile, res: AdapterResult): string {
+  const suppressed = new Set(res.suppressed ?? []);
+  const label = (s: string) => s.replace(/"/g, "'"); // the manifest must hold no backslashes, which a JSON-escaped quote would add
+  const list = (xs: string[]) => `${xs.slice(0, 5).join(', ')}${xs.length > 5 ? ', ...' : ''}`;
+  const bad = new Set<number>();
+  const supCells: string[] = [];
+  const missing: { name: string; units: string[] }[] = [];
+  race.candidates.forEach((c, k) => {
+    const sup: string[] = [];
+    const none: string[] = [];
+    race.votes[k]!.forEach((v, i) => {
+      if (v !== null) return;
+      bad.add(i);
+      (suppressed.has(`${race.units[i]}|${c.name}`) ? sup : none).push(race.units[i]!);
+    });
+    if (sup.length > 0) supCells.push(...sup.map((u) => `${u}`));
+    if (none.length > 0) missing.push({ name: c.name, units: none });
+  });
+  const parts: string[] = [];
+  if (supCells.length > 0) parts.push(`${new Set(supCells).size} counties have a suppressed (*) or blank precinct value (${list([...new Set(supCells)])})`);
+  missing.sort((x, y) => y.units.length - x.units.length);
+  for (const m of missing.slice(0, 3)) parts.push(`${label(m.name)} has no rows in ${m.units.length} of ${race.units.length} counties (${list(m.units)})`);
+  if (missing.length > 3) parts.push(`${missing.length - 3} more candidates with missing counties`);
+  if (parts.length === 0) return 'vote values do not add up (a county total differs from its candidates plus other votes)';
+  return `${bad.size} of ${race.units.length} counties are incomplete and stay null: ${parts.join('; ')}`;
 }
 
 /** 2024 coverage rows that say a state is waiting for a later phase. */

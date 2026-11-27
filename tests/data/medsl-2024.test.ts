@@ -29,7 +29,9 @@ interface Manifest {
   coverage: { year: number; state_po: string; office: string; state: string; note: string }[];
 }
 const manifest = json<Manifest>('public/data/v1/manifest.json');
-const races24 = manifest.races.filter((r) => r.year === 2024 && r.state_po !== 'TX');
+// Phase 12 scope: President and U.S. Senate. Phase 13 added other statewide offices (tests/data/medsl-precinct.test.ts).
+const FEDERAL = new Set(['president', 'us-senate']);
+const races24 = manifest.races.filter((r) => r.year === 2024 && r.state_po !== 'TX' && FEDERAL.has(r.office));
 const race = (m: Meta) => json<RaceFile>(`public/data/v1/${m.file}`);
 const byId = (id: string) => manifest.races.find((r) => r.race_id === id);
 const refs = csv<ReferenceRow>('data/reference/statewide_totals.csv');
@@ -207,7 +209,7 @@ describe('2024 coverage and Tier 2', () => {
   });
 
   it('exactly the expected races are partial, each with a stated reason', () => {
-    const partial = manifest.coverage.filter((c) => c.year === 2024 && c.state === 'partial' && c.office !== 'all');
+    const partial = manifest.coverage.filter((c) => c.year === 2024 && c.state === 'partial' && c.office !== 'all' && FEDERAL.has(c.office));
     const names = partial.map((c) => `${c.state_po} ${c.office}`).sort();
     expect(names).toEqual([...PRES_PARTIAL.map((s) => `${s} president`), ...SENATE_PARTIAL.map((s) => `${s} us-senate`)].sort());
     for (const c of partial) {

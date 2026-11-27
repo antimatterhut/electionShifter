@@ -2,6 +2,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchCensus } from './fetch/census.ts';
 import { fetchMedsl, fetchTonmcg, ingestMedslCounty } from './fetch/medsl.ts';
+import { latestSnapshot } from './lib/snapshot.ts';
+import { fetchMedslPrecinct, MEDSL_PRECINCT_SOURCE_ID, writePrecinctRaceMap } from './fetch/medsl-precinct.ts';
 import { fetchPushbuild, PUSHBUILD_STATES } from './fetch/pushbuild.ts';
 import { fetchTlc } from './fetch/tlc.ts';
 import { buildAll, verifyBuild, writeAll, writeReference } from './build.ts';
@@ -23,6 +25,10 @@ if (cmd === 'fetch-census') {
   console.log('Wrote snapshot', ingestMedslCounty(rawRoot, date, process.argv[4] ?? join(root, 'data/inbox')));
 } else if (cmd === 'fetch-tonmcg') {
   console.log('Wrote snapshot', await fetchTonmcg(rawRoot, date, process.argv[4]));
+} else if (cmd === 'fetch-medsl-precinct') {
+  console.log('Wrote snapshot', await fetchMedslPrecinct(rawRoot, date, process.argv[4], process.argv[5]?.split(',')));
+} else if (cmd === 'map-medsl-precinct') {
+  console.log('Wrote', writePrecinctRaceMap(join(root, 'data/overrides/race_map.csv'), latestSnapshot(rawRoot, MEDSL_PRECINCT_SOURCE_ID)), 'race_map rows');
 } else if (cmd === 'fill-reference') {
   console.log('Wrote', writeReference(root));
 } else if (cmd === 'build') {
@@ -38,7 +44,7 @@ if (cmd === 'fetch-census') {
   console.log('verify OK: rebuilt output is byte-identical to the committed output');
 } else {
   console.error(
-    'usage: node pipeline/cli.ts <fetch-census|fetch-pushbuild|fetch-tlc|fetch-medsl [YYYY-MM-DD] [sha] | ingest-medsl-county [YYYY-MM-DD] [inbox-dir] | fetch-tonmcg [YYYY-MM-DD] [sha] | fill-reference | build | verify>',
+    'usage: node pipeline/cli.ts <fetch-census|fetch-pushbuild|fetch-tlc|fetch-medsl [YYYY-MM-DD] [sha] | ingest-medsl-county [YYYY-MM-DD] [inbox-dir] | fetch-tonmcg [YYYY-MM-DD] [sha] | fetch-medsl-precinct [YYYY-MM-DD] [sha] [ST,ST] | map-medsl-precinct | fill-reference | build | verify>',
   );
   process.exit(1);
 }

@@ -1,0 +1,121 @@
+{
+  "source_id": "medsl-2024-precinct",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-27T12:58:08.080Z",
+  "method": "scripted",
+  "urls": [
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/al24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ar24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/az24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/de24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/in24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/mo24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/mt24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nc24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nd24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nh24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ok24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/or24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/pa24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/sd24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ut24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/vt24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/wa24.zip",
+    "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/wv24.zip"
+  ],
+  "upstream_commit": "df531089c78e6d0098db1a6bfb3849a066a06995",
+  "license": "Repository has no license file. Used with citation (MASTER_PLAN §9 item 6, resolved by the owner); owner to ask MEDSL if redistribution is a concern.",
+  "files": [
+    {
+      "path": "al.csv.gz",
+      "sha256": "509163d1cd6e1eb15faa0f7e6100a8a427f4ba3ba4ecb3b21c41e42878c5dc70",
+      "bytes": 66734
+    },
+    {
+      "path": "ar.csv.gz",
+      "sha256": "72e501baf5bbb5d706cdeff7c6ca2bbd9a25cc40c16d2f7c47cc37cb1e209a32",
+      "bytes": 150172
+    },
+    {
+      "path": "az.csv.gz",
+      "sha256": "003c39d288e951e804027df985d68aa01d56f215a08efee3c6fa134d099342fa",
+      "bytes": 248338
+    },
+    {
+      "path": "de.csv.gz",
+      "sha256": "47805a867503abe91e52ee62cd8262c8fd8d29f836c190c797a9373b8e22744d",
+      "bytes": 74290
+    },
+    {
+      "path": "in.csv.gz",
+      "sha256": "7dbfcf07f0fadcb6a9632a6f8796972c090f055f183a6143096217ad4ad6af20",
+      "bytes": 273411
+    },
+    {
+      "path": "mo.csv.gz",
+      "sha256": "b2c81d571a7482eabf7358c08602263e387f8b4e9980dcff5bcefd09f622a206",
+      "bytes": 541766
+    },
+    {
+      "path": "mt.csv.gz",
+      "sha256": "198a8cc9835377447fb2ea4b7bd7c67a14fd6645fc4c2f7c2ceeb2192c21145e",
+      "bytes": 53537
+    },
+    {
+      "path": "nc.csv.gz",
+      "sha256": "5db8fc6508001ac0869c821266652f35852ba290b1154a66b45e70717e07e4b4",
+      "bytes": 2960862
+    },
+    {
+      "path": "nd.csv.gz",
+      "sha256": "3ad316af49349438605af408f79aaa21e6deecda51ee57acf57dabf85558405f",
+      "bytes": 41598
+    },
+    {
+      "path": "nh.csv.gz",
+      "sha256": "e0db6b5cfca0bbe93010cff0144b0e8c4ba10cbd8a53bdad056054affb268ecf",
+      "bytes": 19530
+    },
+    {
+      "path": "ok.csv.gz",
+      "sha256": "20bea31b0712615c92495c1548acd305503971a44119dfb8c54c373d0e366959",
+      "bytes": 131500
+    },
+    {
+      "path": "or.csv.gz",
+      "sha256": "0a0feab5e0003dc781c4f21ca65bafdd13296f3a2401d0fdc0b847740874e997",
+      "bytes": 119050
+    },
+    {
+      "path": "pa.csv.gz",
+      "sha256": "f5ba3cbdebdeaf931befe0eb48f715023fda3359303fe91ad40447d24987a69e",
+      "bytes": 725872
+    },
+    {
+      "path": "sd.csv.gz",
+      "sha256": "4587976d90443c1e38a7a7a6c2dce85cc94874b3e0c3a8c259872eab0953800e",
+      "bytes": 16619
+    },
+    {
+      "path": "ut.csv.gz",
+      "sha256": "e65ca9412380bf2092b8e13f144e951804eeb2b5d3f01b1486adcce8b5385431",
+      "bytes": 464429
+    },
+    {
+      "path": "vt.csv.gz",
+      "sha256": "17fe96811ed9d457cbb174b15514e35b8bcb661264a86e0d45c933bd6cf00472",
+      "bytes": 208512
+    },
+    {
+      "path": "wa.csv.gz",
+      "sha256": "58499322e41150782999e2ea6c152349c36af481554e7887c3c2aca74deaadb6",
+      "bytes": 772481
+    },
+    {
+      "path": "wv.csv.gz",
+      "sha256": "5bbb255bbc39eab139999bcbb621c87d2a5a3cc84cbb06410ae9a68501944ac7",
+      "bytes": 152827
+    }
+  ],
+  "notes": "MEDSL 2024 precinct results, statewide executive offices only (general election). Each file is a row subset of the state's upstream csv, gzip-compressed. Texas is skipped (Texas Legislative Council source). Upstream zips: {\"AK\":{\"sha256\":\"e501940935cccbf5df3884aa0a61cca7e4b61b7fcf78a861f45ecb9ea73b23f6\",\"bytes\":881696,\"rows\":0,\"offices\":[]},\"AL\":{\"sha256\":\"4f961a27fd32497bee74601438d738e337b6e07d81910d4b1765b464dee0d024\",\"bytes\":1779544,\"rows\":8246,\"offices\":[\"PRESIDENT, PUBLIC SERVICE COMMISSION\"]},\"AR\":{\"sha256\":\"22b54a19a514588c6f8b23f4975464baf659d6a22d469ba3b6b369461b9dce06\",\"bytes\":1358121,\"rows\":26253,\"offices\":[\"STATE TREASURER\"]},\"AZ\":{\"sha256\":\"bff8059944b3f58f13228518f9fbeff58a556677d5ab05ab49ca5a4a524555a6\",\"bytes\":9504594,\"rows\":42173,\"offices\":[\"CORPORATION COMMISSIONER\"]},\"CA\":{\"sha256\":\"6b27046e88c982c585f593b0defc01ab1e912a4de529bf3f2909449a87682a3f\",\"bytes\":14044715,\"rows\":0,\"offices\":[]},\"CO\":{\"sha256\":\"a9e1758171d6bc32894fb832177f1bc4222c9fc56c492b7c43d1e51c0392cecd\",\"bytes\":1910511,\"rows\":0,\"offices\":[]},\"CT\":{\"sha256\":\"e997c5e0b734e334625814871d464fb70d93a3d9720f295e06c8f124c0b508da\",\"bytes\":1207731,\"rows\":0,\"offices\":[]},\"DC\":{\"sha256\":\"c03bae12a65d522abf463b9da085902fbf738a65325693a49db5db6e51ac07b8\",\"bytes\":80916,\"rows\":0,\"offices\":[]},\"DE\":{\"sha256\":\"608070838aca6776139d6de7624b396ccb83ab80f0b5ba07d8ede577eb7b749a\",\"bytes\":335183,\"rows\":12648,\"offices\":[\"GOVERNOR\",\"INSURANCE COMMISSIONER\",\"LIEUTENANT GOVERNOR\"]},\"FL\":{\"sha256\":\"192e85fa68ce8e6711c6c13f0a525e3ef6cac95236fd1f0888b3ecc9bc02eebf\",\"bytes\":3431532,\"rows\":0,\"offices\":[]},\"GA\":{\"sha256\":\"36a86477d771ef5b6cf2a033cf941bbfe28eca5adab57ba803836f6b5bc954ed\",\"bytes\":691608,\"rows\":0,\"offices\":[]},\"HI\":{\"sha256\":\"4878049b21d84970b59eb95f70ba2f00c72bf53d87aa1990afd609d5bf4591b0\",\"bytes\":132334,\"rows\":0,\"offices\":[]},\"IA\":{\"sha256\":\"c31797ace26c06f9504ec4a815cfb717b8619507f529726ac4572dea68ecb7b2\",\"bytes\":1551251,\"rows\":0,\"offices\":[]},\"ID\":{\"sha256\":\"812fb85c14005fa2aded0fe0848d3ea4f039321c421c71b40dd2cda645af4a71\",\"bytes\":547664,\"rows\":0,\"offices\":[]},\"IL\":{\"sha256\":\"0fd0487cedb5c25437c667faedb9e0d58a65d8fb630d0af09c1f971e50d57457\",\"bytes\":8228596,\"rows\":0,\"offices\":[]},\"IN\":{\"sha256\":\"0fbb2d8ec7e9446e3ba35a5a57f733f25f4653804188af7230fbc384619758dc\",\"bytes\":2797838,\"rows\":44562,\"offices\":[\"ATTORNEY GENERAL\",\"GOVERNOR\"]},\"KS\":{\"sha256\":\"9e18bccfb97333c735ca0ac08b01bf5de61cfd4fa1726305834254ba1a00b0e6\",\"bytes\":1020612,\"rows\":0,\"offices\":[]},\"KY\":{\"sha256\":\"6d23baa797cb794aa05e842558fc2b78314f4fef39ab9aafd9822833f73cefa9\",\"bytes\":886810,\"rows\":0,\"offices\":[]},\"LA\":{\"sha256\":\"ec8bb9aae15a4a0508383e744ea0ffde9f45446bcdbb90410cc662a94a26346c\",\"bytes\":355834,\"rows\":0,\"offices\":[]},\"MA\":{\"sha256\":\"a6b3ed9a62332d48ce585afa63f45351610ba2b9590482a591881361e493762a\",\"bytes\":622652,\"rows\":0,\"offices\":[]},\"MD\":{\"sha256\":\"93ebe28bcb6fc2df538a5989d0802c1a7980618bf120c67535448f4177d578cc\",\"bytes\":3887627,\"rows\":0,\"offices\":[]},\"ME\":{\"sha256\":\"e6f3f6068004d8627aceb0a029886cd0d2e6685d7790c708e6e0989857ed31a1\",\"bytes\":466925,\"rows\":0,\"offices\":[]},\"MI\":{\"sha256\":\"6d6a8a9d61f9568f8390678dc822042643cb975d7fecf9d3dcd2d370ce92a6d9\",\"bytes\":2525722,\"rows\":0,\"offices\":[]},\"MN\":{\"sha256\":\"57255a4da067d8fb686815aae6afc29f91543878be240cb0781ca1a50cca24e5\",\"bytes\":2136076,\"rows\":0,\"offices\":[]},\"MO\":{\"sha256\":\"48db595d464b1b25570313fe7c2fc06be46ae7189b92ad457d3f523e462ecf84\",\"bytes\":1521087,\"rows\":67814,\"offices\":[\"ATTORNEY GENERAL\",\"GOVERNOR\",\"LIEUTENANT GOVERNOR\",\"SECRETARY OF STATE\",\"STATE TREASURER\"]},\"MS\":{\"sha256\":\"a20fe0439114878a9102a0c14febb1d3cc0338618dae18432924c05b10ab3181\",\"bytes\":291684,\"rows\":0,\"offices\":[]},\"MT\":{\"sha256\":\"bdd07192021d298d0ad69446f3c6fc6b3bacb661715958a16087c483168dd422\",\"bytes\":340551,\"rows\":7270,\"offices\":[\"ATTORNEY GENERAL\",\"GOVERNOR\",\"SECRETARY OF STATE\",\"STATE AUDITOR\"]},\"NC\":{\"sha256\":\"195f645d5555b6cd755b269d298d0a0be00caa5c9d68ce4ced3e8a9add22897a\",\"bytes\":12217100,\"rows\":314064,\"offices\":[\"ATTORNEY GENERAL\",\"AUDITOR\",\"COMMISSIONER OF AGRICULTURE\",\"COMMISSIONER OF INSURANCE\",\"COMMISSIONER OF LABOR\",\"GOVERNOR\",\"LIEUTENANT GOVERNOR\",\"SECRETARY OF STATE\",\"SUPERINTENDENT OF PUBLIC INSTRUCTION\",\"TREASURER\"]},\"ND\":{\"sha256\":\"15e7f0be4db268e007d87c4512491e02e9a8fa9ced57a8a7807df786667b91fd\",\"bytes\":181174,\"rows\":5645,\"offices\":[\"GOVERNOR AND LIEUTENANT GOVERNOR\",\"INSURANCE COMMISSIONER\",\"PUBLIC SERVICE COMMISSIONER\",\"STATE AUDITOR\",\"STATE TREASURER\",\"SUPERINTENDENT OF PUBLIC INSTRUCTION\"]},\"NE\":{\"sha256\":\"34b3334e65bb7fc35469e399fbf2caf4df18434557e654901966f634028b05ab\",\"bytes\":328208,\"rows\":0,\"offices\":[]},\"NH\":{\"sha256\":\"c867ecc11624afe64886754403c695e676343d0d0fa43868ec9a241d4aa5d6bd\",\"bytes\":227047,\"rows\":1898,\"offices\":[\"GOVERNOR\"]},\"NJ\":{\"sha256\":\"1b7652f2ca65d70dbe6df2ea4b61758909e76864669ca1cb5a2563392a62be56\",\"bytes\":4151520,\"rows\":0,\"offices\":[]},\"NM\":{\"sha256\":\"82f44603db89e7cd0034cdec1681df0da811f245b63b6a9242bd0398228c0d58\",\"bytes\":963204,\"rows\":0,\"offices\":[]},\"NV\":{\"sha256\":\"719b6e32a6d6c62b0eaa6433e52885028bd5c9330fbb081489149aad777a6dc1\",\"bytes\":565507,\"rows\":0,\"offices\":[]},\"NY\":{\"sha256\":\"5c3608ba2a74b999f48e181abb764d6ccf91b5506a011f2fe873b8e52f8b2508\",\"bytes\":6261021,\"rows\":0,\"offices\":[]},\"OH\":{\"sha256\":\"b6b9ff0b4192c1bd2a86ecc7685e8cc42305cb14a002025acc41c49fbc5543fd\",\"bytes\":16511891,\"rows\":0,\"offices\":[]},\"OK\":{\"sha256\":\"8ff2595d40fc86748ab4e8f908276c0dc12adc06f58e9ad261859998e7c7588b\",\"bytes\":2164718,\"rows\":23832,\"offices\":[\"CORPORATION COMMISSIONER\"]},\"OR\":{\"sha256\":\"e6605eab53ca6a32e42e867bc753e203220855723e56ac5d360fa0115b7da34e\",\"bytes\":900126,\"rows\":19864,\"offices\":[\"ATTORNEY GENERAL\",\"SECRETARY OF STATE\",\"STATE TREASURER\"]},\"PA\":{\"sha256\":\"f134e829a9df0925209f8cad77fc2448c8c780400e2a0190de1d42866f4075ee\",\"bytes\":1657617,\"rows\":146992,\"offices\":[\"ATTORNEY GENERAL\",\"AUDITOR GENERAL\",\"STATE TREASURER\"]},\"RI\":{\"sha256\":\"351b15dc031b83626e16b1d63f2b93fd47cb997018c1541dcdff9a6c9a97ef1e\",\"bytes\":705441,\"rows\":0,\"offices\":[]},\"SC\":{\"sha256\":\"0a55d286d4a1034b801e27e7ca120c67cd98aa93b31510878da58a00866af599\",\"bytes\":2279665,\"rows\":0,\"offices\":[]},\"SD\":{\"sha256\":\"06517ec31937a56860cde5a6e105cd668bc6b2915e6d19d6eb8db693a0d91a3c\",\"bytes\":189810,\"rows\":2073,\"offices\":[\"PUBLIC UTILITIES COMMISSIONER\"]},\"TN\":{\"sha256\":\"363f8de018de7afa39843c4e09ad3f661966323a7286911f3852dc1a2706e2ca\",\"bytes\":324586,\"rows\":0,\"offices\":[]},\"UT\":{\"sha256\":\"ba5a98ceb3de09737c03c5ff7f3cb61520658ed62e05ec709aae67f2fbdd7741\",\"bytes\":2869489,\"rows\":79932,\"offices\":[\"ATTORNEY GENERAL\",\"GOVERNOR\",\"STATE AUDITOR\",\"STATE TREASURER\"]},\"VA\":{\"sha256\":\"bab46d1a9bf925eb806673af50dd775334542ad2d5b924286585961b8a99bd68\",\"bytes\":581971,\"rows\":0,\"offices\":[]},\"VT\":{\"sha256\":\"4351cacd9a326950826e537e575e393d670c716c22c6148c4caae514bfdfb9e8\",\"bytes\":433761,\"rows\":11603,\"offices\":[\"ATTORNEY GENERAL\",\"AUDITOR\",\"GOVERNOR\",\"LIEUTENANT GOVERNOR\",\"SECRETARY OF STATE\",\"TREASURER\"]},\"WA\":{\"sha256\":\"ee73bdffa3ddb95c546f1e77fa9c7b71ce7a25fdd5bab7d5b60a9711e8d7532c\",\"bytes\":2682480,\"rows\":144612,\"offices\":[\"ATTORNEY GENERAL\",\"COMMISSIONER OF PUBLIC LANDS\",\"GOVERNOR\",\"INSURANCE COMMISSIONER\",\"LIEUTENANT GOVERNOR\",\"SECRETARY OF STATE\",\"STATE AUDITOR\",\"STATE TREASURER\",\"SUPERINTENDENT OF PUBLIC INSTRUCTION\"]},\"WI\":{\"sha256\":\"1dd9b34caae5bda405087f909bf08522e2c58b407ef93529aa92c170a2444b09\",\"bytes\":951627,\"rows\":0,\"offices\":[]},\"WV\":{\"sha256\":\"44b84cd72005838eb5bcc6be084960708e2163da40590d8da28d8afa92bdd153\",\"bytes\":498571,\"rows\":23114,\"offices\":[\"ATTORNEY GENERAL\",\"AUDITOR\",\"COMMISSIONER OF AGRICULTURE\",\"GOVERNOR\",\"SECRETARY OF STATE\",\"TREASURER\"]},\"WY\":{\"sha256\":\"90891ad168f5c907aa2520eb21f7f1734caf42d80f53ef2ef35b125c459d7fc6\",\"bytes\":129750,\"rows\":0,\"offices\":[]}}"
+}

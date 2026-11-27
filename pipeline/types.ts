@@ -51,6 +51,10 @@ export interface AdapterResult {
   statewide: Row[];
   /** "unit_id|candidate" cells with no number in the source that were set to 0 because the county's other candidates already add up to its own total. Reported, not hidden. */
   derived_zero?: string[];
+  /** "unit_id|candidate" cells left null because the source suppressed (`*`) or left blank at least one precinct in the county. */
+  suppressed?: string[];
+  /** Labels of source rows left out because they are documented as not county data (overrides/excluded_rows.csv). Their votes belong to some county, so a race with any of them is incomplete. */
+  excluded?: string[];
 }
 
 export interface ReferenceRow {

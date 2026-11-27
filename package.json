@@ -12,6 +12,8 @@
     "data:fetch:tlc": "node pipeline/cli.ts fetch-tlc",
     "data:fetch:medsl": "node pipeline/cli.ts fetch-medsl",
     "data:ingest:medsl-county": "node pipeline/cli.ts ingest-medsl-county",
+    "data:fetch:medsl-precinct": "node pipeline/cli.ts fetch-medsl-precinct",
+    "data:map:medsl-precinct": "node pipeline/cli.ts map-medsl-precinct",
     "data:fetch:tonmcg": "node pipeline/cli.ts fetch-tonmcg",
     "data:reference": "node pipeline/cli.ts fill-reference",
     "data:build": "node pipeline/cli.ts build",
