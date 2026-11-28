@@ -109,3 +109,14 @@ path[data-selected] { cursor: pointer; }
   #map-row { flex-direction: column; }
   #side { flex: none; width: auto; position: static; }
 }
+
+/* National view: the map is wide, so the legend sits above it. */
+.national #map-wrap svg { max-height: none; }
+.national #legend-wrap { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: .25rem .85rem; }
+.mosaic-label { margin: .5rem 0; padding: .5rem .75rem; background: #fff6e0; border: 2px solid #ffb000; border-radius: 4px; font-weight: 700; }
+.mosaic-label[hidden] { display: none; }
+#badge-note { font-size: .85rem; color: #555; }
+#controls fieldset[hidden] { display: none; }
+#shown h2 { font-size: 1.1rem; margin: 1rem 0 .25rem; }
+#shown h3 { font-size: .95rem; margin: .75rem 0 .25rem; }
+#shown ul, #source ul { padding-left: 1.2rem; margin: .25rem 0; font-size: .85rem; }

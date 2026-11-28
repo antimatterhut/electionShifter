@@ -49,6 +49,21 @@ Format: ID, decision, reason. Changes require a new entry; don't rewrite history
 - D-056 National midterm view is an explicitly labeled mosaic, Senate first then Governor, with no national aggregate.
 - D-057 Group selection limited to one state in v1.
 
+- D-090 The national map is one TopoJSON (`geo/national.topo.json`: every county plus Alaska's House districts, simplified
+  harder than the state files) drawn with d3-geo's `geoAlbersUsa`, which provides the Alaska and Hawaii insets. State
+  borders and labels are derived in the browser from the unit ids; small eastern states are labeled in a side column.
+- D-091 The national view offers only the single-race metrics (margin on either basis, raw margin). Its link uses `mode`
+  plus `prefer=senate|governor`, a new parameter for the §7 toggle.
+- D-092 Mosaic selection uses general elections of the latest non-presidential year in the manifest and takes a regular
+  Senate seat before a special one. A state whose chosen race has no Democratic-Republican contest would be left
+  blank, not switched to another race (none is at present).
+- D-093 President totals sum every state result on the site and name the states left out, rather than being withheld
+  because Maine and Missouri have none. The badge is unofficial when any shown state is.
+- D-094 The national PNG grows in height to fit all sources. It carries method notes only for owner-chosen alignment and
+  first-round counts; the page lists every note.
+- D-095 The national map has one tab stop and arrow-key movement, since about 3,150 tab stops would be unusable. The data
+  table is built only while open.
+
 ## Sources
 - D-060 pushbuild feed for unofficial 2026, pinned. CC0, with county rows for Texas confirmed. Treated as provisional.
 - D-061 Texas 2024 from the Capitol Data Portal: state agency, scripted CSV, CC BY.

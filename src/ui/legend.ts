@@ -34,6 +34,13 @@ export interface LegendModel {
   notes: string[];
 }
 
+/** 1,000,000 as "1M" and 10,000 as "10k", for scales whose large numbers would overlap. */
+function shortCount(n: number): string {
+  if (n >= 1_000_000) return `${fmtCount(n / 1_000_000)}M`;
+  if (n >= 1_000) return `${fmtCount(n / 1_000)}k`;
+  return fmtCount(n);
+}
+
 /** Plain-data legend, shared by the on-page legend and the PNG export. */
 export function legendModel(
   metric: MetricId,
@@ -43,9 +50,10 @@ export function legendModel(
   labelB: string,
   cands?: { a: string; b: string; d?: string; r?: string },
   noun: UnitNoun = COUNTY_NOUN,
+  shortTicks = false,
 ): LegendModel {
   const info = METRICS[metric];
-  const fmt = edgeFormatter(spec.unit);
+  const fmt = shortTicks && spec.unit === 'votes' ? shortCount : edgeFormatter(spec.unit);
   let bins: Bin[] | null = null;
   let gradient: LegendModel['gradient'] = null;
   if (spec.continuous) {
@@ -99,12 +107,13 @@ export function renderLegend(
   labelB: string,
   cands?: { a: string; b: string; d?: string; r?: string },
   noun: UnitNoun = COUNTY_NOUN,
+  shortTicks = false,
 ): HTMLElement {
   const el = document.createElement('section');
   el.id = 'legend';
   el.setAttribute('aria-label', 'Legend');
   const info = METRICS[metric];
-  const m = legendModel(metric, spec, basis, labelA, labelB, cands, noun);
+  const m = legendModel(metric, spec, basis, labelA, labelB, cands, noun, shortTicks);
   let scaleHtml: string;
   if (m.gradient) {
     const css = m.gradient.stops.map((x) => `${x.color} ${(x.pos * 100).toFixed(1)}%`).join(', ');

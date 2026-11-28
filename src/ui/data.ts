@@ -1,8 +1,10 @@
+import type { CoverageNote } from '../domain/mosaic.ts';
 import type { RaceFile, RaceMeta } from '../domain/types.ts';
 
 export interface Manifest {
   schema_version: number;
   races: RaceMeta[];
+  coverage: CoverageNote[];
 }
 
 export interface UnitRow {
@@ -27,4 +29,5 @@ async function getJson<T>(path: string): Promise<T> {
 export const loadManifest = () => getJson<Manifest>('manifest.json');
 export const loadUnits = () => getJson<UnitRow[]>('units.json');
 export const loadRace = (meta: RaceMeta) => getJson<RaceFile>(meta.file);
+export const loadNationalTopology = () => getJson<any>('geo/national.topo.json');
 export const loadTopology = (state: string) => getJson<any>(`geo/states/${state}.topo.json`);

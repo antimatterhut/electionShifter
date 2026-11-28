@@ -84,6 +84,8 @@ export interface GeoOutputs {
   unitsJson: string;
   /** TopoJSON text (layer `counties`) by state postal code: TOPO_STATES, plus Alaska's House districts. */
   topos: Record<string, string>;
+  /** TopoJSON text (layer `counties`) with every mapped unit of every state and DC, for the national view. */
+  national: string;
   /** ct_town_to_region.csv: the 169 Connecticut towns and the planning region each belongs to (Census 2025). */
   ctTownCsv: string;
 }
@@ -137,6 +139,23 @@ async function buildAkDistricts(rawRoot: string): Promise<{ units: Unit[]; topo:
   return { units, topo: JSON.stringify(JSON.parse(text)) + '\n' };
 }
 
+/**
+ * Every mapped unit in one file for the national view: counties of the 50 states and DC except Alaska, plus
+ * Alaska's House districts. The geometry id is the unit id. Simplified harder than the state files.
+ */
+async function buildNational(rawRoot: string, countyZip: string): Promise<string> {
+  const sldl = join(latestSnapshot(rawRoot, CENSUS_SLDL_SOURCE_ID), CENSUS_SLDL_FILE);
+  const states = TOPO_STATES.map((s) => `'${s}'`).join(',');
+  const out = await mapshaper.applyCommands(
+    `-i county.zip name=counties -filter "[${states}].indexOf(STUSPS) > -1" -each "unit=GEOID" -filter-fields unit ` +
+      `-i ak.zip name=ak -each "unit='02H'+SLDLST.slice(1)" -filter-fields unit ` +
+      `-merge-layers target=counties,ak name=counties -sort unit ` +
+      `-simplify visvalingam weighted 6% keep-shapes -o format=topojson quantization=100000 id-field=unit out.json`,
+    { 'county.zip': readFileSync(countyZip), 'ak.zip': readFileSync(sldl) },
+  );
+  return JSON.stringify(JSON.parse(String(out['out.json']))) + '\n';
+}
+
 export async function buildGeo(rawRoot: string): Promise<GeoOutputs> {
   const snap = latestCensusSnapshot(rawRoot);
   const problems = verifySnapshot(snap);
@@ -185,6 +204,7 @@ export async function buildGeo(rawRoot: string): Promise<GeoOutputs> {
     unitsCsv: unitsToCsv(units),
     unitsJson: JSON.stringify(units) + '\n',
     topos,
+    national: await buildNational(rawRoot, zip),
     ctTownCsv: await buildCtTowns(rawRoot),
   };
 }

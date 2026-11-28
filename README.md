@@ -19,17 +19,35 @@ npm install
 `npm test` runs the type-check, `node pipeline/cli.ts verify` (rebuilds all generated data from raw into a
 temp dir and byte-compares it with the committed files; Tier 1 and Tier 2 validation run as part of the
 rebuild), unit tests, the production build, and the Playwright e2e test (`playwright test`, against
-`vite preview` at `/electionShifter/`). The e2e screenshot is written to `test-results/` (git-ignored).
+`vite preview` at `/electionShifter/`; it includes a check that each national mode paints in under 3 seconds). The e2e screenshot is written to `test-results/` (git-ignored).
 
 ## Deploy
 Push to `main`. GitHub Actions runs the tests and publishes `dist/` to GitHub Pages
 (Settings → Pages → Source must be "GitHub Actions").
 
+## National view
+Open it from the "National view" links under the State picker, or with `?mode=president` or `?mode=mosaic`.
+- **President:** every county (Alaska: state House district) in the latest presidential race, with national vote
+  totals. The totals name the states they leave out because this site has no result for them.
+- **Midterm mosaic:** each state shows one race of the latest midterm year: U.S. Senate (a regular seat before a
+  special one), else Governor, else no data. A toggle tries Governor first. It is always labeled
+  "Mosaic: different races in different states. Not one national contest." and has no national total.
+- Metrics are margin (all votes or two-party) and raw vote margin. Alaska and Hawaii are insets. County groups are
+  only in state views. On the keyboard the map is one tab stop: arrow keys move between counties, Page Up and Page
+  Down between states.
+- States without data are hatched, and the tooltip and the list under the map say why.
+- Code: `src/domain/mosaic.ts` (selection and totals), `src/ui/national.ts`, `src/ui/nationalmap.ts`. Geometry:
+  `public/data/v1/geo/national.topo.json`, built by `npm run data:build`.
+
 ## Shareable links
-The address bar tracks the view with `history.replaceState`. Params: `v=1, a, b` (race ids), `metric`, `basis`, `which` (A/B, for single-race metrics), `state`, `ca`, `cb` (candidate ids), `g` (comma-separated county ids), `gname`, `mode`. Invalid values fall back to defaults and show a notice. "Copy link" always produces a `https://antimatterhut.github.io/electionShifter/?...` URL.
+The address bar tracks the view with `history.replaceState`. Params: `v=1, a, b` (race ids), `metric`, `basis`, `which` (A/B, for single-race metrics), `state`, `ca`, `cb` (candidate ids), `g` (comma-separated county ids), `gname`, `mode`. A valid `mode` (`president` or `mosaic`) opens the national view, whose link carries only `v`, `mode`, `metric` (`margin` or `raw_margin`), `basis` and, in the mosaic, `prefer` (`senate` or `governor`). Invalid values fall back to defaults and show a notice. "Copy link" always produces a `https://antimatterhut.github.io/electionShifter/?...` URL.
 
 ## PNG export
 The "Download PNG" button builds a 1600x1000 SVG (title, map, legend, both races, sources, status badge, full share link), draws it to a 2x canvas and downloads a 3200x2000 PNG named from the races and metric. Code: `src/ui/export.ts`. Unofficial races always show the UNOFFICIAL badge and status line. Works in Chromium; other browsers untested.
+
+The national PNG is 3200 wide and at least 2000 tall: it grows so that every state's source is written out. It
+carries the mosaic label, the list of races shown, the notes for owner-chosen party alignment and first-round counts,
+and in President mode the national totals.
 
 ## Data refresh
 Geometry (Phase 3):

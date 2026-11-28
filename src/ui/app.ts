@@ -15,12 +15,13 @@ import {
   unitDetail,
   type ViewSpec,
 } from '../domain/view.ts';
-import { parseUrlState, type UrlState } from '../domain/urlState.ts';
+import { nationalMode, parseUrlState, shareUrl, type UrlState } from '../domain/urlState.ts';
+import { renderNational } from './national.ts';
 import { renderControls } from './controls.ts';
 import { mountGroupPanel, type GroupPanel } from './groups.ts';
 import { loadManifest, loadRace, loadTopology, loadUnits } from './data.ts';
 import { METRICS } from './explain.ts';
-import { exportFileName, mapMarkup, mountExport } from './export.ts';
+import { EXPORT_H, EXPORT_W, buildExportSvg, exportFileName, mapMarkup, mountExport } from './export.ts';
 import { legendModel, renderLegend, type LegendModel } from './legend.ts';
 import { paintMap, renderMap } from './map.ts';
 import { renderRacePicker, type RacePair } from './racepicker.ts';
@@ -68,10 +69,15 @@ interface Pair {
 
 async function render(root: HTMLElement): Promise<void> {
   const manifest = await loadManifest();
+  const mode = nationalMode(window.location.search);
   // States that have at least one race, in alphabetical order of their names.
   const available = [...new Set(manifest.races.map((r) => r.state_po))].sort((x, y) =>
     stateName(x) < stateName(y) ? -1 : 1,
   );
+  if (mode !== null) {
+    await renderNational(root, manifest, available, mode);
+    return;
+  }
   const asked = new URLSearchParams(window.location.search).get('state');
   const STATE =
     asked !== null && available.includes(asked) ? asked : available.includes(FALLBACK_STATE) ? FALLBACK_STATE : available[0]!;
@@ -94,6 +100,7 @@ async function render(root: HTMLElement): Promise<void> {
       <p id="subtitle" class="subtitle"></p>
       <span id="badge"></span>
       <div id="state-pick-wrap"></div>
+      <nav aria-label="National view">National view: <a href="?mode=president">President</a> · <a href="?mode=mosaic">Midterm mosaic</a></nav>
     </header>
     <section id="picker" aria-label="Choose two races"></section>
     <section id="controls" aria-label="Controls"></section>
@@ -166,7 +173,7 @@ async function render(root: HTMLElement): Promise<void> {
       groupName: group.name(),
       mode: initial.mode,
     };
-    share.set(s);
+    share.set(shareUrl(s));
   };
 
   let pair!: Pair;
@@ -430,7 +437,9 @@ async function render(root: HTMLElement): Promise<void> {
     const src = (m: RaceMeta, l: string) => `${l}: ${m.source_label} (${m.status}, as of ${m.as_of}).${m.method_note ? ' ' + m.method_note : ''}`;
     return {
       fileName: exportFileName(metaA.race_id, metaB.race_id, spec.metric),
-      input: {
+      width: EXPORT_W,
+      height: EXPORT_H,
+      svg: buildExportSvg({
         title: $('#title').textContent ?? '',
         subtitle: METRICS[spec.metric].colors,
         statusText: unofficial ? `UNOFFICIAL as of ${asOf ?? ''}` : 'CERTIFIED',
@@ -441,7 +450,7 @@ async function render(root: HTMLElement): Promise<void> {
         races: { a: labelA, b: labelB },
         sources: [src(metaA, labelA), src(metaB, labelB)],
         url: $<HTMLInputElement>('#share-link').value,
-      },
+      }),
     };
   });
 

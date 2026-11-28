@@ -1,9 +1,8 @@
 // Copy-link control. The link always points at the live site.
-import { shareUrl, type UrlState } from '../domain/urlState.ts';
 
 export interface SharePanel {
-  /** Update the shown link and the address bar (replaceState, no history entries). */
-  set(s: UrlState): void;
+  /** Show a full live-site link and put its query in the address bar (replaceState, no history entries). */
+  set(url: string): void;
 }
 
 export function mountShare(host: HTMLElement): SharePanel {
@@ -23,8 +22,7 @@ export function mountShare(host: HTMLElement): SharePanel {
     }
   });
   return {
-    set(s) {
-      const url = shareUrl(s);
+    set(url) {
       input.value = url;
       const query = url.slice(url.indexOf('?'));
       try {

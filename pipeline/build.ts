@@ -133,6 +133,8 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   out.set(`${V1}/units.json`, geo.unitsJson);
   for (const [st, text] of Object.entries(geo.topos)) out.set(`${V1}/geo/states/${st}.topo.json`, text);
 
+  out.set(`${V1}/geo/national.topo.json`, geo.national);
+
   out.set('data/crosswalk/ct_town_to_region.csv', geo.ctTownCsv);
   const xw = loadCrosswalk(root, geo.unitsCsv, geo.ctTownCsv);
   const mapPath = join(root, 'data/overrides/race_map.csv');

@@ -1,13 +1,14 @@
 // Shareable view state <-> URL query string. Pure; no DOM. Invalid input never throws: each bad
 // value falls back to the default and adds a notice.
+import type { NationalMode, Prefer } from './mosaic.ts';
 import { unitNoun } from './states.ts';
 import type { Basis, MetricId } from './types.ts';
 import { METRIC_IDS, type Which } from './view.ts';
 
 export const URL_VERSION = '1';
 export const LIVE_URL = 'https://antimatterhut.github.io/electionShifter/';
-export const MODES = ['president', 'mosaic'] as const;
-export type Mode = (typeof MODES)[number];
+export const MODES: readonly NationalMode[] = ['president', 'mosaic'];
+export type Mode = NationalMode;
 
 export interface UrlState {
   a: string;
@@ -117,7 +118,7 @@ export function parseUrlState(search: string, known: UrlKnown): ParsedUrl {
   if (gname !== null) state.groupName = gname.slice(0, MAX_NAME);
   const mode = p.get('mode');
   if (mode !== null) {
-    if ((MODES as readonly string[]).includes(mode)) state.mode = mode as Mode;
+    if (isMode(mode)) state.mode = mode;
     else bad('mode', mode);
   }
   return { state, notices };
@@ -144,4 +145,70 @@ export function serializeUrlState(s: UrlState): string {
 /** Full shareable link. Always the live site, never the current origin. */
 export function shareUrl(s: UrlState): string {
   return `${LIVE_URL}?${serializeUrlState(s)}`;
+}
+
+// National view. Its link carries only what that view can show: no races, state or group.
+
+export type NationalMetric = 'margin' | 'raw_margin';
+export const NATIONAL_METRICS: readonly NationalMetric[] = ['margin', 'raw_margin'];
+
+export interface NationalUrlState {
+  mode: NationalMode;
+  metric: NationalMetric;
+  basis: Basis;
+  /** Mosaic only: which office each state shows first. */
+  prefer: Prefer;
+}
+
+function isMode(v: string): v is NationalMode {
+  return (MODES as readonly string[]).includes(v);
+}
+
+/** The national mode a link asks for, or null for a state view (including an unknown mode). */
+export function nationalMode(search: string): NationalMode | null {
+  const m = new URLSearchParams(search).get('mode');
+  return m !== null && isMode(m) ? m : null;
+}
+
+/** Parses a national-view query string. Never throws. */
+export function parseNationalUrl(search: string, mode: NationalMode): { state: NationalUrlState; notices: string[] } {
+  const p = new URLSearchParams(search);
+  const state: NationalUrlState = { mode, metric: 'margin', basis: 'total', prefer: 'senate' };
+  const notices: string[] = [];
+  const bad = (name: string, v: string) => notices.push(`Ignored invalid link value ${name}=${v.slice(0, 40)}.`);
+  const v = p.get('v');
+  if (v !== null && v !== URL_VERSION) notices.push(`This link uses version ${v.slice(0, 10)}, which this site does not know; showing what could be read.`);
+  const metric = p.get('metric');
+  if (metric !== null) {
+    if ((NATIONAL_METRICS as readonly string[]).includes(metric)) state.metric = metric as NationalMetric;
+    else bad('metric', metric);
+  }
+  const basis = p.get('basis');
+  if (basis !== null) {
+    if (basis === 'total' || basis === 'two_party') state.basis = basis;
+    else bad('basis', basis);
+  }
+  const prefer = p.get('prefer');
+  if (prefer !== null) {
+    if (prefer === 'senate' || prefer === 'governor') state.prefer = prefer;
+    else bad('prefer', prefer);
+  }
+  if (p.has('g')) notices.push('County groups are only in state views; ignored the group in the link.');
+  return { state, notices };
+}
+
+/** Query string (no leading `?`). Deterministic order. */
+export function serializeNationalUrl(s: NationalUrlState): string {
+  const p = new URLSearchParams();
+  p.set('v', URL_VERSION);
+  p.set('mode', s.mode);
+  p.set('metric', s.metric);
+  p.set('basis', s.basis);
+  if (s.mode === 'mosaic') p.set('prefer', s.prefer);
+  return p.toString();
+}
+
+/** Full shareable link. Always the live site, never the current origin. */
+export function nationalShareUrl(s: NationalUrlState): string {
+  return `${LIVE_URL}?${serializeNationalUrl(s)}`;
 }

@@ -164,12 +164,89 @@ export function buildExportSvg(i: ExportInput): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${EXPORT_W}" height="${EXPORT_H}" viewBox="0 0 ${EXPORT_W} ${EXPORT_H}" font-family="${FONT}">${body}</svg>`;
 }
 
+/** Where the national map sits; it is wider than a state map (975x610). */
+export const NATIONAL_MAP_BOX = { x: 30, y: 150, w: 830, h: 519 } as const;
+
+export interface NationalExportInput {
+  title: string;
+  subtitle: string;
+  /** The mosaic label; null in President mode. */
+  banner: string | null;
+  statusText: string;
+  unofficial: boolean;
+  /** inner markup of the on-page national map svg (viewBox 0 0 975 610), already cleaned */
+  mapMarkup: string;
+  legend: LegendModel;
+  /** Text blocks under the legend: national totals (President mode only) and which race each state shows. */
+  blocks: { heading: string; lines: string[] }[];
+  /** Disclosures that must travel with the picture. */
+  notes: string[];
+  sources: string[];
+  url: string;
+}
+
+/**
+ * The national export. It is as tall as its text needs: sources and disclosures for many states are written in
+ * full, never shrunk further or cut off.
+ */
+export function buildNationalExportSvg(i: NationalExportInput): ExportSvg {
+  const badgeW = Math.min(520, 28 + i.statusText.length * 12);
+  let body = `<g id="x-title">${textLines(40, 52, wrap(i.title, 52), 34, '#1a1a1a', 700, 1.2)}</g>`;
+  body += `<g id="x-subtitle">${textLines(40, 92, wrap(i.subtitle, 90), 18, '#444')}</g>`;
+  body += `<g id="x-status"><rect x="${EXPORT_W - 40 - badgeW}" y="24" width="${badgeW}" height="40" rx="6" fill="${i.unofficial ? '#ffb000' : '#1a7f37'}"/>`;
+  body += `<text x="${EXPORT_W - 40 - badgeW / 2}" y="51" font-size="20" font-weight="700" fill="${i.unofficial ? '#1a1a1a' : '#ffffff'}" text-anchor="middle">${esc(i.statusText)}</text></g>`;
+  if (i.banner !== null) {
+    body += `<g id="x-banner"><rect x="40" y="108" width="780" height="34" fill="#fff6e0" stroke="#ffb000"/>${textLines(52, 131, [i.banner], 19, '#1a1a1a', 700)}</g>`;
+  }
+  const m = NATIONAL_MAP_BOX;
+  body += `<g id="x-map"><svg x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" viewBox="0 0 975 610">${i.mapMarkup}</svg></g>`;
+
+  const legend = legendSvg(i.legend);
+  body += `<g id="x-legend">${legend.svg}</g>`;
+  let y = legend.bottom + 40;
+  let blocks = '';
+  for (const b of i.blocks) {
+    blocks += textLines(LEGEND_BOX.x, y, [b.heading], 20, '#1a1a1a', 700);
+    y += 28;
+    for (const line of b.lines) {
+      const lines = wrap(line, 78);
+      blocks += textLines(LEGEND_BOX.x, y, lines, 16, '#222');
+      y += lines.length * 22 + 4;
+    }
+    y += 16;
+  }
+  body += `<g id="x-races">${blocks}</g>`;
+
+  y = Math.max(y, m.y + m.h + 20) + 10;
+  let foot = `<line x1="40" x2="${EXPORT_W - 40}" y1="${y}" y2="${y}" stroke="#ccc"/>`;
+  y += 24;
+  const paragraph = (text: string, size: number, fill: string, weight = 400) => {
+    const lines = wrap(text, Math.floor((200 * 14) / size));
+    foot += textLines(40, y, lines, size, fill, weight);
+    y += lines.length * size * 1.35 + 3;
+  };
+  for (const n of i.notes) paragraph(n, 13, '#333');
+  y += 5;
+  paragraph(`Sources: ${i.sources.join(' ')}`, 13, '#444');
+  y += 6;
+  paragraph(`Status: ${i.statusText}`, 14, i.unofficial ? '#8a5a00' : '#1a7f37', 700);
+  paragraph(i.url, 13, '#555');
+  body += `<g id="x-footer">${foot}</g>`;
+
+  const height = Math.max(EXPORT_H, Math.ceil(y + 16));
+  return {
+    width: EXPORT_W,
+    height,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${EXPORT_W}" height="${height}" viewBox="0 0 ${EXPORT_W} ${height}" font-family="${FONT}"><rect width="${EXPORT_W}" height="${height}" fill="#ffffff"/>${body}</svg>`,
+  };
+}
+
 /** Inner markup of the on-page map svg with interactive attributes and titles removed. */
 export function mapMarkup(svg: SVGSVGElement): string {
   const clone = svg.cloneNode(true) as SVGSVGElement;
   for (const el of clone.querySelectorAll('title')) el.remove();
   for (const el of clone.querySelectorAll('*')) {
-    for (const a of ['tabindex', 'aria-label', 'role', 'data-fill', 'data-unit', 'data-selected']) el.removeAttribute(a);
+    for (const a of ['tabindex', 'aria-label', 'role', 'data-fill', 'data-unit', 'data-state', 'data-selected']) el.removeAttribute(a);
   }
   return clone.innerHTML;
 }
@@ -180,20 +257,20 @@ export function exportFileName(a: string, b: string, metric: string): string {
 }
 
 /** Draw the SVG to a canvas at 2x and encode as PNG. */
-export async function renderPng(svg: string): Promise<Blob> {
+export async function renderPng({ svg, width, height }: ExportSvg): Promise<Blob> {
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
   try {
     const img = new Image();
-    img.width = EXPORT_W;
-    img.height = EXPORT_H;
+    img.width = width;
+    img.height = height;
     await new Promise<void>((resolve, reject) => {
       img.onload = () => resolve();
       img.onerror = () => reject(new Error('The export image could not be built.'));
       img.src = url;
     });
     const canvas = document.createElement('canvas');
-    canvas.width = EXPORT_W * EXPORT_SCALE;
-    canvas.height = EXPORT_H * EXPORT_SCALE;
+    canvas.width = width * EXPORT_SCALE;
+    canvas.height = height * EXPORT_SCALE;
     const ctx = canvas.getContext('2d')!;
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -206,21 +283,28 @@ export async function renderPng(svg: string): Promise<Blob> {
   }
 }
 
+/** A finished export document and its size in SVG units. */
+export interface ExportSvg {
+  svg: string;
+  width: number;
+  height: number;
+}
+
 export interface ExportPanel {
-  /** Provide the function that builds the current export input. */
-  setSource(f: () => { input: ExportInput; fileName: string }): void;
+  /** Provide the function that builds the current export. */
+  setSource(f: () => ExportSvg & { fileName: string }): void;
 }
 
 export function mountExport(host: HTMLElement): ExportPanel {
   host.innerHTML = `<button type="button" id="download-png">Download PNG</button> <span id="export-status" role="status"></span>`;
   const status = host.querySelector<HTMLElement>('#export-status')!;
-  let source: (() => { input: ExportInput; fileName: string }) | null = null;
+  let source: (() => ExportSvg & { fileName: string }) | null = null;
   host.querySelector('#download-png')!.addEventListener('click', async () => {
     if (source === null) return;
     status.textContent = 'Building image…';
     try {
-      const { input, fileName } = source();
-      const blob = await renderPng(buildExportSvg(input));
+      const { fileName, ...image } = source();
+      const blob = await renderPng(image);
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = fileName;
