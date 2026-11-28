@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-27 by Phase 17 session
+Last updated: 2026-11-27 by Phase 18 session
 
 ## Phase checklist
 Legend: [ ] todo, [~] in progress, [x] done
@@ -22,14 +22,28 @@ Legend: [ ] todo, [~] in progress, [x] done
 - [x] 15. Alaska
 - [x] 16. 2026 gap states, group 1
 - [x] 17. 2026 gap states, group 2
-- [ ] 18. National view
+- [x] 18. National view
 - [ ] 19. Refresh and certification workflow
 - [ ] 20. v1 audit
 
 ## Next steps
-Start Phase 18 (national view) in a new session using KICKOFF_PROMPTS.md. Ten states are still `pending` for 2026 from Phases 16 and 17 (KS, MI, NJ, WI, IL, ME, MS, NV, NY, TN; see "Waiting on the owner"); Phase 18 may show them as pending. Open decisions are under "Blocked / needs architect".
+Start Phase 19 (refresh and certification workflow) in a new session using KICKOFF_PROMPTS.md. Before that, decide whether to add Minnesota's 2026 U.S. Senate race (first item under "Blocked / needs architect"). Ten states are still `pending` for 2026 (KS, MI, NJ, WI, IL, ME, MS, NV, NY, TN; see "Waiting on the owner").
 
 ## Last session summary
+**Phase 18: national view (2026-11-27).**
+- Done: President mode (`?mode=president`) and Midterm mosaic (`?mode=mosaic`), reached from two links under the State picker. Both are shareable by link and PNG. The mosaic carries the §7 label on the page and in the PNG and has no national total.
+- President mode: 49 of 51 states and DC (Maine and Missouri have no result and are listed with the reason). Totals shown: Democratic 73,382,863, Republican 75,173,411, all votes 151,380,908 (margin −1.18 pts). **These are not the national result** (two states missing; 6 of the 49 are unofficial), and the page and PNG say what is left out.
+- Mosaic: 34 states show a race (Senate first: 25 Senate, Ohio's special, 8 Governor; Governor first: 27 Governor, 7 Senate), all unofficial. 17 show no data with a reason (DC IL IN KS ME MI MO MS ND NJ NV NY OK TN UT WA WI). In states with a race the only blank unit is Kalawao, HI.
+- **Found, not fixed: Minnesota's 2026 U.S. Senate race is missing, so the Senate-first mosaic shows Minnesota's Governor race** (see Blocked).
+- Judgment calls (DECISIONS D-090 to D-095): margin and raw margin only; new link parameter `prefer`; d3 `geoAlbersUsa` for the insets; the national PNG is taller than 2000 px so every source fits, and carries method notes only for owner-chosen alignment and first-round counts (the page lists all); the map is one tab stop with arrow keys; raw-vote ticks read 1k, 1M on the national view only.
+- Code: `src/domain/mosaic.ts`, `src/ui/national.ts`, `src/ui/nationalmap.ts`, `geo/national.topo.json` (686 KB, built by the pipeline; no other data file changed). Shared code touched: `share.ts` now takes a URL, `export.ts` passes the image size, `legend.ts` has an optional short-tick flag. No new dependency, no schema change.
+- Tests: full `npm test` passes: 458 vitest and 86 Playwright. New: `tests/unit/mosaic.test.ts`, `tests/data/national.test.ts`, `tests/e2e/national.spec.ts`. No existing test was changed. One assertion in a new test was too broad on its first run (it matched the metric's definition sentence) and was narrowed.
+- Performance: the test requires the colored map on screen under 3 s after navigation; the last local runs were about 1.1 s in each mode (local preview server, headless Chromium).
+- Mocked or stubbed: nothing in the app or data. Unit tests use made-up races; one browser test fakes a 404 for one race file.
+- Not done / uncertain: (1) **On a narrow phone screen the national map is very small** (about 360 px wide; state labels and counties are hard to read or tap); there is no zoom. (2) Alaska's city districts are still too small to see; no Anchorage inset was built. (3) Coastal states with no data have no outer outline, so Maine and Michigan look faint. (4) Chromium only; no screen-reader check. (5) Timing was not measured on a slow network or slow device. (6) Looked at by eye on the local build: both modes, a county tooltip, the PNGs and a phone-width page.
+- Deploy result: Actions run 46100719068 for 047bdf6 concluded success (the full `npm test`, including the 3 s timing test, ran in CI). The live URL returns 200; the live national TopoJSON and manifest are byte-identical to the committed ones. A headless Chromium visit to three live national links showed 3,154 units, the mosaic label only in the mosaic, national totals only in President mode, a PNG download for each, and no console or page errors. **Live timing: the first President load right after the deploy took 4.1 s**; five later loads of each mode, each with an empty browser cache, took 0.68 to 0.78 s. I infer the slow one was the host's cache being cold; I did not confirm that. Viewed by eye on the live site: the President page.
+
+### Previous session (Phase 17 and owner follow-up)
 **Owner follow-up after Phase 17 (2026-11-27).** This replaces what the summary below says about New Hampshire, West Virginia, Montana's Senate margins and Nebraska and South Dakota being uncolored.
 - New Hampshire and West Virginia stay (owner: fine).
 - Alignment implemented (`data/overrides/alignment.csv`, `pipeline/alignment.ts`; D-088). Democratic side: 2024 NE and VT Senate (Osborn, Sanders); 2026 ID, MT, NE and SD Senate (Achilles, Bodnar, Osborn, Bengs). Montana's Democratic nominee counts on neither side (new `aligned: "O"`, §3.7 line updated). Montana's statewide margin is now 184,574 against 235,693 (Republican by 10.45 points). Party labels are unchanged; each of the six races carries a sentence saying this is the site owner's choice.
@@ -173,6 +187,7 @@ Start Phase 18 (national view) in a new session using KICKOFF_PROMPTS.md. Ten st
 - Actions warnings: Node 20 action deprecation (checkout/setup-node/upload-pages-artifact run on Node 24 anyway); ubuntu-latest migrates to Ubuntu 26 from 2026-10-19. Not blocking.
 
 ## Blocked / needs architect
+- **Phase 18 found a Phase 11 gap:** the pinned feed's `mn.csv` has a statewide contest "U.S. Senator" with county rows, but `race_map.csv` has no row for it, so there is no `2026-MN-us-senate-gen` and no coverage note (`docs/coverage-2026.md` shows Minnesota as ok). The Minnesota page and the mosaic therefore open on or show Governor. Not changed, as it is outside Phase 18. Proposed fix: write a failing test, add the race_map row, rebuild, and see that it passes Tier 1. I compared contest names containing "senat" or "governor" in the feed files with race_map and saw no other unmapped one; other offices were not checked.
 - **Phase 17 (plan note):** the phase asks for reference totals and Tier 2 where possible; none were added, because certification and its Tier 2 check are Phase 19 (D-079).
 - **Phase 16 (validation):** Alabama's Tier 1 total is an earlier count from the same office (D-078). Confirm, or require the certified totals (Phase 19).
 - **Phase 15 (plan text to correct):** the blank `level=county` rows in the feed's Alaska file are HD99 votes, not copies of the statewide rows. Resolved with the owner (unit `02999`); MASTER_PLAN §Phase 15 still says to drop them.
