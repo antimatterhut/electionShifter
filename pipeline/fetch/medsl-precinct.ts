@@ -86,6 +86,8 @@ export function precinctRaceMapRows(snapshotDir: string): RaceMapRow[] {
         source_label: 'MEDSL 2024 precinct results summed to counties (2024-elections-official)',
         method_note:
           'MEDSL precinct rows summed to counties; write-ins and scattering are shown as other votes. No independent statewide total is on file for this office, so it is not marked certified.',
+        certified_source: '',
+        certified_date: '',
       });
     }
   }
@@ -99,13 +101,19 @@ const csvLine = (r: RaceMapRow): string =>
 
 /**
  * Replace the `medsl-2024-precinct` rows of race_map.csv with the rows for the latest raw snapshot. Every
- * other line of the file is kept byte for byte.
+ * other line of the file is kept byte for byte, and so is the line of a race a person has marked certified.
  */
 export function writePrecinctRaceMap(mapPath: string, snapshotDir: string): number {
-  const kept = readFileSync(mapPath, 'utf8')
+  const lines = readFileSync(mapPath, 'utf8')
     .split('\n')
-    .filter((l) => l !== '' && !l.startsWith(`${MEDSL_PRECINCT_SOURCE_ID},`));
+    .filter((l) => l !== '');
+  const mine = (l: string) => l.startsWith(`${MEDSL_PRECINCT_SOURCE_ID},`);
+  const certified = new Map(
+    (parse([lines[0], ...lines.filter(mine)].join('\n'), { columns: true }) as RaceMapRow[])
+      .filter((r) => r.status === 'certified')
+      .map((r) => [r.race_id, r]),
+  );
   const rows = precinctRaceMapRows(snapshotDir);
-  writeFileSync(mapPath, [...kept, ...rows.map(csvLine)].join('\n') + '\n');
+  writeFileSync(mapPath, [...lines.filter((l) => !mine(l)), ...rows.map((r) => csvLine(certified.get(r.race_id) ?? r))].join('\n') + '\n');
   return rows.length;
 }

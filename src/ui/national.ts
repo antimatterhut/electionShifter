@@ -18,7 +18,7 @@ import {
   type Prefer,
   type StatePick,
 } from '../domain/mosaic.ts';
-import { raceLabel } from '../domain/races.ts';
+import { lastUpdated, raceLabel } from '../domain/races.ts';
 import { colorForScale } from '../domain/scales.ts';
 import { COUNTY_NOUN, isUnallocated, stateName, unitLabel, unitTitle } from '../domain/states.ts';
 import type { Basis, RaceFile, RaceMeta } from '../domain/types.ts';
@@ -273,7 +273,8 @@ export async function renderNational(
     const notes = noteLines(picks);
     $('#source').innerHTML = `<p><strong>Sources:</strong></p><ul id="source-list">${sourceLines(picks)
       .map((s) => `<li>${esc(s)}</li>`)
-      .join('')}</ul>${notes.length === 0 ? '' : `<p><strong>Notes on states shown:</strong></p><ul id="note-list">${notes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`}`;
+      .join('')}</ul>${notes.length === 0 ? '' : `<p><strong>Notes on states shown:</strong></p><ul id="note-list">${notes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`}
+      <p id="last-updated">Data last updated: ${esc(lastUpdated(picks.flatMap((p) => (p.race === null ? [] : [p.race]))) ?? 'no data')} (the newest as-of date of the races shown).</p>`;
 
     share.set(nationalShareUrl(view));
   }

@@ -50,6 +50,15 @@ carries the mosaic label, the list of races shown, the notes for owner-chosen pa
 and in President mode the national totals.
 
 ## Data refresh
+**Refreshing results and certifying races is described in [docs/REFRESH.md](docs/REFRESH.md).** In short:
+- `npm run data:refresh -- --source pushbuild-2026 --state TX` adds a new raw snapshot, rebuilds, prints the vote
+  differences and records them in `docs/CHANGELOG-DATA.md`. If the new data does not build, nothing changes.
+- A race is certified only with `certified_source` and `certified_date` in `data/overrides/race_map.csv`, a
+  qualifying total in `data/reference/statewide_totals.csv` and a passing Tier 2 check. The build enforces this.
+- Texas golden tests are bound to the pinned snapshot (`tests/pinned.ts`, `tests/fixtures/pinned/`), so they do not
+  move with a refresh.
+- Each page shows "Data last updated" under the sources: the newest as-of date of the races on screen.
+
 Geometry (Phase 3):
 - `npm run data:fetch:census` downloads the Census county file into a new dated snapshot under
   `data/raw/census-cb/` with SOURCE.json hashes. It refuses to overwrite an existing snapshot.
@@ -66,7 +75,7 @@ overwrite an existing one. Arguments after `--` are `YYYY-MM-DD [upstream sha]`:
   new snapshot must contain every state's file.
 - `npm run data:fetch:tlc`: Texas Capitol Data Portal 2024 VTD files (President = id 1, Senate = id 2).
 - `npm run data:fetch:medsl`: MEDSL 2024-elections-official, pinned to a commit: President and Senate state totals (the independent Tier 2 reference) and the Senate county file (race data).
-- `npm run data:reference` regenerates `data/reference/statewide_totals.csv` for every 2024 President and Senate race in `race_map.csv` from the MEDSL snapshot.
+- `npm run data:reference` regenerates the MEDSL rows of `data/reference/statewide_totals.csv` (2024 President and Senate) from the MEDSL snapshot. Hand-entered rows are kept.
 - `npm run data:build` rebuilds units, geometry, race files and `manifest.json` under `public/data/v1/`.
   Never hand-edit those files. An unmatched county label fails the build: add a row to
   `data/crosswalk/aliases.csv`. Contest-to-race mapping, status and as-of date live in
@@ -191,8 +200,6 @@ which side a candidate counts on in margin views when that differs from the list
 side. `candidate_id` is the one in the race file. The build fails on an unknown race or candidate, adds a sentence to the
 race's method note, and leaves the source's party label as it is. Run `npm run data:build` after editing; the approved
 list is also pinned in `tests/data/alignment.test.ts`.
-
-Full refresh and certification workflow: Phase 19.
 
 ## Status
 Phases 1-8 complete: deploy, metrics library, Texas geometry and unit registry, Texas data pipeline

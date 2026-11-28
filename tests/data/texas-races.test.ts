@@ -6,6 +6,7 @@ import { assertComplete } from '../../pipeline/validate.ts';
 import type { RaceFile, RaceMapRow } from '../../pipeline/types.ts';
 import { metricValue, type ViewSpec } from '../../src/domain/view.ts';
 import type { RaceFile as DomainRace } from '../../src/domain/types.ts';
+import { pinnedRace } from '../pinned.ts';
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
@@ -82,13 +83,14 @@ describe('Texas statewide races (Phase 7)', () => {
   it('a race is certified only with a passing Tier 2 check', () => {
     for (const r of manifest.races) if (r.status === 'certified') expect(r.validation.tier2, r.race_id).toBe('pass');
     expect(manifest.races.find((r) => r.race_id === '2024-TX-us-senate-gen')!.status).toBe('certified');
-    // No independent total exists for these yet, so they must not claim certification.
-    expect(manifest.races.find((r) => r.race_id === '2024-TX-railroad-commissioner-gen')!.status).toBe('unofficial');
+    // A race with no independent total on file must not claim certification.
+    const withTotals = new Set((parse(read('data/reference/statewide_totals.csv'), { columns: true }) as { race_id: string }[]).map((r) => r.race_id));
+    for (const r of manifest.races.filter((x) => !withTotals.has(x.race_id))) expect(r.status, r.race_id).toBe('unofficial');
   });
 
   it('2026 statewide totals match the feed (Governor 9,907,381; Railroad Commissioner 9,717,302)', () => {
-    expect(sum(race('2026-TX-governor-gen').total_votes)).toBe(9_907_381);
-    expect(sum(race('2026-TX-railroad-commissioner-gen').total_votes)).toBe(9_717_302);
+    expect(sum(pinnedRace('2026-TX-governor-gen').total_votes)).toBe(9_907_381);
+    expect(sum(pinnedRace('2026-TX-railroad-commissioner-gen').total_votes)).toBe(9_717_302);
   });
 });
 
@@ -102,14 +104,14 @@ describe('cross-race comparisons from real data', () => {
     ...extra,
   });
   const val = (s: ViewSpec, a: string, b: string, unit: string) =>
-    metricValue(s, race(a) as unknown as DomainRace, race(b) as unknown as DomainRace, unit);
+    metricValue(s, pinnedRace(a) as unknown as DomainRace, pinnedRace(b) as unknown as DomainRace, unit);
   const COLLIN = '48085';
 
   it('Governor vs Senate (ticket splitting), Collin: margin +4.46 vs +12.09, raw shift +34,839', () => {
     const gov = '2026-TX-governor-gen';
     const sen = '2026-TX-us-senate-gen';
-    expect(cell(race(gov), 'HINOJOSA', COLLIN) - cell(race(gov), 'ABBOTT', COLLIN)).toBe(20_468);
-    expect(cell(race(sen), 'TALARICO', COLLIN) - cell(race(sen), 'PAXTON', COLLIN)).toBe(55_307);
+    expect(cell(pinnedRace(gov), 'HINOJOSA', COLLIN) - cell(pinnedRace(gov), 'ABBOTT', COLLIN)).toBe(20_468);
+    expect(cell(pinnedRace(sen), 'TALARICO', COLLIN) - cell(pinnedRace(sen), 'PAXTON', COLLIN)).toBe(55_307);
     expect(val(spec('raw_shift'), gov, sen, COLLIN).value).toBe(34_839);
     const swing = val(spec('margin_swing'), gov, sen, COLLIN).value!;
     expect(swing).toBeCloseTo((55_307 / 457_641 - 20_468 / 458_597) * 100, 6);
@@ -120,7 +122,7 @@ describe('cross-race comparisons from real data', () => {
     const rrc = '2026-TX-railroad-commissioner-gen';
     const sen = '2026-TX-us-senate-gen';
     for (const metric of ['margin_swing', 'raw_shift', 'raw_margin', 'margin'] as const) {
-      for (const u of race(rrc).units) {
+      for (const u of pinnedRace(rrc).units) {
         expect(val(spec(metric), rrc, sen, u).value, `${metric} ${u}`).not.toBeNull();
       }
     }
@@ -130,8 +132,8 @@ describe('cross-race comparisons from real data', () => {
   });
 
   it('French vs Paxton: candidate raw change is source-derived, Collin -10,839', () => {
-    const rrc = race('2026-TX-railroad-commissioner-gen');
-    const sen = race('2026-TX-us-senate-gen');
+    const rrc = pinnedRace('2026-TX-railroad-commissioner-gen');
+    const sen = pinnedRace('2026-TX-us-senate-gen');
     const french = rrc.candidates[idx(rrc, 'FRENCH')]!.candidate_id;
     const paxton = sen.candidates[idx(sen, 'PAXTON')]!.candidate_id;
     const v = val(

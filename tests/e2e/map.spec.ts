@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './pinned.ts';
 import { BLUE_RAMP } from '../../src/domain/scales.ts';
 
 test('Texas 2026 Senate vs 2024 President swing map', async ({ page }) => {

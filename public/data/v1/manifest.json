@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "451b60df5bfd8c6e7fad773a82df2529a0dfc0524e959970a4a1220979070a69",
+  "build_hash": "5e4a9c4680e67f9e3b85708164598176730585bd8f3ca7b6dc5c8bbd2238aad0",
   "races": [
     {
       "race_id": "2024-AK-president-gen",
@@ -1703,7 +1703,7 @@
       "seat": null,
       "stage": "gen",
       "status": "certified",
-      "as_of": "20251110",
+      "as_of": "2025-11-10",
       "source_ids": [
         "medsl-2024"
       ],
@@ -1729,7 +1729,7 @@
       "seat": "special",
       "stage": "gen",
       "status": "unofficial",
-      "as_of": "20251110",
+      "as_of": "2025-11-10",
       "source_ids": [
         "medsl-2024"
       ],

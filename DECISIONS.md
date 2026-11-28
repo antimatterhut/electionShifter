@@ -66,6 +66,20 @@ Format: ID, decision, reason. Changes require a new entry; don't rewrite history
 - D-096 A test requires a `race_map.csv` row for every contest in the 2026 feed where one named candidate appears in at
   least 95% of the state's counties. Yes/no answers are skipped by pattern; the Arkansas measures and the Idaho advisory
   question are listed by name in the test. It does not cover state election office files.
+- D-097 `race_map.csv` gains `certified_source` and `certified_date`. A race shown as certified needs both, certified
+  independent totals and a passing Tier 2; the build fails otherwise. A race that records a certification and fails any
+  check stops the build instead of being dropped as partial. MEDSL rows marked certified with no certification recorded
+  are still held back as partial when Tier 2 fails (Phase 12 behavior, five rows).
+- D-098 The 69 certified 2024 races record what their status already rested on: the MEDSL state file and its version
+  date, 2025-11-20. No race changed status.
+- D-099 Extra guards beyond the plan: a certified feed race needs county data dated on or after the certification date,
+  and no certified race may keep "unofficial", "election night" or similar wording. The feed is never a Tier 2 source,
+  nor is the file the county values came from.
+- D-100 A feed refresh writes a complete new snapshot (the other states' files copied unchanged, each with its own
+  address in SOURCE.json). A refresh that does not build is rolled back. State office sources need `--as-of`.
+- D-101 Texas golden tests build from the pinned snapshot and pinned race_map rows; browser golden tests serve that data
+  to the page. Separate tests check the published data. Other states' tests are not rebound yet (docs/REFRESH.md).
+- D-102 "Last updated" is the newest as-of date of the races on screen. The manifest schema is unchanged.
 
 ## Sources
 - D-060 pushbuild feed for unofficial 2026, pinned. CC0, with county rows for Texas confirmed. Treated as provisional.

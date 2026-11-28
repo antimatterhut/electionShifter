@@ -21,6 +21,7 @@
     "data:fetch:medsl-precinct": "node pipeline/cli.ts fetch-medsl-precinct",
     "data:map:medsl-precinct": "node pipeline/cli.ts map-medsl-precinct",
     "data:fetch:tonmcg": "node pipeline/cli.ts fetch-tonmcg",
+    "data:refresh": "node pipeline/cli.ts refresh",
     "data:reference": "node pipeline/cli.ts fill-reference",
     "data:build": "node pipeline/cli.ts build",
     "data:verify": "node pipeline/cli.ts verify"

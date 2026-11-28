@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "race_id": "2026-ZZ-governor-gen",
+  "units": ["99001", "99003", "99005"],
+  "candidates": [
+    { "candidate_id": "cand-a", "name": "Cand A", "party": "DEM", "group": "D", "aligned": null },
+    { "candidate_id": "cand-b", "name": "Cand B", "party": "REP", "group": "R", "aligned": null }
+  ],
+  "votes": [[100, 2000, 30], [200, 1000, 40]],
+  "other_votes": [1, 2, 3],
+  "total_votes": [301, 3002, 73]
+}

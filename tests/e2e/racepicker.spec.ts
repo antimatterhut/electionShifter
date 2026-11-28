@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from './pinned.ts';
 
 const data = (p: string) => JSON.parse(readFileSync(join(process.cwd(), 'public/data/v1', p), 'utf8'));
 const manifest = data('manifest.json') as { races: { race_id: string; file: string; year: number; state_po: string }[] };

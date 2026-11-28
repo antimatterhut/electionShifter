@@ -58,6 +58,13 @@ export function raceAfterYearChange(
   );
 }
 
+/**
+ * The newest "as of" date among the races on screen (ISO dates, so text order is date order), or null for none.
+ */
+export function lastUpdated(races: readonly Pick<RaceMeta, 'as_of'>[]): string | null {
+  return races.map((r) => r.as_of).sort().pop() ?? null;
+}
+
 export function raceLabel(m: Pick<RaceMeta, 'year' | 'office_label'>): string {
   return `${m.year} ${m.office_label}`;
 }

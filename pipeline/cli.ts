@@ -10,13 +10,25 @@ import { fetchAkDoe, fetchCensusSldl, fetchPushbuildAk } from './fetch/alaska.ts
 import { fetchTlc } from './fetch/tlc.ts';
 import { fetchState, STATE_SOURCES } from './fetch/states-2026.ts';
 import { buildAll, verifyBuild, writeAll, writeReference } from './build.ts';
+import { parseRefreshArgs, refresh, CHANGELOG } from './refresh.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const rawRoot = join(root, 'data/raw');
 
 const cmd = process.argv[2];
 const date = process.argv[3] ?? new Date().toISOString().slice(0, 10);
-if (cmd === 'fetch-census') {
+if (cmd === 'refresh') {
+  try {
+    const result = await refresh(root, parseRefreshArgs(process.argv.slice(3)));
+    if (result.changed) {
+      console.log(result.report);
+      console.log(`New snapshot: ${result.snapshot}\nReport added to ${CHANGELOG}. Review it, run npm test, then commit (docs/REFRESH.md).`);
+    } else console.log(result.message);
+  } catch (e) {
+    console.error(`refresh FAILED: ${(e as Error).message}`);
+    process.exit(1);
+  }
+} else if (cmd === 'fetch-census') {
   console.log('Wrote snapshot', await fetchCensus(rawRoot, date));
 } else if (cmd === 'fetch-pushbuild') {
   console.log('Wrote snapshot', await fetchPushbuild(rawRoot, date, process.argv[4], process.argv[5]?.split(',') ?? PUSHBUILD_STATES));
@@ -62,7 +74,7 @@ if (cmd === 'fetch-census') {
   console.log('verify OK: rebuilt output is byte-identical to the committed output');
 } else {
   console.error(
-    'usage: node pipeline/cli.ts <fetch-census|fetch-census-ct|fetch-census-sldl|fetch-ak-doe YYYY-MM-DD 2024|2026|fetch-pushbuild-ak|fetch-pushbuild|fetch-state [YYYY-MM-DD] [source_id]|fetch-tlc|fetch-medsl [YYYY-MM-DD] [sha] | ingest-medsl-county [YYYY-MM-DD] [inbox-dir] | fetch-tonmcg [YYYY-MM-DD] [sha] | fetch-medsl-town [YYYY-MM-DD] [sha] | fetch-medsl-precinct [YYYY-MM-DD] [sha] [ST,ST] | map-medsl-precinct | fill-reference | build | verify>',
+    'usage: node pipeline/cli.ts <refresh --source <id> [--state XX]|fetch-census|fetch-census-ct|fetch-census-sldl|fetch-ak-doe YYYY-MM-DD 2024|2026|fetch-pushbuild-ak|fetch-pushbuild|fetch-state [YYYY-MM-DD] [source_id]|fetch-tlc|fetch-medsl [YYYY-MM-DD] [sha] | ingest-medsl-county [YYYY-MM-DD] [inbox-dir] | fetch-tonmcg [YYYY-MM-DD] [sha] | fetch-medsl-town [YYYY-MM-DD] [sha] | fetch-medsl-precinct [YYYY-MM-DD] [sha] [ST,ST] | map-medsl-precinct | fill-reference | build | verify>',
   );
   process.exit(1);
 }

@@ -8,6 +8,7 @@ import { buildRace } from '../../pipeline/normalize.ts';
 import { pushbuildAdapter } from '../../pipeline/sources/pushbuild.ts';
 import { assertComplete, tier1, tier2 } from '../../pipeline/validate.ts';
 import { STATEWIDE_UNIT, type RaceFile, type RaceMapRow, type ReferenceRow } from '../../pipeline/types.ts';
+import { pinnedRace, pinnedRows } from '../pinned.ts';
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
@@ -78,7 +79,7 @@ describe('Texas race files', () => {
 
 describe('golden county values (MASTER_PLAN §4)', () => {
   it('2024 President, Collin and Denton', () => {
-    const r = race(A);
+    const r = pinnedRace(A);
     expect(cell(r, 'HARRIS', '48085')).toBe(222_115);
     expect(cell(r, 'TRUMP', '48085')).toBe(279_534);
     expect(r.total_votes[r.units.indexOf('48085')]).toBe(517_690);
@@ -88,7 +89,7 @@ describe('golden county values (MASTER_PLAN §4)', () => {
   });
 
   it('2026 Senate, Collin and Denton', () => {
-    const r = race(B);
+    const r = pinnedRace(B);
     expect(cell(r, 'TALARICO', '48085')).toBe(252_403);
     expect(cell(r, 'PAXTON', '48085')).toBe(197_096);
     expect(r.total_votes[r.units.indexOf('48085')]).toBe(457_641);
@@ -100,14 +101,14 @@ describe('golden county values (MASTER_PLAN §4)', () => {
 
 describe('statewide golden values', () => {
   it('2024: Harris 4,835,134; Trump 6,393,403; total 11,404,528 (TLC)', () => {
-    const r = race(A);
+    const r = pinnedRace(A);
     expect(candSum(r, 'HARRIS')).toBe(4_835_134);
     expect(candSum(r, 'TRUMP')).toBe(6_393_403);
     expect(sum(r.total_votes)).toBe(11_404_528);
   });
 
   it('2026: Talarico 5,444,982; Paxton 4,249,373; total 9,889,704 (pinned snapshot only)', () => {
-    const r = race(B);
+    const r = pinnedRace(B);
     expect(candSum(r, 'TALARICO')).toBe(5_444_982);
     expect(candSum(r, 'PAXTON')).toBe(4_249_373);
     expect(sum(r.total_votes)).toBe(9_889_704);
@@ -126,12 +127,12 @@ describe('validation tiers', () => {
   const refs = csv<ReferenceRow>('data/reference/statewide_totals.csv').filter((r) => r.race_id.includes('-TX-'));
 
   it('Tier 1 (2026): county sums equal the feed statewide rows within tolerance', () => {
-    const m = mapRows.find((x) => x.race_id === B)!;
+    const m = pinnedRows.find((x) => x.race_id === B)!;
     const xw = loadCrosswalk(root, read('data/crosswalk/units.csv'));
     const res = pushbuildAdapter(read(`data/raw/${m.source_id}/2026-11-09/${m.source_file}`), [m], xw);
     const state = buildRace(B, [STATEWIDE_UNIT], res.statewide);
     expect(res.statewide.length).toBeGreaterThan(0);
-    expect(tier1(race(B), state)).toBeLessThanOrEqual(0.1);
+    expect(tier1(pinnedRace(B), state)).toBeLessThanOrEqual(0.1);
   });
 
   it('Tier 2 (2024): county sums match the independent MEDSL totals within max(50, 0.05%)', () => {
@@ -146,9 +147,11 @@ describe('validation tiers', () => {
       '2024-TX-president-gen': '2024-president-state.csv',
       '2024-TX-us-senate-gen': '2024-senate-state.csv',
     };
-    expect(refs.length).toBeGreaterThan(0);
-    expect(new Set(refs.map((r) => r.race_id))).toEqual(new Set(Object.keys(files)));
-    for (const ref of refs) {
+    // Hand-entered official totals (docs/REFRESH.md) are other rows; the build checks those when a race is certified.
+    const medslRefs = refs.filter((r) => r.source_url.startsWith('https://github.com/MEDSL/'));
+    expect(medslRefs.length).toBeGreaterThan(0);
+    expect(new Set(medslRefs.map((r) => r.race_id))).toEqual(new Set(Object.keys(files)));
+    for (const ref of medslRefs) {
       const medsl = csv<Record<string, string>>(`data/raw/medsl-2024/2026-11-09b/${files[ref.race_id]}`).filter(
         (r) => r.state_po === 'TX' && r.mode === 'TOTAL' && !GENERIC_LINES.has(r.candidate!.toUpperCase()),
       );
@@ -183,8 +186,10 @@ describe('manifest', () => {
     const b = manifest.races.find((r) => r.race_id === B)!;
     expect(a).toMatchObject({ status: 'certified' });
     expect(a.validation).toMatchObject({ tier1: 'na', tier2: 'pass' });
-    expect(b).toMatchObject({ status: 'unofficial', as_of: '2026-11-06' });
-    expect(b.validation).toMatchObject({ tier1: 'pass', tier2: 'pending' });
+    // The 2026 race follows race_map.csv: unofficial until certified there, and Tier 2 passes only then.
+    const row = csv<RaceMapRow>('data/overrides/race_map.csv').find((m) => m.race_id === B)!;
+    expect(b).toMatchObject({ status: row.status, as_of: row.as_of });
+    expect(b.validation).toMatchObject({ tier1: 'pass', tier2: row.status === 'certified' ? 'pass' : 'pending' });
   });
 
   it('only a race with passing Tier 2 is certified', () => {

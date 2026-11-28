@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './pinned.ts';
 
 const METRICS: { value: string; legend: RegExp; collin: RegExp }[] = [
   { value: 'margin_swing', legend: /Margin swing/, collin: /Collin County: swing \+23\.18 pts/ },

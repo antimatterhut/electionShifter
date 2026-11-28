@@ -1,7 +1,7 @@
 import { aggregateUnits, commonUnits } from '../domain/aggregate.ts';
 import { headToHeadSummary } from '../domain/totals.ts';
 import { fmtMetric, titleCase } from '../domain/format.ts';
-import { defaultPair, raceLabel } from '../domain/races.ts';
+import { defaultPair, lastUpdated, raceLabel } from '../domain/races.ts';
 import { stateName, unitLabel, unitNoun, unitTitle } from '../domain/states.ts';
 import { colorForScale } from '../domain/scales.ts';
 import type { RaceFile, RaceMeta } from '../domain/types.ts';
@@ -262,7 +262,8 @@ async function render(root: HTMLElement): Promise<void> {
 
     const note = (m: RaceMeta) => (m.method_note ? ` ${esc(m.method_note)}` : '');
     $('#source').innerHTML = `<p><strong>Sources:</strong> ${esc(labelA)}: ${esc(metaA.source_label)} (${metaA.status}, as of ${esc(metaA.as_of)}).${note(metaA)}
-      ${esc(labelB)}: ${esc(metaB.source_label)} (${metaB.status}, as of ${esc(metaB.as_of)}).${note(metaB)}</p>`;
+      ${esc(labelB)}: ${esc(metaB.source_label)} (${metaB.status}, as of ${esc(metaB.as_of)}).${note(metaB)}</p>
+      <p id="last-updated">Data last updated: ${esc(lastUpdated([metaA, metaB]) ?? '')} (the newest as-of date of the two races shown).</p>`;
 
     // Turnout notice depends on the races and units in view, not on the metric.
     const common = commonUnits(raceA, raceB, unitIds);

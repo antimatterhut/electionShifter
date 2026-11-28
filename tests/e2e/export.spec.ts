@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './pinned.ts';
 import { readFileSync } from 'node:fs';
 
 const A = '2024-TX-president-gen';

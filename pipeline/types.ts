@@ -44,6 +44,9 @@ export interface RaceMapRow {
   as_of: string;
   source_label: string;
   method_note: string;
+  /** Where the certification is recorded and its date. Filled only for certified races (docs/REFRESH.md). */
+  certified_source?: string;
+  certified_date?: string;
 }
 
 /** What an adapter returns: county-level rows, plus the source's own statewide rows if it has any. */

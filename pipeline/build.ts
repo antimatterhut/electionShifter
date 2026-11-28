@@ -1,9 +1,10 @@
 import { gunzipSync } from 'node:zlib';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { parse } from 'csv-parse/sync';
 import { alignmentNote, applyAlignment, type AlignmentRow } from './alignment.ts';
+import { certificationProblems, claimsCertification, mapProblems } from './certify.ts';
 import { crosscheckMarkdown, type CheckedRace } from './crosscheck.ts';
 import { coverageMarkdown, officeOfRace, sortCoverage, statewideOfficesMarkdown, type CoverageRace, type CoverageRow } from './coverage.ts';
 import { loadCrosswalk } from './crosswalk.ts';
@@ -12,7 +13,7 @@ import { MEDSL_PRECINCT_SOURCE_ID } from './fetch/medsl-precinct.ts';
 import { MEDSL_TOWN_SOURCE_ID } from './fetch/medsl-town.ts';
 import { CENSUS_CT_SOURCE_ID } from './fetch/census.ts';
 import { buildGeo, GEO_VERSION } from './geo.ts';
-import { sha256, verifySnapshot } from './lib/hash.ts';
+import { sha256, verifySnapshot, type SourceJson } from './lib/hash.ts';
 import { latestSnapshot } from './lib/snapshot.ts';
 import { buildRace } from './normalize.ts';
 import { medslReference, REFERENCE_COLUMNS } from './sources/medsl.ts';
@@ -71,18 +72,22 @@ const MEDSL_REFERENCE_FILES: Record<string, { file: string; office: string }> = 
 };
 
 /**
- * Regenerate the Tier 2 reference file for every 2024 President and Senate race in race_map.csv from
- * the pinned MEDSL state files. A race the state file does not cover (Nebraska's special election)
- * gets no rows, so it cannot be marked certified.
+ * Regenerate the MEDSL rows of the Tier 2 reference file, for every 2024 President and Senate race in
+ * race_map.csv, from the pinned MEDSL state files. A race the state file does not cover (Nebraska's special
+ * election) gets no rows, so it cannot be marked certified. Hand-entered rows are kept: those of any other race,
+ * and those of a covered race that has a total from somewhere else (it then replaces MEDSL's).
  */
 export function writeReference(root: string): string {
   const map = readCsv<RaceMapRow>(join(root, 'data/overrides/race_map.csv'));
   const dir = snapshotFor(root, MEDSL_SOURCE_ID);
   const snapshot = dir.split(/[\\/]/).pop()!;
-  const lines = [REFERENCE_COLUMNS.join(',')];
-  const wanted = map
-    .filter((m) => m.year === '2024' && MEDSL_REFERENCE_FILES[m.office] !== undefined)
-    .sort((a, b) => (a.race_id < b.race_id ? -1 : 1));
+  const out = referencePath(root);
+  const existing = existsSync(out) ? readCsv<ReferenceRow>(out) : [];
+  const fromMedsl = (r: ReferenceRow) => r.source_url.startsWith(`https://github.com/${MEDSL_REPO}/`);
+  const kept = existing.filter((r) => !fromMedsl(r));
+  const replaced = new Set(kept.map((r) => r.race_id));
+  const all: ReferenceRow[] = [...kept];
+  const wanted = map.filter((m) => m.year === '2024' && MEDSL_REFERENCE_FILES[m.office] !== undefined && !replaced.has(m.race_id));
   for (const m of wanted) {
     const q = MEDSL_REFERENCE_FILES[m.office]!;
     const rows = medslReference(readFileSync(join(dir, q.file), 'utf8'), {
@@ -94,9 +99,11 @@ export function writeReference(root: string): string {
       retrieved: snapshot,
       commit: MEDSL_PINNED_SHA,
     });
-    for (const r of rows) lines.push(REFERENCE_COLUMNS.map((c) => csvCell(r[c])).join(','));
+    all.push(...rows);
   }
-  const out = referencePath(root);
+  // Sorting is stable, so the rows of one race keep their order.
+  all.sort((a, b) => (a.race_id < b.race_id ? -1 : a.race_id > b.race_id ? 1 : 0));
+  const lines = [REFERENCE_COLUMNS.join(','), ...all.map((r) => REFERENCE_COLUMNS.map((c) => csvCell(r[c])).join(','))];
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, lines.join('\n') + '\n');
   return out;
@@ -125,20 +132,36 @@ const STATE_ADAPTERS: Record<string, (read: ReadFile, m: RaceMapRow, xw: ReturnT
 
 const stable = (n: number) => Number(n.toFixed(4));
 
-/** Rebuild every generated file in memory. Keys are repo-relative paths with forward slashes. */
-export async function buildAll(root: string): Promise<Map<string, string>> {
+/** The address the county values of a race were read from, according to its snapshot's SOURCE.json. */
+function sourceFileUrl(dir: string, file: string): string | null {
+  const src = JSON.parse(readFileSync(join(dir, 'SOURCE.json'), 'utf8')) as SourceJson;
+  return src.urls[src.files.findIndex((f) => f.path === file)] ?? null;
+}
+
+/**
+ * Rebuild every generated file in memory. Keys are repo-relative paths with forward slashes.
+ *
+ * With `only`, builds just those races and a manifest listing them, using the committed unit registry: no geometry
+ * and no reports. That is for checking a few races quickly; it is never what gets published.
+ */
+export async function buildAll(root: string, only?: (m: RaceMapRow) => boolean): Promise<Map<string, string>> {
   const out = new Map<string, string>();
-  const geo = await buildGeo(join(root, 'data/raw'));
-  out.set('data/crosswalk/units.csv', geo.unitsCsv);
-  out.set(`${V1}/units.json`, geo.unitsJson);
-  for (const [st, text] of Object.entries(geo.topos)) out.set(`${V1}/geo/states/${st}.topo.json`, text);
-
-  out.set(`${V1}/geo/national.topo.json`, geo.national);
-
-  out.set('data/crosswalk/ct_town_to_region.csv', geo.ctTownCsv);
-  const xw = loadCrosswalk(root, geo.unitsCsv, geo.ctTownCsv);
+  const geo = only === undefined ? await buildGeo(join(root, 'data/raw')) : null;
+  const unitsCsv = geo?.unitsCsv ?? readFileSync(join(root, 'data/crosswalk/units.csv'), 'utf8');
+  const ctTownCsv = geo?.ctTownCsv ?? readFileSync(join(root, 'data/crosswalk/ct_town_to_region.csv'), 'utf8');
+  if (geo !== null) {
+    out.set('data/crosswalk/units.csv', geo.unitsCsv);
+    out.set(`${V1}/units.json`, geo.unitsJson);
+    for (const [st, text] of Object.entries(geo.topos)) out.set(`${V1}/geo/states/${st}.topo.json`, text);
+    out.set(`${V1}/geo/national.topo.json`, geo.national);
+    out.set('data/crosswalk/ct_town_to_region.csv', geo.ctTownCsv);
+  }
+  const xw = loadCrosswalk(root, unitsCsv, ctTownCsv);
   const mapPath = join(root, 'data/overrides/race_map.csv');
-  const map = readCsv<RaceMapRow>(mapPath);
+  const wholeMap = readCsv<RaceMapRow>(mapPath);
+  const problems = mapProblems(wholeMap);
+  if (problems.length > 0) throw new Error(`race_map.csv FAILED:\n${problems.join('\n')}`);
+  const map = only === undefined ? wholeMap : wholeMap.filter(only);
   const refs = readCsv<ReferenceRow>(referencePath(root));
   const alignPath = join(root, 'data/overrides/alignment.csv');
   const alignment = readCsv<AlignmentRow>(alignPath);
@@ -147,7 +170,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   for (const g of unitGaps) if (!xw.unitIds.has(g.unit_id)) throw new Error(`unit_gaps.csv: unknown unit ${g.unit_id}`);
 
   const akSummary = readFileSync(join(root, 'data/reference/ak_summary_totals.csv'), 'utf8');
-  const hashInputs: string[] = [
+  const hashInputs: string[] = geo === null ? [] : [
     `ak_summary_totals.csv:${sha256(akSummary)}`,
     `census-sldl:${sha256(readFileSync(join(snapshotFor(root, CENSUS_SLDL_SOURCE_ID), 'SOURCE.json')))}`,
     `units.csv:${sha256(geo.unitsCsv)}`,
@@ -266,7 +289,8 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
         t2 = 'pass';
       }
     } catch (e) {
-      if (!mayBePartial) throw e;
+      // A recorded certification that does not check out stops the build; it never just drops the race.
+      if (!mayBePartial || claimsCertification(m)) throw new Error(`${m.race_id}: ${(e as Error).message}`);
       coverage.push({
         year: Number(m.year),
         state_po: m.state_po,
@@ -284,6 +308,10 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
       continue;
     }
     record(true);
+    if (m.status === 'certified') {
+      const lacking = certificationProblems(m, refs, sourceFileUrl(dir, m.source_file));
+      if (lacking.length > 0) throw new Error(`${m.race_id} cannot be certified:\n  ${lacking.join('\n  ')}`);
+    }
 
     const file = `races/${m.year}/${m.state_po}/${m.race_id}.json`;
     // Validation above reads the source's own parties; alignment only says which side a candidate counts on in the app.
@@ -318,6 +346,10 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
       state: 'ok',
       note: '',
     });
+  }
+  if (geo === null) {
+    out.set(`${V1}/manifest.json`, JSON.stringify({ schema_version: 1, geo_version: GEO_VERSION, races: metas, coverage: sortCoverage(coverage) }, null, 2) + '\n');
+    return out;
   }
   const emitted = new Set(metas.map((x) => x.race_id));
   for (const a of alignment) if (!emitted.has(a.race_id)) throw new Error(`alignment.csv: ${a.race_id} is not a race on the map`);
