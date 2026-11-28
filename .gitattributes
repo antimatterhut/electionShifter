@@ -4,3 +4,7 @@ public/data/** -text
 data/crosswalk/** -text
 data/reference/** -text
 data/overrides/** -text
+docs/crosscheck-2024.md text eol=lf
+docs/coverage-2026.md text eol=lf
+docs/coverage-2024-statewide.md text eol=lf
+docs/unofficial-races.md text eol=lf

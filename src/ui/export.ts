@@ -113,15 +113,24 @@ function legendSvg(m: LegendModel): { svg: string; bottom: number } {
 
 /** The export as a standalone SVG document. Pure: no DOM needed. */
 export function buildExportSvg(i: ExportInput): string {
-  const titleLines = wrap(i.title, 58);
+  // A long title gets smaller type, so that it and the color note stay above the map and the legend.
+  let titleSize = 34;
+  let titleLines: string[];
+  let subtitleY: number;
+  for (;;) {
+    titleLines = wrap(i.title, Math.floor((58 * 34) / titleSize));
+    subtitleY = Math.round(52 + titleLines.length * titleSize * 1.2 + 4);
+    if (subtitleY <= MAP_BOX.y - 8 || titleSize <= 18) break;
+    titleSize--;
+  }
   const badgeW = Math.min(520, 28 + i.statusText.length * 12);
   const badgeFill = i.unofficial ? '#ffb000' : '#1a7f37';
   const badgeText = i.unofficial ? '#1a1a1a' : '#ffffff';
   let body = `<rect width="${EXPORT_W}" height="${EXPORT_H}" fill="#ffffff"/>`;
 
   // Header: title, color note, status badge.
-  body += `<g id="x-title">${textLines(40, 52, titleLines, 34, '#1a1a1a', 700, 1.2)}</g>`;
-  body += `<g id="x-subtitle">${textLines(40, 52 + titleLines.length * 41 + 4, wrap(i.subtitle, 130), 18, '#444')}</g>`;
+  body += `<g id="x-title">${textLines(40, 52, titleLines, titleSize, '#1a1a1a', 700, 1.2)}</g>`;
+  body += `<g id="x-subtitle">${textLines(40, subtitleY, wrap(i.subtitle, 130), 18, '#444')}</g>`;
   body += `<g id="x-status"><rect x="${EXPORT_W - 40 - badgeW}" y="24" width="${badgeW}" height="40" rx="6" fill="${badgeFill}"/>`;
   body += `<text x="${EXPORT_W - 40 - badgeW / 2}" y="51" font-size="20" font-weight="700" fill="${badgeText}" text-anchor="middle">${esc(i.statusText)}</text></g>`;
 
@@ -139,8 +148,12 @@ export function buildExportSvg(i: ExportInput): string {
     racesY = LEGEND_BOX.y + 140;
   }
   let races = `<text x="${LEGEND_BOX.x}" y="${racesY}" font-size="22" font-weight="700" fill="#1a1a1a">Races compared</text>`;
-  races += textLines(LEGEND_BOX.x, racesY + 32, wrap(`From: ${i.races.a}`, 62), 20, '#222');
-  races += textLines(LEGEND_BOX.x, racesY + 62, wrap(`To: ${i.races.b}`, 62), 20, '#222');
+  let raceY = racesY + 32;
+  for (const text of [`From: ${i.races.a}`, `To: ${i.races.b}`]) {
+    const lines = wrap(text, 62);
+    races += textLines(LEGEND_BOX.x, raceY, lines, 20, '#222');
+    raceY += lines.length * 27 + 3;
+  }
   body += `<g id="x-races">${races}</g>`;
 
   // Footer: sources, status, link. Long method notes shrink the source text so the status and link stay on the image.
@@ -246,7 +259,7 @@ export function mapMarkup(svg: SVGSVGElement): string {
   const clone = svg.cloneNode(true) as SVGSVGElement;
   for (const el of clone.querySelectorAll('title')) el.remove();
   for (const el of clone.querySelectorAll('*')) {
-    for (const a of ['tabindex', 'aria-label', 'role', 'data-fill', 'data-unit', 'data-state', 'data-selected']) el.removeAttribute(a);
+    for (const a of ['tabindex', 'aria-label', 'aria-pressed', 'role', 'data-fill', 'data-unit', 'data-state', 'data-selected']) el.removeAttribute(a);
   }
   return clone.innerHTML;
 }

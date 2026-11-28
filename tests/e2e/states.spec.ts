@@ -12,7 +12,7 @@ function watch(page: Page) {
   return problems;
 }
 
-test('the state picker lists every state with races and opens one with its own map', async ({ page }) => {
+test('the state picker lists every state and DC and opens one with its own map', async ({ page }) => {
   const problems = watch(page);
   await page.goto('./');
   await expect(page.locator('#map path[data-unit]')).toHaveCount(254);
@@ -23,12 +23,13 @@ test('the state picker lists every state with races and opens one with its own m
   // Phase 12 added 2024 President and Senate, so Utah (2024 only) and Missouri (2024 Senate) now have races.
   expect(options).toContain('Utah');
   expect(options).toContain('Missouri');
-  // Phase 14 added Connecticut and Rhode Island, Phase 15 Alaska. No emitted race at all: Maine (overseas ballots).
+  // Phase 14 added Connecticut and Rhode Island, Phase 15 Alaska. Maine has no race; since Phase 20 it is listed too,
+  // and opens on the reasons (DEFINITION_OF_DONE.md: every state and DC appears).
   expect(options).toContain('Connecticut');
   expect(options).toContain('Rhode Island');
   expect(options).toContain('Alaska');
-  expect(options).not.toContain('Maine');
-  expect(options).toHaveLength(50);
+  expect(options).toContain('Maine');
+  expect(options).toHaveLength(51);
 
   await page.locator('#state-pick').selectOption('GA');
   await expect(page.locator('h1')).toContainText('Georgia');

@@ -6,7 +6,7 @@ import { parse } from 'csv-parse/sync';
 import { alignmentNote, applyAlignment, type AlignmentRow } from './alignment.ts';
 import { certificationProblems, claimsCertification, mapProblems } from './certify.ts';
 import { crosscheckMarkdown, type CheckedRace } from './crosscheck.ts';
-import { coverageMarkdown, officeOfRace, sortCoverage, statewideOfficesMarkdown, type CoverageRace, type CoverageRow } from './coverage.ts';
+import { coverageMarkdown, unofficialMarkdown, officeOfRace, sortCoverage, statewideOfficesMarkdown, type CoverageRace, type CoverageRow } from './coverage.ts';
 import { loadCrosswalk } from './crosswalk.ts';
 import { MEDSL_COUNTYPRES_SOURCE_ID, MEDSL_PINNED_SHA, MEDSL_SOURCE_ID, MEDSL_REPO, TONMCG_FILE, TONMCG_SOURCE_ID } from './fetch/medsl.ts';
 import { MEDSL_PRECINCT_SOURCE_ID } from './fetch/medsl-precinct.ts';
@@ -381,6 +381,7 @@ export async function buildAll(root: string, only?: (m: RaceMapRow) => boolean):
     crosscheckMarkdown(checkedRaces, readFileSync(join(tonDir, TONMCG_FILE), 'utf8'), { medsl: txMedsl, tlc: tlcRace }, { geography }),
   );
   out.set('docs/coverage-2026.md', coverageMarkdown(2026, manifest.coverage, metas as unknown as CoverageRace[], unitCounts));
+  out.set('docs/unofficial-races.md', unofficialMarkdown(metas as unknown as CoverageRace[]));
   const inScope = new Set(Object.values(STATEWIDE_OFFICES).map((s) => s.office));
   const slim = metas.map((x) => ({ race_id: x.race_id as string, year: x.year as number, state_po: x.state_po as string, office_label: x.office_label as string }));
   const gov2026 = new Set(slim.filter((r) => r.year === 2026 && officeOfRace(r.race_id, 2026, r.state_po) === 'governor').map((r) => r.state_po));

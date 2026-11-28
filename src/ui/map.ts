@@ -34,7 +34,8 @@ export function renderMap(topo: any, paint: (unitId: string, name: string) => Un
 
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.setAttribute('role', 'img');
+  // A group, not an image: an image hides the units inside it from screen readers.
+  svg.setAttribute('role', 'group');
   svg.setAttribute('aria-label', `${unitNoun(statePo).title} map`);
   svg.id = 'map';
 
@@ -49,6 +50,9 @@ export function renderMap(topo: any, paint: (unitId: string, name: string) => Un
     p.setAttribute('d', path(f) ?? '');
     p.setAttribute('data-unit', id);
     p.setAttribute('tabindex', '0');
+    // Enter, Space or a click toggles the unit in the group.
+    p.setAttribute('role', 'button');
+    p.setAttribute('aria-pressed', 'false');
     p.setAttribute('stroke', '#fff');
     p.setAttribute('stroke-width', '0.5');
     p.appendChild(document.createElementNS(NS, 'title'));

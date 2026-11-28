@@ -100,6 +100,6 @@ test('data table is sortable', async ({ page }) => {
   const last = await page.locator('#table tbody tr').last().locator('td').innerText();
   const num = (s: string) => Number(s.replace('−', '-').replace(/[^\d.-]/g, ''));
   expect(num(first)).toBeGreaterThan(num(last));
-  await page.getByRole('button', { name: 'County' }).click();
+  await page.locator('#table').getByRole('button', { name: 'County' }).click();
   await expect(page.locator('#table th[aria-sort="ascending"]')).toHaveCount(1);
 });

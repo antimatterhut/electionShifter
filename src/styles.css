@@ -105,6 +105,24 @@ path[data-selected] { cursor: pointer; }
 .split span { display: block; height: 100%; }
 #side .lead { font-weight: 600; margin: .3rem 0; }
 #tooltip .swatch { width: .8rem; height: .8rem; vertical-align: middle; }
+/* Reachable by keyboard; on screen only while focused. */
+.skip:not(:focus) { position: absolute; left: -10000px; }
+#coverage p { margin: 0 0 .25rem; }
+#coverage ul { margin: .25rem 0; padding-left: 1.2rem; }
+.scope { font-size: .8rem; color: #444; }
+
+/* Narrow screens: nothing is wider than the page. */
+fieldset { min-width: 0; }
+select { max-width: 100%; }
+#app { overflow-wrap: break-word; }
+#group .group-votes, .totals-table { max-width: 100%; }
+@media (max-width: 30rem) {
+  .totals-table { min-width: 0; }
+  #group { padding: .75rem .5rem; }
+  #group .group-votes { font-size: .85rem; }
+  #group .group-votes td, #group .group-votes th, .totals-table th, .totals-table td { padding-left: .25rem; padding-right: .25rem; }
+}
+
 @media (max-width: 50rem) {
   #map-row { flex-direction: column; }
   #side { flex: none; width: auto; position: static; }
@@ -116,7 +134,8 @@ path[data-selected] { cursor: pointer; }
 .mosaic-label { margin: .5rem 0; padding: .5rem .75rem; background: #fff6e0; border: 2px solid #ffb000; border-radius: 4px; font-weight: 700; }
 .mosaic-label[hidden] { display: none; }
 #badge-note { font-size: .85rem; color: #555; }
-#controls fieldset[hidden] { display: none; }
+/* The row layout must not bring back controls the current metric does not use. */
+#controls [hidden] { display: none; }
 #shown h2 { font-size: 1.1rem; margin: 1rem 0 .25rem; }
 #shown h3 { font-size: .95rem; margin: .75rem 0 .25rem; }
 #shown ul, #source ul { padding-left: 1.2rem; margin: .25rem 0; font-size: .85rem; }

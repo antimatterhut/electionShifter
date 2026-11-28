@@ -1,29 +1,55 @@
 # electionShifter
 
-Static web tool that compares two races at county level and maps the shift.
+Static web tool that compares two statewide races on a county map and shows the shift between them.
 Live: https://antimatterhut.github.io/electionShifter/
 
-See `MASTER_PLAN.md` for the plan, `CLAUDE.md` for working rules and `PROGRESS.md` for status.
+See `MASTER_PLAN.md` for the plan, `CLAUDE.md` for working rules, `PROGRESS.md` for status and
+`docs/V1_AUDIT.md` for what v1 does and does not meet.
 
 ## Setup
-Requires Node 26 (see `.nvmrc`).
+Requires Git and Node 26 (see `.nvmrc`). Windows and Linux.
 
 ```
-npm install
+git clone https://github.com/antimatterhut/electionShifter.git
+cd electionShifter
+npm ci
+npx playwright install chromium
 ```
+
+The last line downloads the browser the tests use. On a fresh Linux machine use
+`npx playwright install --with-deps chromium`. The app needs no secrets and no `.env` file.
 
 ## Run
-`npm run dev`
+- `npm run dev`, then open the address it prints (the app is under `/electionShifter/`).
+- `npm run build` then `npx vite preview` serves the production build from `dist/`.
 
 ## Test
-`npm test` runs the type-check, `node pipeline/cli.ts verify` (rebuilds all generated data from raw into a
-temp dir and byte-compares it with the committed files; Tier 1 and Tier 2 validation run as part of the
-rebuild), unit tests, the production build, and the Playwright e2e test (`playwright test`, against
-`vite preview` at `/electionShifter/`; it includes a check that each national mode paints in under 3 seconds). The e2e screenshot is written to `test-results/` (git-ignored).
+`npm test` runs, in order, and stops at the first failure:
+1. the type check;
+2. `node pipeline/cli.ts verify`, which rebuilds all generated data from raw into a temp dir and byte-compares it
+   with the committed files (Tier 1 and Tier 2 validation run as part of the rebuild);
+3. the unit and data tests (the data tests take about two minutes);
+4. the production build;
+5. the browser tests (Playwright, Chromium, against `vite preview` at `/electionShifter/`). They include the checks of
+   `DEFINITION_OF_DONE.md` (`tests/e2e/dod.spec.ts`), mobile widths, accessibility, the 150 KB limit on initial
+   JavaScript and a limit of 3 seconds for each national mode to paint. Screenshots go to `test-results/`
+   (git-ignored).
+
+`npm run test:live` runs `tests/e2e/dod.spec.ts` against the live site (needs a network connection; a few minutes).
+Run it after a deploy that changes the app or the data. It is not part of `npm test`.
 
 ## Deploy
-Push to `main`. GitHub Actions runs the tests and publishes `dist/` to GitHub Pages
-(Settings → Pages → Source must be "GitHub Actions").
+Push to `main`. GitHub Actions runs `npm test` and publishes `dist/` to GitHub Pages
+(Settings → Pages → Source must be "GitHub Actions"). A failing test blocks the deploy. Check the result:
+
+```
+curl -s "https://api.github.com/repos/antimatterhut/electionShifter/actions/runs?branch=main&per_page=1"
+```
+
+## States and missing results
+Every state and DC is in the State list. A state page names what it does not show, with the reason (from the
+manifest's `coverage`, written by the pipeline and `data/overrides/coverage_notes.csv`); a state with no race at all
+shows only those reasons. `docs/unofficial-races.md` (generated) lists every unofficial race and its checks.
 
 ## National view
 Open it from the "National view" links under the State picker, or with `?mode=president` or `?mode=mosaic`.
@@ -58,6 +84,8 @@ and in President mode the national totals.
 - Texas golden tests are bound to the pinned snapshot (`tests/pinned.ts`, `tests/fixtures/pinned/`), so they do not
   move with a refresh.
 - Each page shows "Data last updated" under the sources: the newest as-of date of the races on screen.
+
+### Data inputs
 
 Geometry (Phase 3):
 - `npm run data:fetch:census` downloads the Census county file into a new dated snapshot under
@@ -202,29 +230,6 @@ race's method note, and leaves the source's party label as it is. Run `npm run d
 list is also pinned in `tests/data/alignment.test.ts`.
 
 ## Status
-Phases 1-8 complete: deploy, metrics library, Texas geometry and unit registry, Texas data pipeline
-(`2024-TX-president-gen` certified, `2026-TX-us-senate-gen` unofficial), the first live map, and the
-metric selector. The map offers all ten metrics (margin swing, raw margin shift, shift from margin
-change, shift from turnout change, margin, raw margin, candidate change as % and votes, turnout change as
-% and votes), an all-votes/two-party toggle, candidate selectors, a turnout notice, a tooltip that works on
-hover, keyboard focus and tap, and a sortable data table. Red/blue is used for margin metrics only;
-candidate and turnout changes use purple/green.
-
-Phase 7 adds every Texas statewide race (2024: President, Senate, Railroad Commissioner, Supreme Court
-and Court of Criminal Appeals seats; 2026: all statewide executive offices, Supreme Court, Court of Criminal
-Appeals and 15th Court of Appeals) and a two-step race picker (year, then race) for each side of the
-comparison. A margin metric on a pair where a race has no Democratic or no Republican candidate shows
-"Not comparable: no D–R contest". To add a race, add a row to `data/overrides/race_map.csv`, run
-`npm run data:build`, and commit the output. Only 2024 President and Senate are `certified`; the other 2024
-offices have no independent statewide total on file yet and are labeled unofficial.
-
-Phase 11 adds a State picker (header) and 2026 statewide races for 17 more states: AR, AZ, CO, FL, GA, IA, ID,
-IN, LA, MD, MN, NC, OH, PA, SC, VA, WA (see `docs/coverage-2026.md`). Choosing a state reloads the page with
-that state's map and a default pair of races. All of this data is unofficial.
-
-Live site: https://antimatterhut.github.io/electionShifter/
-
-Phase 8 adds county groups: click counties on the map (or press Enter on a focused county) to select
-them. The group panel lists the counties with Remove buttons, takes an optional name, and shows the chosen
-metric plus margin swing, raw margin shift and turnout change, all computed from summed votes. Counties
-without data in both races are left out and disclosed ("2 of 5 counties have data in both races").
+v1 audit done (Phase 20). All planned phases are built. Not everything in the Definition of Done is met; read
+`docs/V1_AUDIT.md`. In short: no 2026 race is certified yet, several states are still missing, some 2024 races have
+no statewide total to check against, and no certified race is checked against a state's own certification document.

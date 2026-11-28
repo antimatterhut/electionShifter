@@ -106,7 +106,7 @@ export async function renderNational(
     </section>
     <section id="share" aria-label="Share this view"></section>
     <section id="export" aria-label="Download an image"></section>
-    <aside id="url-notice" class="notice" role="status" hidden></aside>
+    <div id="url-notice" class="notice" role="status" hidden></div>
     <p id="load-status" role="status">Loading results…</p>
     <p id="load-error" class="notice" role="alert" hidden></p>
     <div id="legend-wrap"></div>
@@ -258,7 +258,10 @@ export async function renderNational(
     $('#badge').innerHTML = status.unofficial
       ? `<span class="badge unofficial">UNOFFICIAL as of ${esc(status.asOf)}</span>`
       : `<span class="badge certified">CERTIFIED</span>`;
-    $('#badge-note').textContent = status.unofficial ? `${status.count} of ${status.total} state results shown are unofficial.` : '';
+    const pending = picks.filter((p) => p.race?.validation.tier2 === 'pending').length;
+    $('#badge-note').textContent = status.unofficial
+      ? `${status.count} of ${status.total} state results shown are unofficial; ${pending} are still waiting for an independent total check (pending).`
+      : '';
 
     const lines = raceLines(picks)
       .map((l) => `<li><strong>${esc(l.label)} (${l.states.length}):</strong> ${esc(l.states.join(', '))}</li>`)

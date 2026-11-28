@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "test": "tsc --noEmit && node pipeline/cli.ts verify && vitest run && vite build && playwright test",
+    "test:live": "playwright test -c playwright.live.config.ts",
     "data:fetch:census": "node pipeline/cli.ts fetch-census",
     "data:fetch:census-ct": "node pipeline/cli.ts fetch-census-ct",
     "data:fetch:pushbuild": "node pipeline/cli.ts fetch-pushbuild",

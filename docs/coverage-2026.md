@@ -48,7 +48,7 @@ counties). Every other state with races comes from the pushbuild community feed.
 | NV | pending | 0 | 0 | 17 | Pending: on 2026-11-27 the Secretary of State's results site (results.nv.gov, which redirects to silverstateelection.nv.gov) and nvsos.gov answered scripted requests with a bot-protection challenge, which was not worked around. The community feed has a candidate list only. Needs the official county results downloaded by hand. |
 | NY | pending | 0 | 0 | 62 | Pending: on 2026-11-27 the State Board of Elections sites (elections.ny.gov and nyenr.elections.ny.gov) refused automated requests (HTTP 403, browser challenge), which was not worked around. The community feed has a candidate list only. Needs the Board's county results downloaded by hand. |
 | OH | ok | 8 | 0 | 88 |  |
-| OK | statewide_only | 0 | 0 | 77 | Feed has statewide totals only (no county rows). Oklahoma is not named in the Phase 16 or 17 scope lists in MASTER_PLAN.md; architect to assign it. |
+| OK | statewide_only | 0 | 0 | 77 | Pending: the community feed has statewide totals only for Oklahoma (no county rows), and no county results have been collected from a state source. |
 | OR | ok | 2 | 0 | 36 |  |
 | PA | ok | 1 | 0 | 67 |  |
 | RI | ok | 6 | 0 | 5 |  |

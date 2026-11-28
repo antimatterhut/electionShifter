@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "5e4a9c4680e67f9e3b85708164598176730585bd8f3ca7b6dc5c8bbd2238aad0",
+  "build_hash": "3d7a4118b6815caf023c7f00fcda36751166b6d4b7c50f82a57585d3f37ce86e",
   "races": [
     {
       "race_id": "2024-AK-president-gen",
@@ -11718,7 +11718,7 @@
       "state_po": "OK",
       "office": "all",
       "state": "statewide_only",
-      "note": "Feed has statewide totals only (no county rows). Oklahoma is not named in the Phase 16 or 17 scope lists in MASTER_PLAN.md; architect to assign it."
+      "note": "Pending: the community feed has statewide totals only for Oklahoma (no county rows), and no county results have been collected from a state source."
     },
     {
       "year": 2026,

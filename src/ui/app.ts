@@ -16,10 +16,11 @@ import {
   type ViewSpec,
 } from '../domain/view.ts';
 import { nationalMode, parseUrlState, shareUrl, type UrlState } from '../domain/urlState.ts';
+import { SCOPE_NOTE, coverageNotice } from './coverage.ts';
 import { renderNational } from './national.ts';
 import { renderControls } from './controls.ts';
 import { mountGroupPanel, type GroupPanel } from './groups.ts';
-import { loadManifest, loadRace, loadTopology, loadUnits } from './data.ts';
+import { loadManifest, loadRace, loadTopology, loadUnits, type Manifest } from './data.ts';
 import { METRICS } from './explain.ts';
 import { EXPORT_H, EXPORT_W, buildExportSvg, exportFileName, mapMarkup, mountExport } from './export.ts';
 import { legendModel, renderLegend, type LegendModel } from './legend.ts';
@@ -67,13 +68,40 @@ interface Pair {
   labelB: string;
 }
 
+/** The State list, in every state view. */
+function mountStatePicker(host: HTMLElement, states: readonly string[], current: string): void {
+  host.innerHTML = `<label for="state-pick">State</label> <select id="state-pick">${states
+    .map((s) => `<option value="${s}"${s === current ? ' selected' : ''}>${esc(stateName(s))}</option>`)
+    .join('')}</select>`;
+  host.querySelector('select')!.addEventListener('change', (e) => {
+    // A new state means new geometry and races: open it fresh with its own default pair.
+    const next = new URL(window.location.href);
+    next.search = `?state=${(e.target as HTMLSelectElement).value}`;
+    window.location.assign(next);
+  });
+}
+
+const NATIONAL_LINKS = `<nav aria-label="National view">National view: <a href="?mode=president">President</a> · <a href="?mode=mosaic">Midterm mosaic</a></nav>`;
+
+/** A state with no race at all: the reasons, and the way to every other state. */
+function renderNoResults(root: HTMLElement, manifest: Manifest, states: readonly string[], state: string): void {
+  root.innerHTML = `
+    <header>
+      <h1 id="title">${esc(stateName(state))}: no results shown</h1>
+      <p class="subtitle">This site has no results for this state. The reasons are below.</p>
+      <div id="state-pick-wrap"></div>
+      ${NATIONAL_LINKS}
+    </header>
+    ${coverageNotice(manifest.coverage, state, true)}
+    <p class="sub">${esc(SCOPE_NOTE)}</p>`;
+  mountStatePicker(root.querySelector<HTMLElement>('#state-pick-wrap')!, states, state);
+}
+
 async function render(root: HTMLElement): Promise<void> {
-  const manifest = await loadManifest();
+  const [manifest, units] = await Promise.all([loadManifest(), loadUnits()]);
   const mode = nationalMode(window.location.search);
-  // States that have at least one race, in alphabetical order of their names.
-  const available = [...new Set(manifest.races.map((r) => r.state_po))].sort((x, y) =>
-    stateName(x) < stateName(y) ? -1 : 1,
-  );
+  // Every state and DC, in alphabetical order of their names, including those with no race to show.
+  const available = [...new Set(units.map((u) => u.state_po))].sort((x, y) => (stateName(x) < stateName(y) ? -1 : 1));
   if (mode !== null) {
     await renderNational(root, manifest, available, mode);
     return;
@@ -85,8 +113,11 @@ async function render(root: HTMLElement): Promise<void> {
   const noun = unitNoun(STATE);
   const races = manifest.races.filter((r) => r.state_po === STATE);
   const dflt = defaultPair(races);
-  if (dflt === null) throw new Error(`No races for ${STATE}`);
-  const [units, topo] = await Promise.all([loadUnits(), loadTopology(STATE)]);
+  if (dflt === null) {
+    renderNoResults(root, manifest, available, STATE);
+    return;
+  }
+  const topo = await loadTopology(STATE);
   const stateUnits = units.filter((u) => u.state_po === STATE);
   const names = new Map(stateUnits.map((u) => [u.unit_id, unitLabel(u.name, u.kind)]));
   const titles = new Map(stateUnits.map((u) => [u.unit_id, unitTitle(u.name, u.kind, STATE)]));
@@ -100,34 +131,33 @@ async function render(root: HTMLElement): Promise<void> {
       <p id="subtitle" class="subtitle"></p>
       <span id="badge"></span>
       <div id="state-pick-wrap"></div>
-      <nav aria-label="National view">National view: <a href="?mode=president">President</a> · <a href="?mode=mosaic">Midterm mosaic</a></nav>
+      ${NATIONAL_LINKS}
     </header>
     <section id="picker" aria-label="Choose two races"></section>
+    ${coverageNotice(manifest.coverage, STATE)}
     <section id="controls" aria-label="Controls"></section>
     <section id="share" aria-label="Share this view"></section>
     <section id="export" aria-label="Download an image"></section>
-    <aside id="url-notice" class="notice" role="status" hidden></aside>
+    <div id="url-notice" class="notice" role="status" hidden></div>
     <aside id="notice" class="notice" role="note" hidden></aside>
     <p id="not-comparable" class="notice" role="status" hidden></p>
+    <a id="skip-map" class="skip" href="#totals">Skip past the map</a>
     <div id="map-row">
       <div id="map-wrap"><div id="tooltip" role="tooltip" hidden></div></div>
       <aside id="side" aria-label="Legend and matchup"><div id="legend-wrap"></div><section id="matchup" hidden></section></aside>
     </div>
-    <section id="totals" aria-label="Total votes"></section>
+    <section id="totals" aria-label="Total votes" tabindex="-1"></section>
     <section id="group" aria-label="${noun.title} group"></section>
     <details id="table-wrap"><summary>Data table</summary><div id="table"></div></details>
-    <footer id="source"></footer>`;
+    <footer id="source"></footer>
+    <p class="sub scope">${esc(SCOPE_NOTE)}</p>`;
   const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
 
-  const pickWrap = $('#state-pick-wrap');
-  pickWrap.innerHTML = `<label for="state-pick">State</label> <select id="state-pick">${available
-    .map((s) => `<option value="${s}"${s === STATE ? ' selected' : ''}>${esc(stateName(s))}</option>`)
-    .join('')}</select>`;
-  pickWrap.querySelector('select')!.addEventListener('change', (e) => {
-    // A new state means new geometry and races: open it fresh with its own default pair.
-    const next = new URL(window.location.href);
-    next.search = `?state=${(e.target as HTMLSelectElement).value}`;
-    window.location.assign(next);
+  mountStatePicker($('#state-pick-wrap'), available, STATE);
+  $('#skip-map').addEventListener('click', (e) => {
+    // Focus moves past the map's many tab stops without changing the shareable address.
+    e.preventDefault();
+    $('#totals').focus();
   });
 
   const cache = new Map<string, Promise<RaceFile>>();
@@ -218,6 +248,7 @@ async function render(root: HTMLElement): Promise<void> {
     for (const p of svg.querySelectorAll<SVGPathElement>('path[data-unit]')) {
       const sel = on.has(p.dataset.unit!);
       p.toggleAttribute('data-selected', sel);
+      p.setAttribute('aria-pressed', String(sel));
       p.setAttribute('stroke', sel ? '#000' : '#fff');
       p.setAttribute('stroke-width', sel ? '2' : '0.5');
     }
@@ -261,8 +292,13 @@ async function render(root: HTMLElement): Promise<void> {
       : `<span class="badge certified">CERTIFIED</span>`;
 
     const note = (m: RaceMeta) => (m.method_note ? ` ${esc(m.method_note)}` : '');
+    const pending = [...new Set([metaA, metaB])]
+      .filter((m) => m.validation.tier2 === 'pending')
+      .map((m) => `<p class="pending">${esc(raceLabel(m))}: not yet checked against an independent statewide total (pending).</p>`)
+      .join('');
     $('#source').innerHTML = `<p><strong>Sources:</strong> ${esc(labelA)}: ${esc(metaA.source_label)} (${metaA.status}, as of ${esc(metaA.as_of)}).${note(metaA)}
       ${esc(labelB)}: ${esc(metaB.source_label)} (${metaB.status}, as of ${esc(metaB.as_of)}).${note(metaB)}</p>
+      ${pending}
       <p id="last-updated">Data last updated: ${esc(lastUpdated([metaA, metaB]) ?? '')} (the newest as-of date of the two races shown).</p>`;
 
     // Turnout notice depends on the races and units in view, not on the metric.
