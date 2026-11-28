@@ -34,7 +34,7 @@ pushbuild community feed (results as of 2026-11-06).
 | MD | ok | 3 | 0 | 24 |  |
 | ME | pending | 0 | 0 | 16 | Pending: on 2026-11-27 maine.gov refused automated requests (HTTP 403) for the Secretary of State's election results pages, which was not worked around. The community feed has no Maine file. Needs the official town tabulations downloaded by hand. |
 | MI | pending | 0 | 0 | 83 | Pending: on 2026-11-27 the Secretary of State's results site (mvic.sos.state.mi.us) and michigan.gov refused automated requests (HTTP 403), which was not worked around. The community feed has two counties only. Needs an official county file downloaded by hand. |
-| MN | ok | 11 | 0 | 87 |  |
+| MN | ok | 12 | 0 | 87 |  |
 | MO | partial | 0 | 1 | 115 | The state's one statewide candidate contest fails Tier 1 because Kansas City reports separately; see excluded_rows.csv. Statewide measures are not races. auditor: Not emitted: Tier 1 2026-MO-auditor-gen FAILED: Quentin Wilson: got 887742, expected 967727 (diff 79985, 8.2652%) Scott Fitzpatrick: got 1047217, expected 1062203 (diff 14986, 1.4108%) |
 | MS | pending | 0 | 0 | 82 | Pending: on 2026-11-27 the Secretary of State's 2026 general results page on sos.ms.gov refused automated requests (HTTP 403, a Cloudflare block page), which was not worked around. The community feed has no Mississippi file. Needs the official county results downloaded by hand. |
 | MT | ok | 2 | 0 | 56 |  |
@@ -187,6 +187,7 @@ States by status: ok 38, partial 1, pending 11, statewide_only 1.
 | 2026-MN-secretary-of-state-gen | 87 | pass | pending | 0 |
 | 2026-MN-supreme-court-seat-1-gen | 87 | pass | pending | 0 |
 | 2026-MN-supreme-court-seat-4-gen | 87 | pass | pending | 0 |
+| 2026-MN-us-senate-gen | 87 | pass | pending | 0 |
 | 2026-MT-supreme-court-seat-4-gen | 56 | pass | pending | 0 |
 | 2026-MT-us-senate-gen | 56 | pass | pending | 0 |
 | 2026-NC-court-of-appeals-seat-01-gen | 100 | pass | pending | 0 |

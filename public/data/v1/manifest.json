@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "5dd46e539ad64dfc6ee21d537e0d92054847b364c0c5e2c672bd8c2f2472054f",
+  "build_hash": "451b60df5bfd8c6e7fad773a82df2529a0dfc0524e959970a4a1220979070a69",
   "races": [
     {
       "race_id": "2024-AK-president-gen",
@@ -6738,6 +6738,32 @@
       }
     },
     {
+      "race_id": "2026-MN-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MN",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-06",
+      "source_ids": [
+        "pushbuild-2026"
+      ],
+      "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
+      "file": "races/2026/MN/2026-MN-us-senate-gen.json",
+      "unit_count": 87,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-MT-supreme-court-seat-4-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -11355,6 +11381,13 @@
       "year": 2026,
       "state_po": "MN",
       "office": "supreme-court-seat-4",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MN",
+      "office": "us-senate",
       "state": "ok",
       "note": ""
     },

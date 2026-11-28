@@ -63,6 +63,9 @@ Format: ID, decision, reason. Changes require a new entry; don't rewrite history
   first-round counts; the page lists every note.
 - D-095 The national map has one tab stop and arrow-key movement, since about 3,150 tab stops would be unusable. The data
   table is built only while open.
+- D-096 A test requires a `race_map.csv` row for every contest in the 2026 feed where one named candidate appears in at
+  least 95% of the state's counties. Yes/no answers are skipped by pattern; the Arkansas measures and the Idaho advisory
+  question are listed by name in the test. It does not cover state election office files.
 
 ## Sources
 - D-060 pushbuild feed for unofficial 2026, pinned. CC0, with county rows for Texas confirmed. Treated as provisional.

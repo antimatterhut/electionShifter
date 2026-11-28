@@ -56,6 +56,12 @@ describe('national selection over the published data', () => {
     }
   });
 
+  it('Minnesota shows its U.S. Senate race when Senate is first and Governor when Governor is first', () => {
+    const shown = (prefer: 'senate' | 'governor') => selectRaces('mosaic', manifest.races, ['MN'], manifest.coverage, prefer)[0]!.race?.race_id;
+    expect(shown('senate')).toBe('2026-MN-us-senate-gen');
+    expect(shown('governor')).toBe('2026-MN-governor-gen');
+  });
+
   it('President totals equal a separate recount of every race file', () => {
     const picks = selectRaces('president', manifest.races, states, manifest.coverage, 'senate');
     const files = new Map(picks.flatMap((p) => (p.race === null ? [] : [[p.state, fileOf(p.race)] as const])));
