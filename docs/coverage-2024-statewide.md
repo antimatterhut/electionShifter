@@ -70,9 +70,9 @@ value is null, never 0, and a race with any null county is not emitted; it is li
 ## Governor: comparable to 2026
 
 2024 Governor is on the map for 8 states: DE, MT, NC, NH, UT, VT, WA, WV.
-Of these, 0 also have a 2026 Governor race on the map: none.
+Of these, 1 also have a 2026 Governor race on the map: VT.
 
-Four-year terms mean most states elect their governor in only one of 2024 and 2026. New Hampshire and Vermont elect every two years, but their 2026 results are not on the map yet.
+Four-year terms mean most states elect their governor in only one of 2024 and 2026. New Hampshire and Vermont elect every two years; a state appears here only once both years are on the map.
 
 ## Comparable with 2026
 
@@ -80,18 +80,18 @@ For each state with a 2024 statewide office on the map, the 2026 races on the ma
 
 | State | 2024 offices here | 2026 races on the map |
 |---|---|---|
-| AL | Public Service Commission President | none |
+| AL | Public Service Commission President | Agriculture Commissioner, Attorney General, Auditor, Court of Civil Appeals, Place 4, Court of Civil Appeals, Place 5, Court of Criminal Appeals, Place 4, Court of Criminal Appeals, Place 5, Governor, Lieutenant Governor, Public Service Commission, Place 1, Public Service Commission, Place 2, Secretary of State, Supreme Court, Place 7, Supreme Court, Place 8, Treasurer, U.S. Senate |
 | AR | Treasurer | Attorney General, Auditor, Commissioner of State Lands, Governor, Lieutenant Governor, Secretary of State, Treasurer, U.S. Senate |
-| DE | Governor, Insurance Commissioner, Lieutenant Governor | none |
+| DE | Governor, Insurance Commissioner, Lieutenant Governor | Attorney General, Auditor of Accounts, Treasurer, U.S. Senate |
 | MT | Attorney General, Auditor, Governor, Secretary of State | none |
 | NC | Agriculture Commissioner, Attorney General, Auditor, Governor, Insurance Commissioner, Labor Commissioner, Lieutenant Governor, Secretary of State, Superintendent of Public Instruction, Treasurer | Court of Appeals, Seat 01, Court of Appeals, Seat 02, Court of Appeals, Seat 03, Supreme Court, Seat 01, U.S. Senate |
 | ND | Insurance Commissioner, Public Service Commissioner, Superintendent of Public Instruction, Treasurer | none |
 | NH | Governor | none |
 | OK | Corporation Commissioner | none |
 | PA | Attorney General, Auditor General, Treasurer | Governor |
-| SD | Public Utilities Commissioner | none |
+| SD | Public Utilities Commissioner | Attorney General, Auditor, Commissioner of School and Public Lands, Governor, Public Utilities Commissioner, Secretary of State, Treasurer, U.S. Senate |
 | UT | Attorney General, Auditor, Governor, Treasurer | none |
-| VT | Attorney General, Auditor, Governor, Lieutenant Governor, Secretary of State, Treasurer | none |
+| VT | Attorney General, Auditor, Governor, Lieutenant Governor, Secretary of State, Treasurer | Attorney General, Auditor, Governor, Lieutenant Governor, Secretary of State, Treasurer |
 | WA | Attorney General, Auditor, Commissioner of Public Lands, Governor, Insurance Commissioner, Lieutenant Governor, Secretary of State, Superintendent of Public Instruction, Treasurer | Supreme Court, Position 01, Supreme Court, Position 03, Supreme Court, Position 04, Supreme Court, Position 05, Supreme Court, Position 07 |
 | WV | Agriculture Commissioner, Attorney General, Auditor, Governor, Secretary of State, Treasurer | none |
 

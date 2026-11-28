@@ -1,0 +1,1241 @@
+[
+  {
+    "raceTitle": "Lieutenant Governor - Statewide Results",
+    "Reporting": "100% (23,860 of 23,860) precincts reporting",
+    "ReportingTime": "November 27, 2026, 12:37 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "8,606,194",
+        "Percent": "65.6",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "4,518,425",
+        "Percent": "34.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Alameda County Results",
+    "Reporting": "100% (627 of 627) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:44 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "456,588",
+        "Percent": "81.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "104,675",
+        "Percent": "18.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Alpine County Results",
+    "Reporting": "100% (5 of 5) precincts reporting",
+    "ReportingTime": "November 27, 2026, 11:58 a.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "395",
+        "Percent": "65.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "204",
+        "Percent": "34.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Amador County Results",
+    "Reporting": "100% (47 of 47) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "6,759",
+        "Percent": "36.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "11,952",
+        "Percent": "63.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Butte County Results",
+    "Reporting": "100% (137 of 137) precincts reporting",
+    "ReportingTime": "November 24, 2026, 1:52 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "40,104",
+        "Percent": "50.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "39,020",
+        "Percent": "49.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Calaveras County Results",
+    "Reporting": "100% (25 of 25) precincts reporting",
+    "ReportingTime": "November 24, 2026, 12:55 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "7,846",
+        "Percent": "36.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "13,641",
+        "Percent": "63.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Colusa County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "2,634",
+        "Percent": "43.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "3,471",
+        "Percent": "56.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Contra Costa County Results",
+    "Reporting": "100% (951 of 951) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:56 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "318,256",
+        "Percent": "71.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "124,509",
+        "Percent": "28.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Del Norte County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 20, 2026, 11:15 a.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "3,833",
+        "Percent": "45.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "4,611",
+        "Percent": "54.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - El Dorado County Results",
+    "Reporting": "100% (179 of 179) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:20 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "41,311",
+        "Percent": "43.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "53,290",
+        "Percent": "56.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Fresno County Results",
+    "Reporting": "100% (396 of 396) precincts reporting",
+    "ReportingTime": "November 19, 2026, 5:59 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "152,589",
+        "Percent": "56.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "119,285",
+        "Percent": "43.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Glenn County Results",
+    "Reporting": "100% (114 of 114) precincts reporting",
+    "ReportingTime": "November 16, 2026, 3:52 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "3,171",
+        "Percent": "36.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "5,463",
+        "Percent": "63.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Humboldt County Results",
+    "Reporting": "100% (120 of 120) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:02 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "36,732",
+        "Percent": "68.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "16,884",
+        "Percent": "31.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Imperial County Results",
+    "Reporting": "100% (279 of 279) precincts reporting",
+    "ReportingTime": "November 18, 2026, 5:18 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "26,174",
+        "Percent": "63.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "15,056",
+        "Percent": "36.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Inyo County Results",
+    "Reporting": "100% (16 of 16) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:11 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "3,933",
+        "Percent": "52.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "3,511",
+        "Percent": "47.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Kern County Results",
+    "Reporting": "100% (898 of 898) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:23 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "119,955",
+        "Percent": "50.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "115,493",
+        "Percent": "49.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Kings County Results",
+    "Reporting": "100% (70 of 70) precincts reporting",
+    "ReportingTime": "November 24, 2026, 3:11 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "16,543",
+        "Percent": "48.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "17,909",
+        "Percent": "52.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Lake County Results",
+    "Reporting": "100% (37 of 37) precincts reporting",
+    "ReportingTime": "November 24, 2026, 2:32 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "11,364",
+        "Percent": "53.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "9,751",
+        "Percent": "46.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Lassen County Results",
+    "Reporting": "100% (52 of 52) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:44 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "2,185",
+        "Percent": "24.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "6,761",
+        "Percent": "75.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Los Angeles County Results",
+    "Reporting": "100% (2,853 of 2,853) precincts reporting",
+    "ReportingTime": "November 27, 2026, 12:37 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "2,231,477",
+        "Percent": "73.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "820,422",
+        "Percent": "26.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Madera County Results",
+    "Reporting": "100% (90 of 90) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:10 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "22,828",
+        "Percent": "48.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "24,432",
+        "Percent": "51.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Marin County Results",
+    "Reporting": "100% (128 of 128) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:58 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "100,817",
+        "Percent": "80.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "24,170",
+        "Percent": "19.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Mariposa County Results",
+    "Reporting": "100% (27 of 27) precincts reporting",
+    "ReportingTime": "November 20, 2026, 8:59 a.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "3,286",
+        "Percent": "41.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "4,582",
+        "Percent": "58.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Mendocino County Results",
+    "Reporting": "100% (258 of 258) precincts reporting",
+    "ReportingTime": "November 19, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "21,610",
+        "Percent": "67.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "10,541",
+        "Percent": "32.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Merced County Results",
+    "Reporting": "100% (770 of 770) precincts reporting",
+    "ReportingTime": "November 20, 2026, 11:33 a.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "43,351",
+        "Percent": "59.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "29,690",
+        "Percent": "40.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Modoc County Results",
+    "Reporting": "100% (21 of 21) precincts reporting",
+    "ReportingTime": "November 13, 2026, 3:08 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "891",
+        "Percent": "28.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "2,199",
+        "Percent": "71.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Mono County Results",
+    "Reporting": "100% (12 of 12) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:01 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "3,175",
+        "Percent": "62.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "1,931",
+        "Percent": "37.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Monterey County Results",
+    "Reporting": "100% (208 of 208) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:38 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "89,135",
+        "Percent": "71.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "36,371",
+        "Percent": "29.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Napa County Results",
+    "Reporting": "100% (147 of 147) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:24 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "39,021",
+        "Percent": "70.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "16,664",
+        "Percent": "29.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Nevada County Results",
+    "Reporting": "100% (105 of 105) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:16 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "30,643",
+        "Percent": "57.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "22,694",
+        "Percent": "42.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Orange County Results",
+    "Reporting": "100% (2,377 of 2,377) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:54 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "627,597",
+        "Percent": "55.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "508,436",
+        "Percent": "44.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Placer County Results",
+    "Reporting": "100% (325 of 325) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "93,069",
+        "Percent": "46.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "106,375",
+        "Percent": "53.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Plumas County Results",
+    "Reporting": "100% (29 of 29) precincts reporting",
+    "ReportingTime": "November 17, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "3,597",
+        "Percent": "42.6",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "4,839",
+        "Percent": "57.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Riverside County Results",
+    "Reporting": "100% (1,206 of 1,206) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:12 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "452,189",
+        "Percent": "58.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "320,397",
+        "Percent": "41.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Sacramento County Results",
+    "Reporting": "100% (719 of 719) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:30 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "358,633",
+        "Percent": "65.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "193,121",
+        "Percent": "35.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - San Benito County Results",
+    "Reporting": "100% (67 of 67) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:34 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "14,392",
+        "Percent": "62.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "8,835",
+        "Percent": "38.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - San Bernardino County Results",
+    "Reporting": "100% (2,066 of 2,066) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "368,031",
+        "Percent": "59.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "254,993",
+        "Percent": "40.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - San Diego County Results",
+    "Reporting": "100% (2,994 of 2,994) precincts reporting",
+    "ReportingTime": "November 20, 2026, 5:51 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "777,222",
+        "Percent": "62.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "457,616",
+        "Percent": "37.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - San Francisco County Results",
+    "Reporting": "100% (514 of 514) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "282,709",
+        "Percent": "86.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "45,496",
+        "Percent": "13.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - San Joaquin County Results",
+    "Reporting": "100% (335 of 335) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:46 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "126,111",
+        "Percent": "58.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "91,061",
+        "Percent": "41.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - San Luis Obispo County Results",
+    "Reporting": "100% (153 of 153) precincts reporting",
+    "ReportingTime": "November 25, 2026, 10:01 a.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "72,136",
+        "Percent": "56.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "54,740",
+        "Percent": "43.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - San Mateo County Results",
+    "Reporting": "100% (333 of 333) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:33 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "208,850",
+        "Percent": "76.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "64,827",
+        "Percent": "23.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Santa Barbara County Results",
+    "Reporting": "100% (235 of 235) precincts reporting",
+    "ReportingTime": "November 24, 2026, 12:55 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "104,686",
+        "Percent": "66.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "51,998",
+        "Percent": "33.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Santa Clara County Results",
+    "Reporting": "100% (708 of 708) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:16 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "444,291",
+        "Percent": "72.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "169,298",
+        "Percent": "27.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Santa Cruz County Results",
+    "Reporting": "100% (201 of 201) precincts reporting",
+    "ReportingTime": "November 24, 2026, 4:21 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "92,786",
+        "Percent": "79.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "23,447",
+        "Percent": "20.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Shasta County Results",
+    "Reporting": "100% (68 of 68) precincts reporting",
+    "ReportingTime": "November 16, 2026, 5:15 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "22,199",
+        "Percent": "33.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "44,130",
+        "Percent": "66.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Sierra County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 24, 2026, 2:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "581",
+        "Percent": "38.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "921",
+        "Percent": "61.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Siskiyou County Results",
+    "Reporting": "100% (62 of 62) precincts reporting",
+    "ReportingTime": "November 17, 2026, 2:10 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "7,305",
+        "Percent": "42.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "9,908",
+        "Percent": "57.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Solano County Results",
+    "Reporting": "100% (196 of 196) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "101,852",
+        "Percent": "65.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "53,966",
+        "Percent": "34.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Sonoma County Results",
+    "Reporting": "100% (403 of 403) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:54 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "167,104",
+        "Percent": "75.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "53,708",
+        "Percent": "24.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Stanislaus County Results",
+    "Reporting": "100% (206 of 206) precincts reporting",
+    "ReportingTime": "November 19, 2026, 4:28 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "84,242",
+        "Percent": "53.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "74,415",
+        "Percent": "46.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Sutter County Results",
+    "Reporting": "100% (25 of 25) precincts reporting",
+    "ReportingTime": "November 20, 2026, 1:40 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "13,876",
+        "Percent": "44.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "17,501",
+        "Percent": "55.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Tehama County Results",
+    "Reporting": "100% (38 of 38) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:59 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "6,908",
+        "Percent": "32.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "14,509",
+        "Percent": "67.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Trinity County Results",
+    "Reporting": "100% (16 of 16) precincts reporting",
+    "ReportingTime": "November 12, 2026, 4:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "2,236",
+        "Percent": "47.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "2,444",
+        "Percent": "52.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Tulare County Results",
+    "Reporting": "100% (388 of 388) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:26 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "58,168",
+        "Percent": "50.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "58,081",
+        "Percent": "50.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Tuolumne County Results",
+    "Reporting": "100% (47 of 47) precincts reporting",
+    "ReportingTime": "November 19, 2026, 3:22 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "9,643",
+        "Percent": "40.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "14,077",
+        "Percent": "59.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Ventura County Results",
+    "Reporting": "100% (1,433 of 1,433) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:05 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "199,652",
+        "Percent": "61.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "124,065",
+        "Percent": "38.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Yolo County Results",
+    "Reporting": "100% (64 of 64) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:40 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "58,927",
+        "Percent": "72.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "22,350",
+        "Percent": "27.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Lieutenant Governor - Yuba County Results",
+    "Reporting": "100% (23 of 23) precincts reporting",
+    "ReportingTime": "November 23, 2026, 8:47 p.m.",
+    "candidates": [
+      {
+        "Name": "Fiona Ma",
+        "Party": "Dem",
+        "Votes": "10,596",
+        "Percent": "43.6",
+        "incumbent": false
+      },
+      {
+        "Name": "Gloria Romero",
+        "Party": "Rep",
+        "Votes": "13,689",
+        "Percent": "56.4",
+        "incumbent": false
+      }
+    ]
+  }
+]

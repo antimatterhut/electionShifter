@@ -138,6 +138,21 @@ Phase 15 (Alaska, mapped by its 40 state House districts, units `02H01` to `02H4
 - `npm run data:fetch:pushbuild-ak -- YYYY-MM-DD` stores the feed's Alaska file (`pushbuild-2026-ak`). No race is built
   from it (it stopped at a partial count on 2026-11-06); a test uses it to show that its blank county rows are HD99.
 
+Phase 16 (2026 results from state election offices: AL, CA, DE, NE, NM, SD, VT):
+- `npm run data:fetch:state -- YYYY-MM-DD <source_id>` stores one state's files (omit the source id for all seven):
+  `al-sos-2026`, `ca-sos-2026`, `de-doe-2026`, `ne-sos-2026`, `nm-sos-2026`, `sd-sos-2026`, `vt-sos-2026`. The
+  addresses are in `pipeline/fetch/states-2026.ts`. After a new snapshot, update `as_of` in `race_map.csv`, then run
+  `npm run data:build`. A few tests pin totals from the 2026-11-27 snapshots (`tests/data/states-gap.test.ts`).
+- Adapters (`pipeline/sources/`): `al-sos.ts` sums one `.xls` precinct file per county and checks against the
+  election-night export; `ca-sos.ts` reads the results API (one JSON per contest); `de-doe.ts` reads the county JSON;
+  `results-export.ts` reads the county spreadsheet and totals CSV of the Nebraska, New Mexico and South Dakota sites;
+  `vt-sos.ts` rolls town results up to counties with the town list in Vermont's election file.
+- Only statewide candidate contests are mapped (no ballot measures, retention questions or U.S. House). Only Alabama
+  and Vermont list write-ins; elsewhere total votes count the listed candidates.
+- Kansas, Michigan, New Jersey and Wisconsin are `pending`; the reason for each is in
+  `data/overrides/coverage_notes.csv` and `docs/coverage-2026.md`. To add one, put the official county file in
+  `data/inbox/` and write its adapter.
+
 Full refresh and certification workflow: Phase 19.
 
 ## Status

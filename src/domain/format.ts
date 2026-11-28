@@ -33,7 +33,7 @@ export const fmtCount = (n: number): string => plainSigned(n, 0);
 export function titleCase(s: string): string {
   return s
     .toLowerCase()
-    .replace(/(^|[\s\-'./])([a-z])/g, (_m, p: string, c: string) => p + c.toUpperCase());
+    .replace(/(^|[\s\-'./"(])([a-z])/g, (_m, p: string, c: string) => p + c.toUpperCase());
 }
 
 /** Value text for a metric, with units. */

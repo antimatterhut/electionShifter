@@ -14,8 +14,16 @@ const fullManifest = JSON.parse(read('public/data/v1/manifest.json')) as {
 };
 // Texas only; other states are covered by states-2026.test.ts.
 const manifest = { races: fullManifest.races.filter((r) => r.state_po === 'TX') };
-const race = (id: string) =>
-  JSON.parse(read(`public/data/v1/${manifest.races.find((r) => r.race_id === id)!.file}`)) as RaceFile;
+// Read each file once: the county loops below ask for the same races thousands of times, which timed out under load.
+const loaded = new Map<string, RaceFile>();
+const race = (id: string): RaceFile => {
+  let r = loaded.get(id);
+  if (r === undefined) {
+    r = JSON.parse(read(`public/data/v1/${manifest.races.find((x) => x.race_id === id)!.file}`)) as RaceFile;
+    loaded.set(id, r);
+  }
+  return r;
+};
 const sum = (c: (number | null)[]) => c.reduce<number>((s, v) => s + v!, 0);
 const idx = (r: RaceFile, name: string) => r.candidates.findIndex((c) => c.name.toUpperCase().includes(name));
 const cell = (r: RaceFile, name: string, unit: string) => r.votes[idx(r, name)]![r.units.indexOf(unit)]!;

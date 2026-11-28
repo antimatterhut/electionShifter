@@ -14,6 +14,7 @@
     "data:fetch:census-sldl": "node pipeline/cli.ts fetch-census-sldl",
     "data:fetch:ak-doe": "node pipeline/cli.ts fetch-ak-doe",
     "data:fetch:tlc": "node pipeline/cli.ts fetch-tlc",
+    "data:fetch:state": "node pipeline/cli.ts fetch-state",
     "data:fetch:medsl": "node pipeline/cli.ts fetch-medsl",
     "data:ingest:medsl-county": "node pipeline/cli.ts ingest-medsl-county",
     "data:fetch:medsl-town": "node pipeline/cli.ts fetch-medsl-town",

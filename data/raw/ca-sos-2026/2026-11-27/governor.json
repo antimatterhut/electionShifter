@@ -1,0 +1,1241 @@
+[
+  {
+    "raceTitle": "Governor - Statewide Results",
+    "Reporting": "100% (23,860 of 23,860) precincts reporting",
+    "ReportingTime": "November 27, 2026, 12:37 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "8,740,865",
+        "Percent": "65.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "4,571,086",
+        "Percent": "34.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Alameda County Results",
+    "Reporting": "100% (627 of 627) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:44 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "458,735",
+        "Percent": "81.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "107,582",
+        "Percent": "19.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Alpine County Results",
+    "Reporting": "100% (5 of 5) precincts reporting",
+    "ReportingTime": "November 27, 2026, 11:58 a.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "411",
+        "Percent": "67.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "201",
+        "Percent": "32.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Amador County Results",
+    "Reporting": "100% (47 of 47) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "6,870",
+        "Percent": "36.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "12,107",
+        "Percent": "63.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Butte County Results",
+    "Reporting": "100% (137 of 137) precincts reporting",
+    "ReportingTime": "November 24, 2026, 1:52 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "40,333",
+        "Percent": "50.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "39,471",
+        "Percent": "49.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Calaveras County Results",
+    "Reporting": "100% (25 of 25) precincts reporting",
+    "ReportingTime": "November 24, 2026, 12:55 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "7,892",
+        "Percent": "36.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "13,803",
+        "Percent": "63.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Colusa County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "2,724",
+        "Percent": "44.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "3,459",
+        "Percent": "55.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Contra Costa County Results",
+    "Reporting": "100% (951 of 951) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:56 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "321,445",
+        "Percent": "71.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "127,168",
+        "Percent": "28.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Del Norte County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 20, 2026, 11:15 a.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "3,802",
+        "Percent": "44.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "4,669",
+        "Percent": "55.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - El Dorado County Results",
+    "Reporting": "100% (179 of 179) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:20 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "41,960",
+        "Percent": "43.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "53,847",
+        "Percent": "56.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Fresno County Results",
+    "Reporting": "100% (396 of 396) precincts reporting",
+    "ReportingTime": "November 19, 2026, 5:59 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "154,262",
+        "Percent": "56.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "120,336",
+        "Percent": "43.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Glenn County Results",
+    "Reporting": "100% (114 of 114) precincts reporting",
+    "ReportingTime": "November 16, 2026, 3:52 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "3,155",
+        "Percent": "36.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "5,557",
+        "Percent": "63.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Humboldt County Results",
+    "Reporting": "100% (120 of 120) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:02 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "36,672",
+        "Percent": "68.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "17,284",
+        "Percent": "32.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Imperial County Results",
+    "Reporting": "100% (279 of 279) precincts reporting",
+    "ReportingTime": "November 18, 2026, 5:18 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "27,175",
+        "Percent": "65.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "14,453",
+        "Percent": "34.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Inyo County Results",
+    "Reporting": "100% (16 of 16) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:11 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "3,968",
+        "Percent": "52.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "3,550",
+        "Percent": "47.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Kern County Results",
+    "Reporting": "100% (898 of 898) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:23 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "121,114",
+        "Percent": "51.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "115,610",
+        "Percent": "48.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Kings County Results",
+    "Reporting": "100% (70 of 70) precincts reporting",
+    "ReportingTime": "November 24, 2026, 3:11 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "16,641",
+        "Percent": "47.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "18,126",
+        "Percent": "52.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Lake County Results",
+    "Reporting": "100% (37 of 37) precincts reporting",
+    "ReportingTime": "November 24, 2026, 2:32 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "11,429",
+        "Percent": "53.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "9,945",
+        "Percent": "46.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Lassen County Results",
+    "Reporting": "100% (52 of 52) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:44 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "2,125",
+        "Percent": "23.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "6,899",
+        "Percent": "76.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Los Angeles County Results",
+    "Reporting": "100% (2,853 of 2,853) precincts reporting",
+    "ReportingTime": "November 27, 2026, 12:37 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "2,280,413",
+        "Percent": "73.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "828,536",
+        "Percent": "26.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Madera County Results",
+    "Reporting": "100% (90 of 90) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:10 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "22,994",
+        "Percent": "48.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "24,611",
+        "Percent": "51.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Marin County Results",
+    "Reporting": "100% (128 of 128) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:58 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "101,432",
+        "Percent": "80.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "25,229",
+        "Percent": "19.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Mariposa County Results",
+    "Reporting": "100% (27 of 27) precincts reporting",
+    "ReportingTime": "November 20, 2026, 8:59 a.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "3,271",
+        "Percent": "41.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "4,648",
+        "Percent": "58.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Mendocino County Results",
+    "Reporting": "100% (258 of 258) precincts reporting",
+    "ReportingTime": "November 19, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "21,674",
+        "Percent": "66.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "10,826",
+        "Percent": "33.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Merced County Results",
+    "Reporting": "100% (770 of 770) precincts reporting",
+    "ReportingTime": "November 20, 2026, 11:33 a.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "44,279",
+        "Percent": "59.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "30,266",
+        "Percent": "40.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Modoc County Results",
+    "Reporting": "100% (21 of 21) precincts reporting",
+    "ReportingTime": "November 13, 2026, 3:08 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "847",
+        "Percent": "26.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "2,356",
+        "Percent": "73.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Mono County Results",
+    "Reporting": "100% (12 of 12) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:01 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "3,181",
+        "Percent": "61.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "1,966",
+        "Percent": "38.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Monterey County Results",
+    "Reporting": "100% (208 of 208) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:38 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "89,698",
+        "Percent": "70.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "36,967",
+        "Percent": "29.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Napa County Results",
+    "Reporting": "100% (147 of 147) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:24 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "39,483",
+        "Percent": "70.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "16,864",
+        "Percent": "29.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Nevada County Results",
+    "Reporting": "100% (105 of 105) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:16 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "30,985",
+        "Percent": "57.6",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "22,814",
+        "Percent": "42.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Orange County Results",
+    "Reporting": "100% (2,377 of 2,377) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:54 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "638,579",
+        "Percent": "55.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "514,406",
+        "Percent": "44.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Placer County Results",
+    "Reporting": "100% (325 of 325) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "94,820",
+        "Percent": "47.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "106,625",
+        "Percent": "52.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Plumas County Results",
+    "Reporting": "100% (29 of 29) precincts reporting",
+    "ReportingTime": "November 17, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "3,631",
+        "Percent": "42.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "4,879",
+        "Percent": "57.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Riverside County Results",
+    "Reporting": "100% (1,206 of 1,206) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:12 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "463,287",
+        "Percent": "59.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "321,269",
+        "Percent": "40.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Sacramento County Results",
+    "Reporting": "100% (719 of 719) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:30 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "366,903",
+        "Percent": "65.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "195,140",
+        "Percent": "34.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - San Benito County Results",
+    "Reporting": "100% (67 of 67) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:34 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "14,539",
+        "Percent": "61.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "8,978",
+        "Percent": "38.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - San Bernardino County Results",
+    "Reporting": "100% (2,066 of 2,066) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "375,655",
+        "Percent": "59.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "253,597",
+        "Percent": "40.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - San Diego County Results",
+    "Reporting": "100% (2,994 of 2,994) precincts reporting",
+    "ReportingTime": "November 20, 2026, 5:51 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "786,158",
+        "Percent": "63.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "461,472",
+        "Percent": "37.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - San Francisco County Results",
+    "Reporting": "100% (514 of 514) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "288,984",
+        "Percent": "84.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "52,119",
+        "Percent": "15.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - San Joaquin County Results",
+    "Reporting": "100% (335 of 335) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:46 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "128,441",
+        "Percent": "58.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "91,138",
+        "Percent": "41.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - San Luis Obispo County Results",
+    "Reporting": "100% (153 of 153) precincts reporting",
+    "ReportingTime": "November 25, 2026, 10:01 a.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "72,166",
+        "Percent": "56.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "55,715",
+        "Percent": "43.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - San Mateo County Results",
+    "Reporting": "100% (333 of 333) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:33 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "210,682",
+        "Percent": "75.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "67,653",
+        "Percent": "24.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Santa Barbara County Results",
+    "Reporting": "100% (235 of 235) precincts reporting",
+    "ReportingTime": "November 24, 2026, 12:55 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "106,021",
+        "Percent": "66.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "52,617",
+        "Percent": "33.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Santa Clara County Results",
+    "Reporting": "100% (708 of 708) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:16 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "445,825",
+        "Percent": "71.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "174,443",
+        "Percent": "28.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Santa Cruz County Results",
+    "Reporting": "100% (201 of 201) precincts reporting",
+    "ReportingTime": "November 24, 2026, 4:21 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "93,108",
+        "Percent": "79.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "24,069",
+        "Percent": "20.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Shasta County Results",
+    "Reporting": "100% (68 of 68) precincts reporting",
+    "ReportingTime": "November 16, 2026, 5:15 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "22,403",
+        "Percent": "33.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "44,554",
+        "Percent": "66.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Sierra County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 24, 2026, 2:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "581",
+        "Percent": "38.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "940",
+        "Percent": "61.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Siskiyou County Results",
+    "Reporting": "100% (62 of 62) precincts reporting",
+    "ReportingTime": "November 17, 2026, 2:10 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "7,231",
+        "Percent": "41.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "10,099",
+        "Percent": "58.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Solano County Results",
+    "Reporting": "100% (196 of 196) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "102,820",
+        "Percent": "65.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "54,252",
+        "Percent": "34.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Sonoma County Results",
+    "Reporting": "100% (403 of 403) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:54 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "168,124",
+        "Percent": "75.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "54,833",
+        "Percent": "24.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Stanislaus County Results",
+    "Reporting": "100% (206 of 206) precincts reporting",
+    "ReportingTime": "November 19, 2026, 4:28 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "85,997",
+        "Percent": "53.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "74,703",
+        "Percent": "46.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Sutter County Results",
+    "Reporting": "100% (25 of 25) precincts reporting",
+    "ReportingTime": "November 20, 2026, 1:40 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "14,044",
+        "Percent": "44.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "17,745",
+        "Percent": "55.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Tehama County Results",
+    "Reporting": "100% (38 of 38) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:59 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "6,893",
+        "Percent": "32.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "14,672",
+        "Percent": "68.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Trinity County Results",
+    "Reporting": "100% (16 of 16) precincts reporting",
+    "ReportingTime": "November 12, 2026, 4:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "2,217",
+        "Percent": "47.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "2,489",
+        "Percent": "52.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Tulare County Results",
+    "Reporting": "100% (388 of 388) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:26 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "58,974",
+        "Percent": "50.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "58,385",
+        "Percent": "49.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Tuolumne County Results",
+    "Reporting": "100% (47 of 47) precincts reporting",
+    "ReportingTime": "November 19, 2026, 3:22 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "9,756",
+        "Percent": "40.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "14,195",
+        "Percent": "59.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Ventura County Results",
+    "Reporting": "100% (1,433 of 1,433) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:05 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "203,188",
+        "Percent": "61.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "125,131",
+        "Percent": "38.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Yolo County Results",
+    "Reporting": "100% (64 of 64) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:40 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "60,087",
+        "Percent": "73.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "22,096",
+        "Percent": "26.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Governor - Yuba County Results",
+    "Reporting": "100% (23 of 23) precincts reporting",
+    "ReportingTime": "November 23, 2026, 8:47 p.m.",
+    "candidates": [
+      {
+        "Name": "Xavier Becerra",
+        "Party": "Dem",
+        "Votes": "10,781",
+        "Percent": "44.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Steve Hilton",
+        "Party": "Rep",
+        "Votes": "13,722",
+        "Percent": "56.0",
+        "incumbent": false
+      }
+    ]
+  }
+]

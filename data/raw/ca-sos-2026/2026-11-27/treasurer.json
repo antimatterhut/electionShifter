@@ -1,0 +1,1241 @@
+[
+  {
+    "raceTitle": "Treasurer - Statewide Results",
+    "Reporting": "100% (23,860 of 23,860) precincts reporting",
+    "ReportingTime": "November 27, 2026, 12:37 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "8,566,599",
+        "Percent": "65.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "4,465,175",
+        "Percent": "34.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Alameda County Results",
+    "Reporting": "100% (627 of 627) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:44 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "448,156",
+        "Percent": "80.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "105,717",
+        "Percent": "19.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Alpine County Results",
+    "Reporting": "100% (5 of 5) precincts reporting",
+    "ReportingTime": "November 27, 2026, 11:58 a.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "392",
+        "Percent": "66.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "202",
+        "Percent": "34.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Amador County Results",
+    "Reporting": "100% (47 of 47) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "6,716",
+        "Percent": "36.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "11,889",
+        "Percent": "63.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Butte County Results",
+    "Reporting": "100% (137 of 137) precincts reporting",
+    "ReportingTime": "November 24, 2026, 1:52 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "39,331",
+        "Percent": "50.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "38,902",
+        "Percent": "49.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Calaveras County Results",
+    "Reporting": "100% (25 of 25) precincts reporting",
+    "ReportingTime": "November 24, 2026, 12:55 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "7,832",
+        "Percent": "36.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "13,627",
+        "Percent": "63.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Colusa County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "2,646",
+        "Percent": "43.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "3,398",
+        "Percent": "56.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Contra Costa County Results",
+    "Reporting": "100% (951 of 951) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:56 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "316,905",
+        "Percent": "71.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "124,522",
+        "Percent": "28.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Del Norte County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 20, 2026, 11:15 a.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "3,784",
+        "Percent": "45.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "4,579",
+        "Percent": "54.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - El Dorado County Results",
+    "Reporting": "100% (179 of 179) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:20 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "41,158",
+        "Percent": "43.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "52,945",
+        "Percent": "56.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Fresno County Results",
+    "Reporting": "100% (396 of 396) precincts reporting",
+    "ReportingTime": "November 19, 2026, 5:59 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "152,652",
+        "Percent": "56.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "117,327",
+        "Percent": "43.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Glenn County Results",
+    "Reporting": "100% (114 of 114) precincts reporting",
+    "ReportingTime": "November 16, 2026, 3:52 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "3,082",
+        "Percent": "35.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "5,541",
+        "Percent": "64.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Humboldt County Results",
+    "Reporting": "100% (120 of 120) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:02 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "36,330",
+        "Percent": "68.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "16,917",
+        "Percent": "31.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Imperial County Results",
+    "Reporting": "100% (279 of 279) precincts reporting",
+    "ReportingTime": "November 18, 2026, 5:18 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "26,328",
+        "Percent": "64.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "14,787",
+        "Percent": "36.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Inyo County Results",
+    "Reporting": "100% (16 of 16) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:11 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "3,837",
+        "Percent": "52.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "3,488",
+        "Percent": "47.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Kern County Results",
+    "Reporting": "100% (898 of 898) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:23 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "120,309",
+        "Percent": "51.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "113,858",
+        "Percent": "48.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Kings County Results",
+    "Reporting": "100% (70 of 70) precincts reporting",
+    "ReportingTime": "November 24, 2026, 3:11 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "16,580",
+        "Percent": "48.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "17,937",
+        "Percent": "52.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Lake County Results",
+    "Reporting": "100% (37 of 37) precincts reporting",
+    "ReportingTime": "November 24, 2026, 2:32 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "11,244",
+        "Percent": "53.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "9,814",
+        "Percent": "46.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Lassen County Results",
+    "Reporting": "100% (52 of 52) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:44 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "2,136",
+        "Percent": "23.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "6,787",
+        "Percent": "76.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Los Angeles County Results",
+    "Reporting": "100% (2,853 of 2,853) precincts reporting",
+    "ReportingTime": "November 27, 2026, 12:37 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "2,228,433",
+        "Percent": "73.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "795,435",
+        "Percent": "26.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Madera County Results",
+    "Reporting": "100% (90 of 90) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:10 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "22,848",
+        "Percent": "48.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "24,233",
+        "Percent": "51.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Marin County Results",
+    "Reporting": "100% (128 of 128) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:58 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "99,671",
+        "Percent": "80.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "23,692",
+        "Percent": "19.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Mariposa County Results",
+    "Reporting": "100% (27 of 27) precincts reporting",
+    "ReportingTime": "November 20, 2026, 8:59 a.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "3,224",
+        "Percent": "41.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "4,570",
+        "Percent": "58.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Mendocino County Results",
+    "Reporting": "100% (258 of 258) precincts reporting",
+    "ReportingTime": "November 19, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "21,664",
+        "Percent": "67.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "10,659",
+        "Percent": "33.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Merced County Results",
+    "Reporting": "100% (770 of 770) precincts reporting",
+    "ReportingTime": "November 20, 2026, 11:33 a.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "43,794",
+        "Percent": "59.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "29,808",
+        "Percent": "40.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Modoc County Results",
+    "Reporting": "100% (21 of 21) precincts reporting",
+    "ReportingTime": "November 13, 2026, 3:08 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "856",
+        "Percent": "27.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "2,285",
+        "Percent": "72.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Mono County Results",
+    "Reporting": "100% (12 of 12) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:01 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "3,115",
+        "Percent": "62.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "1,894",
+        "Percent": "37.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Monterey County Results",
+    "Reporting": "100% (208 of 208) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:38 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "89,182",
+        "Percent": "71.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "36,011",
+        "Percent": "28.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Napa County Results",
+    "Reporting": "100% (147 of 147) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:24 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "38,782",
+        "Percent": "70.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "16,495",
+        "Percent": "29.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Nevada County Results",
+    "Reporting": "100% (105 of 105) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:16 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "30,375",
+        "Percent": "57.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "22,568",
+        "Percent": "42.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Orange County Results",
+    "Reporting": "100% (2,377 of 2,377) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:54 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "624,703",
+        "Percent": "55.4",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "503,287",
+        "Percent": "44.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Placer County Results",
+    "Reporting": "100% (325 of 325) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "91,094",
+        "Percent": "46.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "103,300",
+        "Percent": "53.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Plumas County Results",
+    "Reporting": "100% (29 of 29) precincts reporting",
+    "ReportingTime": "November 17, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "3,510",
+        "Percent": "41.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "4,858",
+        "Percent": "58.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Riverside County Results",
+    "Reporting": "100% (1,206 of 1,206) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:12 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "455,188",
+        "Percent": "58.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "317,394",
+        "Percent": "41.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Sacramento County Results",
+    "Reporting": "100% (719 of 719) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:30 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "355,990",
+        "Percent": "64.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "192,494",
+        "Percent": "35.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - San Benito County Results",
+    "Reporting": "100% (67 of 67) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:34 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "14,426",
+        "Percent": "62.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "8,779",
+        "Percent": "37.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - San Bernardino County Results",
+    "Reporting": "100% (2,066 of 2,066) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "369,354",
+        "Percent": "59.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "249,451",
+        "Percent": "40.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - San Diego County Results",
+    "Reporting": "100% (2,994 of 2,994) precincts reporting",
+    "ReportingTime": "November 20, 2026, 5:51 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "773,008",
+        "Percent": "63.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "454,634",
+        "Percent": "37.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - San Francisco County Results",
+    "Reporting": "100% (514 of 514) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "278,706",
+        "Percent": "85.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "45,985",
+        "Percent": "14.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - San Joaquin County Results",
+    "Reporting": "100% (335 of 335) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:46 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "127,681",
+        "Percent": "59.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "88,878",
+        "Percent": "41.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - San Luis Obispo County Results",
+    "Reporting": "100% (153 of 153) precincts reporting",
+    "ReportingTime": "November 25, 2026, 10:01 a.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "71,240",
+        "Percent": "56.6",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "54,559",
+        "Percent": "43.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - San Mateo County Results",
+    "Reporting": "100% (333 of 333) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:33 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "207,086",
+        "Percent": "76.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "65,093",
+        "Percent": "23.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Santa Barbara County Results",
+    "Reporting": "100% (235 of 235) precincts reporting",
+    "ReportingTime": "November 24, 2026, 12:55 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "104,615",
+        "Percent": "67.1",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "51,193",
+        "Percent": "32.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Santa Clara County Results",
+    "Reporting": "100% (708 of 708) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:16 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "436,203",
+        "Percent": "71.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "172,142",
+        "Percent": "28.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Santa Cruz County Results",
+    "Reporting": "100% (201 of 201) precincts reporting",
+    "ReportingTime": "November 24, 2026, 4:21 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "91,755",
+        "Percent": "79.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "23,288",
+        "Percent": "20.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Shasta County Results",
+    "Reporting": "100% (68 of 68) precincts reporting",
+    "ReportingTime": "November 16, 2026, 5:15 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "21,856",
+        "Percent": "33.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "44,065",
+        "Percent": "66.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Sierra County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 24, 2026, 2:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "583",
+        "Percent": "38.9",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "916",
+        "Percent": "61.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Siskiyou County Results",
+    "Reporting": "100% (62 of 62) precincts reporting",
+    "ReportingTime": "November 17, 2026, 2:10 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "7,144",
+        "Percent": "41.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "9,997",
+        "Percent": "58.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Solano County Results",
+    "Reporting": "100% (196 of 196) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "101,904",
+        "Percent": "65.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "52,887",
+        "Percent": "34.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Sonoma County Results",
+    "Reporting": "100% (403 of 403) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:54 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "165,282",
+        "Percent": "75.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "53,680",
+        "Percent": "24.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Stanislaus County Results",
+    "Reporting": "100% (206 of 206) precincts reporting",
+    "ReportingTime": "November 19, 2026, 4:28 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "84,549",
+        "Percent": "53.5",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "73,359",
+        "Percent": "46.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Sutter County Results",
+    "Reporting": "100% (25 of 25) precincts reporting",
+    "ReportingTime": "November 20, 2026, 1:40 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "13,854",
+        "Percent": "44.6",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "17,177",
+        "Percent": "55.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Tehama County Results",
+    "Reporting": "100% (38 of 38) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:59 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "6,780",
+        "Percent": "32.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "14,397",
+        "Percent": "68.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Trinity County Results",
+    "Reporting": "100% (16 of 16) precincts reporting",
+    "ReportingTime": "November 12, 2026, 4:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "2,192",
+        "Percent": "47.3",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "2,441",
+        "Percent": "52.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Tulare County Results",
+    "Reporting": "100% (388 of 388) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:26 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "58,174",
+        "Percent": "50.2",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "57,816",
+        "Percent": "49.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Tuolumne County Results",
+    "Reporting": "100% (47 of 47) precincts reporting",
+    "ReportingTime": "November 19, 2026, 3:22 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "9,612",
+        "Percent": "40.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "13,929",
+        "Percent": "59.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Ventura County Results",
+    "Reporting": "100% (1,433 of 1,433) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:05 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "199,381",
+        "Percent": "61.7",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "123,807",
+        "Percent": "38.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Yolo County Results",
+    "Reporting": "100% (64 of 64) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:40 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "58,745",
+        "Percent": "72.8",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "21,964",
+        "Percent": "27.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Treasurer - Yuba County Results",
+    "Reporting": "100% (23 of 23) precincts reporting",
+    "ReportingTime": "November 23, 2026, 8:47 p.m.",
+    "candidates": [
+      {
+        "Name": "Eleni Kounalakis",
+        "Party": "Dem",
+        "Votes": "10,622",
+        "Percent": "44.0",
+        "incumbent": false
+      },
+      {
+        "Name": "Jennifer Hawks",
+        "Party": "Rep",
+        "Votes": "13,518",
+        "Percent": "56.0",
+        "incumbent": false
+      }
+    ]
+  }
+]

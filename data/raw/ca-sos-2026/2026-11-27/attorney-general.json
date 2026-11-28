@@ -1,0 +1,1241 @@
+[
+  {
+    "raceTitle": "Attorney General - Statewide Results",
+    "Reporting": "100% (23,860 of 23,860) precincts reporting",
+    "ReportingTime": "November 27, 2026, 12:37 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "8,578,620",
+        "Percent": "65.5",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "4,515,331",
+        "Percent": "34.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Alameda County Results",
+    "Reporting": "100% (627 of 627) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:44 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "450,076",
+        "Percent": "80.6",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "108,239",
+        "Percent": "19.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Alpine County Results",
+    "Reporting": "100% (5 of 5) precincts reporting",
+    "ReportingTime": "November 27, 2026, 11:58 a.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "390",
+        "Percent": "65.3",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "207",
+        "Percent": "34.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Amador County Results",
+    "Reporting": "100% (47 of 47) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "6,740",
+        "Percent": "36.0",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "11,977",
+        "Percent": "64.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Butte County Results",
+    "Reporting": "100% (137 of 137) precincts reporting",
+    "ReportingTime": "November 24, 2026, 1:52 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "39,208",
+        "Percent": "50.0",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "39,208",
+        "Percent": "50.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Calaveras County Results",
+    "Reporting": "100% (25 of 25) precincts reporting",
+    "ReportingTime": "November 24, 2026, 12:55 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "7,798",
+        "Percent": "36.3",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "13,712",
+        "Percent": "63.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Colusa County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "2,647",
+        "Percent": "43.6",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "3,428",
+        "Percent": "56.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Contra Costa County Results",
+    "Reporting": "100% (951 of 951) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:56 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "315,261",
+        "Percent": "71.3",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "126,884",
+        "Percent": "28.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Del Norte County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 20, 2026, 11:15 a.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "3,746",
+        "Percent": "44.7",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "4,630",
+        "Percent": "55.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - El Dorado County Results",
+    "Reporting": "100% (179 of 179) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:20 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "41,126",
+        "Percent": "43.5",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "53,440",
+        "Percent": "56.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Fresno County Results",
+    "Reporting": "100% (396 of 396) precincts reporting",
+    "ReportingTime": "November 19, 2026, 5:59 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "151,910",
+        "Percent": "56.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "118,784",
+        "Percent": "43.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Glenn County Results",
+    "Reporting": "100% (114 of 114) precincts reporting",
+    "ReportingTime": "November 16, 2026, 3:52 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "3,063",
+        "Percent": "35.5",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "5,572",
+        "Percent": "64.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Humboldt County Results",
+    "Reporting": "100% (120 of 120) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:02 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "36,304",
+        "Percent": "68.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "17,007",
+        "Percent": "31.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Imperial County Results",
+    "Reporting": "100% (279 of 279) precincts reporting",
+    "ReportingTime": "November 18, 2026, 5:18 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "26,263",
+        "Percent": "63.7",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "14,935",
+        "Percent": "36.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Inyo County Results",
+    "Reporting": "100% (16 of 16) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:11 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "3,863",
+        "Percent": "52.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "3,509",
+        "Percent": "47.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Kern County Results",
+    "Reporting": "100% (898 of 898) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:23 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "119,479",
+        "Percent": "50.9",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "115,238",
+        "Percent": "49.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Kings County Results",
+    "Reporting": "100% (70 of 70) precincts reporting",
+    "ReportingTime": "November 24, 2026, 3:11 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "16,517",
+        "Percent": "47.8",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "18,025",
+        "Percent": "52.2",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Lake County Results",
+    "Reporting": "100% (37 of 37) precincts reporting",
+    "ReportingTime": "November 24, 2026, 2:32 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "11,235",
+        "Percent": "53.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "9,921",
+        "Percent": "46.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Lassen County Results",
+    "Reporting": "100% (52 of 52) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:44 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "2,106",
+        "Percent": "23.6",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "6,835",
+        "Percent": "76.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Los Angeles County Results",
+    "Reporting": "100% (2,853 of 2,853) precincts reporting",
+    "ReportingTime": "November 27, 2026, 12:37 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "2,235,074",
+        "Percent": "73.6",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "803,172",
+        "Percent": "26.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Madera County Results",
+    "Reporting": "100% (90 of 90) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:10 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "22,603",
+        "Percent": "47.9",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "24,572",
+        "Percent": "52.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Marin County Results",
+    "Reporting": "100% (128 of 128) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:58 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "99,640",
+        "Percent": "80.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "24,280",
+        "Percent": "19.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Mariposa County Results",
+    "Reporting": "100% (27 of 27) precincts reporting",
+    "ReportingTime": "November 20, 2026, 8:59 a.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "3,200",
+        "Percent": "41.0",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "4,609",
+        "Percent": "59.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Mendocino County Results",
+    "Reporting": "100% (258 of 258) precincts reporting",
+    "ReportingTime": "November 19, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "21,697",
+        "Percent": "66.9",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "10,727",
+        "Percent": "33.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Merced County Results",
+    "Reporting": "100% (770 of 770) precincts reporting",
+    "ReportingTime": "November 20, 2026, 11:33 a.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "43,333",
+        "Percent": "59.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "30,006",
+        "Percent": "40.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Modoc County Results",
+    "Reporting": "100% (21 of 21) precincts reporting",
+    "ReportingTime": "November 13, 2026, 3:08 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "849",
+        "Percent": "26.9",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "2,307",
+        "Percent": "73.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Mono County Results",
+    "Reporting": "100% (12 of 12) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:01 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "3,123",
+        "Percent": "62.0",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "1,918",
+        "Percent": "38.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Monterey County Results",
+    "Reporting": "100% (208 of 208) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:38 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "88,595",
+        "Percent": "70.6",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "36,831",
+        "Percent": "29.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Napa County Results",
+    "Reporting": "100% (147 of 147) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:24 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "38,352",
+        "Percent": "69.5",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "16,813",
+        "Percent": "30.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Nevada County Results",
+    "Reporting": "100% (105 of 105) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:16 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "30,677",
+        "Percent": "57.5",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "22,681",
+        "Percent": "42.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Orange County Results",
+    "Reporting": "100% (2,377 of 2,377) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:54 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "625,322",
+        "Percent": "55.2",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "507,887",
+        "Percent": "44.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Placer County Results",
+    "Reporting": "100% (325 of 325) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "91,968",
+        "Percent": "46.7",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "104,911",
+        "Percent": "53.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Plumas County Results",
+    "Reporting": "100% (29 of 29) precincts reporting",
+    "ReportingTime": "November 17, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "3,534",
+        "Percent": "42.2",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "4,845",
+        "Percent": "57.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Riverside County Results",
+    "Reporting": "100% (1,206 of 1,206) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:12 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "454,745",
+        "Percent": "58.7",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "320,392",
+        "Percent": "41.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Sacramento County Results",
+    "Reporting": "100% (719 of 719) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:30 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "360,178",
+        "Percent": "64.9",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "194,548",
+        "Percent": "35.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - San Benito County Results",
+    "Reporting": "100% (67 of 67) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:34 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "14,282",
+        "Percent": "61.6",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "8,918",
+        "Percent": "38.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - San Bernardino County Results",
+    "Reporting": "100% (2,066 of 2,066) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "368,201",
+        "Percent": "59.3",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "252,532",
+        "Percent": "40.7",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - San Diego County Results",
+    "Reporting": "100% (2,994 of 2,994) precincts reporting",
+    "ReportingTime": "November 20, 2026, 5:51 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "770,667",
+        "Percent": "62.7",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "459,078",
+        "Percent": "37.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - San Francisco County Results",
+    "Reporting": "100% (514 of 514) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "284,830",
+        "Percent": "85.6",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "47,852",
+        "Percent": "14.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - San Joaquin County Results",
+    "Reporting": "100% (335 of 335) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:46 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "126,699",
+        "Percent": "58.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "90,184",
+        "Percent": "41.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - San Luis Obispo County Results",
+    "Reporting": "100% (153 of 153) precincts reporting",
+    "ReportingTime": "November 25, 2026, 10:01 a.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "70,858",
+        "Percent": "56.2",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "55,132",
+        "Percent": "43.8",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - San Mateo County Results",
+    "Reporting": "100% (333 of 333) precincts reporting",
+    "ReportingTime": "November 23, 2026, 4:33 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "208,059",
+        "Percent": "76.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "65,481",
+        "Percent": "23.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Santa Barbara County Results",
+    "Reporting": "100% (235 of 235) precincts reporting",
+    "ReportingTime": "November 24, 2026, 12:55 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "104,456",
+        "Percent": "67.0",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "51,562",
+        "Percent": "33.0",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Santa Clara County Results",
+    "Reporting": "100% (708 of 708) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:16 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "437,985",
+        "Percent": "71.6",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "173,452",
+        "Percent": "28.4",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Santa Cruz County Results",
+    "Reporting": "100% (201 of 201) precincts reporting",
+    "ReportingTime": "November 24, 2026, 4:21 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "91,548",
+        "Percent": "79.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "23,736",
+        "Percent": "20.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Shasta County Results",
+    "Reporting": "100% (68 of 68) precincts reporting",
+    "ReportingTime": "November 16, 2026, 5:15 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "22,262",
+        "Percent": "33.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "44,317",
+        "Percent": "66.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Sierra County Results",
+    "Reporting": "100% (19 of 19) precincts reporting",
+    "ReportingTime": "November 24, 2026, 2:50 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "585",
+        "Percent": "38.7",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "926",
+        "Percent": "61.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Siskiyou County Results",
+    "Reporting": "100% (62 of 62) precincts reporting",
+    "ReportingTime": "November 17, 2026, 2:10 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "7,110",
+        "Percent": "41.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "10,048",
+        "Percent": "58.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Solano County Results",
+    "Reporting": "100% (196 of 196) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:42 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "102,191",
+        "Percent": "65.7",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "53,382",
+        "Percent": "34.3",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Sonoma County Results",
+    "Reporting": "100% (403 of 403) precincts reporting",
+    "ReportingTime": "November 25, 2026, 2:54 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "165,487",
+        "Percent": "75.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "54,756",
+        "Percent": "24.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Stanislaus County Results",
+    "Reporting": "100% (206 of 206) precincts reporting",
+    "ReportingTime": "November 19, 2026, 4:28 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "84,149",
+        "Percent": "53.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "74,466",
+        "Percent": "46.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Sutter County Results",
+    "Reporting": "100% (25 of 25) precincts reporting",
+    "ReportingTime": "November 20, 2026, 1:40 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "13,855",
+        "Percent": "44.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "17,339",
+        "Percent": "55.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Tehama County Results",
+    "Reporting": "100% (38 of 38) precincts reporting",
+    "ReportingTime": "November 25, 2026, 3:59 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "6,821",
+        "Percent": "32.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "14,425",
+        "Percent": "67.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Trinity County Results",
+    "Reporting": "100% (16 of 16) precincts reporting",
+    "ReportingTime": "November 12, 2026, 4:04 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "2,198",
+        "Percent": "47.1",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "2,465",
+        "Percent": "52.9",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Tulare County Results",
+    "Reporting": "100% (388 of 388) precincts reporting",
+    "ReportingTime": "November 25, 2026, 5:26 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "58,100",
+        "Percent": "49.9",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "58,282",
+        "Percent": "50.1",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Tuolumne County Results",
+    "Reporting": "100% (47 of 47) precincts reporting",
+    "ReportingTime": "November 19, 2026, 3:22 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "9,561",
+        "Percent": "40.5",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "14,049",
+        "Percent": "59.5",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Ventura County Results",
+    "Reporting": "100% (1,433 of 1,433) precincts reporting",
+    "ReportingTime": "November 25, 2026, 6:05 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "198,744",
+        "Percent": "61.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "124,971",
+        "Percent": "38.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Yolo County Results",
+    "Reporting": "100% (64 of 64) precincts reporting",
+    "ReportingTime": "November 25, 2026, 4:40 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "58,746",
+        "Percent": "72.4",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "22,389",
+        "Percent": "27.6",
+        "incumbent": false
+      }
+    ]
+  },
+  {
+    "raceTitle": "Attorney General - Yuba County Results",
+    "Reporting": "100% (23 of 23) precincts reporting",
+    "ReportingTime": "November 23, 2026, 8:47 p.m.",
+    "candidates": [
+      {
+        "Name": "Rob Bonta",
+        "Party": "Dem",
+        "Votes": "10,604",
+        "Percent": "43.9",
+        "incumbent": true
+      },
+      {
+        "Name": "Michael E. Gates",
+        "Party": "Rep",
+        "Votes": "13,539",
+        "Percent": "56.1",
+        "incumbent": false
+      }
+    ]
+  }
+]

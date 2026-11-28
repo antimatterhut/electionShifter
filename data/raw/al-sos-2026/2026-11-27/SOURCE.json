@@ -1,0 +1,25 @@
+{
+  "source_id": "al-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:08:15.444Z",
+  "method": "scripted",
+  "urls": [
+    "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "2026GeneralElectionPrecinctResults.zip",
+      "sha256": "fd67927fa84cafb03f5994faf5977a6508b2eba4f6a089c187d68fe2dfdb8288",
+      "bytes": 1032122
+    },
+    {
+      "path": "ElectionNightExport.xlsx",
+      "sha256": "ec6f948cd82e1ab6f6c821ae73363ea35ddc4625566b937d9a2fd7110222ab47",
+      "bytes": 262039
+    }
+  ],
+  "notes": "Alabama Secretary of State, 2026 general: precinct-level results (one .xls per county, posted November 2026) and the election-night results export (last updated 2026-11-04, before provisional ballots), used only as the statewide check total."
+}

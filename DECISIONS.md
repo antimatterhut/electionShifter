@@ -66,6 +66,10 @@ Format: ID, decision, reason. Changes require a new entry; don't rewrite history
 - D-073 Alaska 2026 and 2024 come from the Division of Elections precinct files, not the pinned feed (owner-approved, Phase 15). The feed stopped at a partial count; the state's file is the one the feed was parsed from. Supersedes D-068 for Alaska only.
 - D-074 Alaska's HD99 (federal overseas absentee) votes go to unit `02999` (owner-approved, Phase 15). The feed's blank county rows are these votes, not copies of the statewide rows as MASTER_PLAN Phase 15 assumed.
 - D-075 Alaska write-ins are derived per precinct as ballots minus undervotes, overvotes and named votes; the sums equal the summary report's write-in lines.
+- D-076 Phase 16 states come from their own election office's files or public endpoints, never the community feed or media. A site that refuses scripted requests is not worked around; the state stays `pending` until a file is downloaded by hand or the site publishes one.
+- D-077 Small readers for `.xls` and `.xlsx` (`pipeline/lib/`) instead of a spreadsheet dependency. They read cell values only and throw on anything else.
+- D-078 Alabama county values come from the later precinct files; the Tier 1 total is the Secretary of State's earlier election-night export (the precinct files have no statewide row). Same publisher, different count, so small differences are expected and stay inside the §6 tolerance.
+- D-079 Phase 16 races are all `unofficial`, including those the state marks official: certification needs a recorded Tier 2 check (Phase 19).
 
 ## Process
 - D-080 Texas slice first, then features, then geographic breadth. Proves the path before scaling.

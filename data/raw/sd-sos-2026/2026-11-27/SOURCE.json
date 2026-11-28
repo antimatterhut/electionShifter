@@ -1,0 +1,25 @@
+{
+  "source_id": "sd-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:08:25.977Z",
+  "method": "scripted",
+  "urls": [
+    "https://electionresults.sd.gov/ResultsExport.aspx",
+    "https://electionresults.sd.gov/resultsCSV.aspx?text=All&type=SWR&map=CTY"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "statewide-by-county.xlsx",
+      "sha256": "1b15b221d71558a69096be1cf88dfb08a34f9534a51f95169702252244aec99e",
+      "bytes": 38336
+    },
+    {
+      "path": "statewide-totals.csv",
+      "sha256": "e54c9e9e2669dbd33a509883d0b5da181c7e8063927f3ccdf4bbf7a3ac781f3f",
+      "bytes": 2661
+    }
+  ],
+  "notes": "South Dakota Secretary of State results site, 2026 general: statewide contests by county (spreadsheet export) and statewide totals (CSV export)."
+}

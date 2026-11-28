@@ -1,0 +1,25 @@
+{
+  "source_id": "vt-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:08:27.163Z",
+  "method": "scripted",
+  "urls": [
+    "https://static.electionresults.vermont.gov/elections/68d61e96-1d28-4210-8c1d-8e90512ae105.json",
+    "https://static.electionresults.vermont.gov/elections/68d61e96-1d28-4210-8c1d-8e90512ae105-s-20261117185828.json"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "election.json",
+      "sha256": "f4f6a07a93c0765c14083284c64cfabec6c618854e5f875728ae3f40aa37c035",
+      "bytes": 119967
+    },
+    {
+      "path": "statewide.json",
+      "sha256": "bb5c5ba6fe6b9e9e43fc21d6528ff929183ca63079fd2c2d867019857d42656a",
+      "bytes": 1329283
+    }
+  ],
+  "notes": "Vermont Secretary of State results site, 2026 general (marked official): statewide offices by town with the statewide row, and the election file that assigns each town to a county."
+}

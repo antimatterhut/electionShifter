@@ -1,0 +1,61 @@
+{
+  "source_id": "ca-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:08:21.327Z",
+  "method": "scripted",
+  "urls": [
+    "https://api.sos.ca.gov/returns/governor/county/all",
+    "https://api.sos.ca.gov/returns/lieutenant-governor/county/all",
+    "https://api.sos.ca.gov/returns/secretary-of-state/county/all",
+    "https://api.sos.ca.gov/returns/controller/county/all",
+    "https://api.sos.ca.gov/returns/treasurer/county/all",
+    "https://api.sos.ca.gov/returns/attorney-general/county/all",
+    "https://api.sos.ca.gov/returns/insurance-commissioner/county/all",
+    "https://api.sos.ca.gov/returns/superintendent-of-public-instruction/county/all"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "governor.json",
+      "sha256": "f6661036209c5fb9ab73d3ad96c7f13d1e651941a59a585522c575ea9073717c",
+      "bytes": 30042
+    },
+    {
+      "path": "lieutenant-governor.json",
+      "sha256": "0d47a7d11021120ecdda0d5baa8871643cb88517920b60958172d62f636cc352",
+      "bytes": 30395
+    },
+    {
+      "path": "secretary-of-state.json",
+      "sha256": "05fc542edaa4f3645d5b117c535cabd9f8c07ed7ecbf90475653a60343ff2a20",
+      "bytes": 31280
+    },
+    {
+      "path": "controller.json",
+      "sha256": "ccacd9bb05594dc5c4f09fa51bcae92e11e3d72e1c981fbd06741f2c63099a95",
+      "bytes": 30158
+    },
+    {
+      "path": "treasurer.json",
+      "sha256": "fa649893a02306606c0887bba104d4ad32eaf86eaf01f15f4bb2e0b9f6db7191",
+      "bytes": 30335
+    },
+    {
+      "path": "attorney-general.json",
+      "sha256": "bb4749e98ec889b008012b63d0b67a5ad368c67e538823cd066b0836d03ee43b",
+      "bytes": 30395
+    },
+    {
+      "path": "insurance-commissioner.json",
+      "sha256": "4a998c62f9d3b7986d02194f75364260c882318479c25dc0d40c523cf4b15fa2",
+      "bytes": 30331
+    },
+    {
+      "path": "superintendent-of-public-instruction.json",
+      "sha256": "2e49c281d195616dc55114d46cdb30d4df9a70a5a2d19bbfc7897791a9fa9fca",
+      "bytes": 31626
+    }
+  ],
+  "notes": "California Secretary of State results API, 2026 general: each statewide contest with every county and the statewide row. Semi-official; counting was still open when retrieved."
+}

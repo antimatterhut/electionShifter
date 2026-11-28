@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "f26d5135923b8fd1374b214f620fb0e5fe9d1581d6c596c5630e4b30b543570a",
+  "build_hash": "4a4a82550807ffb77e8de717e66584ca9c6f608ecdd73da0a9c09ba24700a13c",
   "races": [
     {
       "race_id": "2024-AK-president-gen",
@@ -3722,6 +3722,422 @@
       }
     },
     {
+      "race_id": "2026-AL-agriculture-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "agriculture-commissioner",
+      "office_label": "Agriculture Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-agriculture-commissioner-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.227
+      }
+    },
+    {
+      "race_id": "2026-AL-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-attorney-general-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.2266
+      }
+    },
+    {
+      "race_id": "2026-AL-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-auditor-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.1942
+      }
+    },
+    {
+      "race_id": "2026-AL-court-of-civil-appeals-place-4-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "court-of-civil-appeals",
+      "office_label": "Court of Civil Appeals, Place 4",
+      "seat": "Place 4",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-court-of-civil-appeals-place-4-gen.json",
+      "unit_count": 67,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.1098
+      }
+    },
+    {
+      "race_id": "2026-AL-court-of-civil-appeals-place-5-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "court-of-civil-appeals",
+      "office_label": "Court of Civil Appeals, Place 5",
+      "seat": "Place 5",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-court-of-civil-appeals-place-5-gen.json",
+      "unit_count": 67,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.1064
+      }
+    },
+    {
+      "race_id": "2026-AL-court-of-criminal-appeals-place-4-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "court-of-criminal-appeals",
+      "office_label": "Court of Criminal Appeals, Place 4",
+      "seat": "Place 4",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-court-of-criminal-appeals-place-4-gen.json",
+      "unit_count": 67,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.0891
+      }
+    },
+    {
+      "race_id": "2026-AL-court-of-criminal-appeals-place-5-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "court-of-criminal-appeals",
+      "office_label": "Court of Criminal Appeals, Place 5",
+      "seat": "Place 5",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-court-of-criminal-appeals-place-5-gen.json",
+      "unit_count": 67,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.0799
+      }
+    },
+    {
+      "race_id": "2026-AL-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-governor-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.0763
+      }
+    },
+    {
+      "race_id": "2026-AL-lt-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "lt-governor",
+      "office_label": "Lieutenant Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-lt-governor-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.0795
+      }
+    },
+    {
+      "race_id": "2026-AL-public-service-commission-place-1-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "public-service-commission",
+      "office_label": "Public Service Commission, Place 1",
+      "seat": "Place 1",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-public-service-commission-place-1-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.1672
+      }
+    },
+    {
+      "race_id": "2026-AL-public-service-commission-place-2-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "public-service-commission",
+      "office_label": "Public Service Commission, Place 2",
+      "seat": "Place 2",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-public-service-commission-place-2-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.0824
+      }
+    },
+    {
+      "race_id": "2026-AL-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-secretary-of-state-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.0828
+      }
+    },
+    {
+      "race_id": "2026-AL-supreme-court-place-7-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Place 7",
+      "seat": "Place 7",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-supreme-court-place-7-gen.json",
+      "unit_count": 67,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.0711
+      }
+    },
+    {
+      "race_id": "2026-AL-supreme-court-place-8-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "supreme-court",
+      "office_label": "Supreme Court, Place 8",
+      "seat": "Place 8",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-supreme-court-place-8-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.1623
+      }
+    },
+    {
+      "race_id": "2026-AL-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-treasurer-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.3636
+      }
+    },
+    {
+      "race_id": "2026-AL-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "AL",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "al-sos-2026"
+      ],
+      "source_label": "Alabama Secretary of State precinct results summed to counties",
+      "file": "races/2026/AL/2026-AL-us-senate-gen.json",
+      "unit_count": 67,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "County values come from the later precinct files. The statewide check total is the Secretary of State's election-night count (Nov. 4), so totals differ slightly; Jefferson County differs from that count by about 1%. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0.2443
+      }
+    },
+    {
       "race_id": "2026-AR-attorney-general-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -4112,6 +4528,214 @@
       }
     },
     {
+      "race_id": "2026-CA-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CA",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ca-sos-2026"
+      ],
+      "source_label": "California Secretary of State county results (semi-official)",
+      "file": "races/2026/CA/2026-CA-attorney-general-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Semi-official: counting was still open when retrieved. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CA-controller-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CA",
+      "office": "controller",
+      "office_label": "Controller",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ca-sos-2026"
+      ],
+      "source_label": "California Secretary of State county results (semi-official)",
+      "file": "races/2026/CA/2026-CA-controller-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Semi-official: counting was still open when retrieved. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CA-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CA",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ca-sos-2026"
+      ],
+      "source_label": "California Secretary of State county results (semi-official)",
+      "file": "races/2026/CA/2026-CA-governor-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Semi-official: counting was still open when retrieved. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CA-insurance-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CA",
+      "office": "insurance-commissioner",
+      "office_label": "Insurance Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ca-sos-2026"
+      ],
+      "source_label": "California Secretary of State county results (semi-official)",
+      "file": "races/2026/CA/2026-CA-insurance-commissioner-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": false,
+      "method_note": "Semi-official: counting was still open when retrieved. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CA-lt-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CA",
+      "office": "lt-governor",
+      "office_label": "Lieutenant Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ca-sos-2026"
+      ],
+      "source_label": "California Secretary of State county results (semi-official)",
+      "file": "races/2026/CA/2026-CA-lt-governor-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Semi-official: counting was still open when retrieved. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CA-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CA",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ca-sos-2026"
+      ],
+      "source_label": "California Secretary of State county results (semi-official)",
+      "file": "races/2026/CA/2026-CA-secretary-of-state-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Semi-official: counting was still open when retrieved. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CA-superintendent-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CA",
+      "office": "superintendent",
+      "office_label": "Superintendent of Public Instruction",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ca-sos-2026"
+      ],
+      "source_label": "California Secretary of State county results (semi-official)",
+      "file": "races/2026/CA/2026-CA-superintendent-gen.json",
+      "unit_count": 58,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": "Semi-official: counting was still open when retrieved. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-CA-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "CA",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ca-sos-2026"
+      ],
+      "source_label": "California Secretary of State county results (semi-official)",
+      "file": "races/2026/CA/2026-CA-treasurer-gen.json",
+      "unit_count": 58,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Semi-official: counting was still open when retrieved. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-CO-attorney-general-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -4365,6 +4989,110 @@
       "has_dem": true,
       "has_rep": true,
       "method_note": "Reported by town; each town is added to its planning region. A candidate on more than one party line (for example Democratic and Working Families) is one candidate with the lines added together.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DE-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DE",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-10",
+      "source_ids": [
+        "de-doe-2026"
+      ],
+      "source_label": "Delaware Department of Elections results by county (marked official by the Department)",
+      "file": "races/2026/DE/2026-DE-attorney-general-gen.json",
+      "unit_count": 3,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DE-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DE",
+      "office": "auditor",
+      "office_label": "Auditor of Accounts",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-10",
+      "source_ids": [
+        "de-doe-2026"
+      ],
+      "source_label": "Delaware Department of Elections results by county (marked official by the Department)",
+      "file": "races/2026/DE/2026-DE-auditor-gen.json",
+      "unit_count": 3,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DE-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DE",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-10",
+      "source_ids": [
+        "de-doe-2026"
+      ],
+      "source_label": "Delaware Department of Elections results by county (marked official by the Department)",
+      "file": "races/2026/DE/2026-DE-treasurer-gen.json",
+      "unit_count": 3,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DE-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DE",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-10",
+      "source_ids": [
+        "de-doe-2026"
+      ],
+      "source_label": "Delaware Department of Elections results by county (marked official by the Department)",
+      "file": "races/2026/DE/2026-DE-us-senate-gen.json",
+      "unit_count": 3,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -5776,6 +6504,370 @@
       }
     },
     {
+      "race_id": "2026-NE-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NE",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ne-sos-2026"
+      ],
+      "source_label": "Nebraska Secretary of State results by county",
+      "file": "races/2026/NE/2026-NE-attorney-general-gen.json",
+      "unit_count": 93,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NE-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NE",
+      "office": "auditor",
+      "office_label": "Auditor of Public Accounts",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ne-sos-2026"
+      ],
+      "source_label": "Nebraska Secretary of State results by county",
+      "file": "races/2026/NE/2026-NE-auditor-gen.json",
+      "unit_count": 93,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NE-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NE",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ne-sos-2026"
+      ],
+      "source_label": "Nebraska Secretary of State results by county",
+      "file": "races/2026/NE/2026-NE-governor-gen.json",
+      "unit_count": 93,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NE-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NE",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ne-sos-2026"
+      ],
+      "source_label": "Nebraska Secretary of State results by county",
+      "file": "races/2026/NE/2026-NE-secretary-of-state-gen.json",
+      "unit_count": 93,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NE-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NE",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ne-sos-2026"
+      ],
+      "source_label": "Nebraska Secretary of State results by county",
+      "file": "races/2026/NE/2026-NE-treasurer-gen.json",
+      "unit_count": 93,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NE-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NE",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ne-sos-2026"
+      ],
+      "source_label": "Nebraska Secretary of State results by county",
+      "file": "races/2026/NE/2026-NE-us-senate-gen.json",
+      "unit_count": 93,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NM-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NM",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nm-sos-2026"
+      ],
+      "source_label": "New Mexico Secretary of State results by county",
+      "file": "races/2026/NM/2026-NM-attorney-general-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NM-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NM",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nm-sos-2026"
+      ],
+      "source_label": "New Mexico Secretary of State results by county",
+      "file": "races/2026/NM/2026-NM-auditor-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NM-court-of-appeals-position-1-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NM",
+      "office": "court-of-appeals",
+      "office_label": "Court of Appeals, Position 1",
+      "seat": "Position 1",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nm-sos-2026"
+      ],
+      "source_label": "New Mexico Secretary of State results by county",
+      "file": "races/2026/NM/2026-NM-court-of-appeals-position-1-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": false,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NM-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NM",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nm-sos-2026"
+      ],
+      "source_label": "New Mexico Secretary of State results by county",
+      "file": "races/2026/NM/2026-NM-governor-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NM-land-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NM",
+      "office": "land-commissioner",
+      "office_label": "Commissioner of Public Lands",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nm-sos-2026"
+      ],
+      "source_label": "New Mexico Secretary of State results by county",
+      "file": "races/2026/NM/2026-NM-land-commissioner-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NM-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NM",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nm-sos-2026"
+      ],
+      "source_label": "New Mexico Secretary of State results by county",
+      "file": "races/2026/NM/2026-NM-secretary-of-state-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NM-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NM",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nm-sos-2026"
+      ],
+      "source_label": "New Mexico Secretary of State results by county",
+      "file": "races/2026/NM/2026-NM-treasurer-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NM-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NM",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nm-sos-2026"
+      ],
+      "source_label": "New Mexico Secretary of State results by county",
+      "file": "races/2026/NM/2026-NM-us-senate-gen.json",
+      "unit_count": 33,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-OH-attorney-general-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -6374,6 +7466,214 @@
       }
     },
     {
+      "race_id": "2026-SD-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SD",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "sd-sos-2026"
+      ],
+      "source_label": "South Dakota Secretary of State results by county",
+      "file": "races/2026/SD/2026-SD-attorney-general-gen.json",
+      "unit_count": 66,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SD-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SD",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "sd-sos-2026"
+      ],
+      "source_label": "South Dakota Secretary of State results by county",
+      "file": "races/2026/SD/2026-SD-auditor-gen.json",
+      "unit_count": 66,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SD-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SD",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "sd-sos-2026"
+      ],
+      "source_label": "South Dakota Secretary of State results by county",
+      "file": "races/2026/SD/2026-SD-governor-gen.json",
+      "unit_count": 66,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SD-land-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SD",
+      "office": "land-commissioner",
+      "office_label": "Commissioner of School and Public Lands",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "sd-sos-2026"
+      ],
+      "source_label": "South Dakota Secretary of State results by county",
+      "file": "races/2026/SD/2026-SD-land-commissioner-gen.json",
+      "unit_count": 66,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SD-public-service-commission-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SD",
+      "office": "public-service-commission",
+      "office_label": "Public Utilities Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "sd-sos-2026"
+      ],
+      "source_label": "South Dakota Secretary of State results by county",
+      "file": "races/2026/SD/2026-SD-public-service-commission-gen.json",
+      "unit_count": 66,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SD-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SD",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "sd-sos-2026"
+      ],
+      "source_label": "South Dakota Secretary of State results by county",
+      "file": "races/2026/SD/2026-SD-secretary-of-state-gen.json",
+      "unit_count": 66,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SD-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SD",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "sd-sos-2026"
+      ],
+      "source_label": "South Dakota Secretary of State results by county",
+      "file": "races/2026/SD/2026-SD-treasurer-gen.json",
+      "unit_count": 66,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-SD-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "SD",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "sd-sos-2026"
+      ],
+      "source_label": "South Dakota Secretary of State results by county",
+      "file": "races/2026/SD/2026-SD-us-senate-gen.json",
+      "unit_count": 66,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-TX-agriculture-commissioner-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -6861,6 +8161,162 @@
       "has_dem": true,
       "has_rep": true,
       "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-VT-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "VT",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-17",
+      "source_ids": [
+        "vt-sos-2026"
+      ],
+      "source_label": "Vermont Secretary of State town results summed to counties (marked official by the state)",
+      "file": "races/2026/VT/2026-VT-attorney-general-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Where a candidate lists two parties, the first recognized party is used. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-VT-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "VT",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-17",
+      "source_ids": [
+        "vt-sos-2026"
+      ],
+      "source_label": "Vermont Secretary of State town results summed to counties (marked official by the state)",
+      "file": "races/2026/VT/2026-VT-auditor-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Where a candidate lists two parties, the first recognized party is used. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-VT-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "VT",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-17",
+      "source_ids": [
+        "vt-sos-2026"
+      ],
+      "source_label": "Vermont Secretary of State town results summed to counties (marked official by the state)",
+      "file": "races/2026/VT/2026-VT-governor-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Where a candidate lists two parties, the first recognized party is used. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-VT-lt-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "VT",
+      "office": "lt-governor",
+      "office_label": "Lieutenant Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-17",
+      "source_ids": [
+        "vt-sos-2026"
+      ],
+      "source_label": "Vermont Secretary of State town results summed to counties (marked official by the state)",
+      "file": "races/2026/VT/2026-VT-lt-governor-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Where a candidate lists two parties, the first recognized party is used. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-VT-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "VT",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-17",
+      "source_ids": [
+        "vt-sos-2026"
+      ],
+      "source_label": "Vermont Secretary of State town results summed to counties (marked official by the state)",
+      "file": "races/2026/VT/2026-VT-secretary-of-state-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Where a candidate lists two parties, the first recognized party is used. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-VT-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "VT",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-17",
+      "source_ids": [
+        "vt-sos-2026"
+      ],
+      "source_label": "Vermont Secretary of State town results summed to counties (marked official by the state)",
+      "file": "races/2026/VT/2026-VT-treasurer-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Where a candidate lists two parties, the first recognized party is used. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -8129,9 +9585,114 @@
     {
       "year": 2026,
       "state_po": "AL",
-      "office": "all",
-      "state": "statewide_only",
-      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+      "office": "agriculture-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "court-of-civil-appeals-place-4",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "court-of-civil-appeals-place-5",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "court-of-criminal-appeals-place-4",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "court-of-criminal-appeals-place-5",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "lt-governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "public-service-commission-place-1",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "public-service-commission-place-2",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "supreme-court-place-7",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "supreme-court-place-8",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "AL",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -8241,9 +9802,58 @@
     {
       "year": 2026,
       "state_po": "CA",
-      "office": "all",
-      "state": "statewide_only",
-      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CA",
+      "office": "controller",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CA",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CA",
+      "office": "insurance-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CA",
+      "office": "lt-governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CA",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CA",
+      "office": "superintendent",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "CA",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -8325,9 +9935,30 @@
     {
       "year": 2026,
       "state_po": "DE",
-      "office": "all",
-      "state": "statewide_only",
-      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "DE",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "DE",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "DE",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -8585,8 +10216,8 @@
       "year": 2026,
       "state_po": "KS",
       "office": "all",
-      "state": "partial",
-      "note": "Feed has results for two counties only (Harvey and Miami). Planned for Phase 16."
+      "state": "pending",
+      "note": "Pending: on 2026-11-27 the Secretary of State's results page had no 2026 general county file (primary files only), and its live results site (ent.sos.ks.gov) refuses automated requests (HTTP 403), which was not worked around. The community feed has two counties only. Needs the official county file."
     },
     {
       "year": 2026,
@@ -8641,8 +10272,8 @@
       "year": 2026,
       "state_po": "MI",
       "office": "all",
-      "state": "partial",
-      "note": "Feed has results for two counties only. Planned for Phase 16."
+      "state": "pending",
+      "note": "Pending: on 2026-11-27 the Secretary of State's results site (mvic.sos.state.mi.us) and michigan.gov refused automated requests (HTTP 403), which was not worked around. The community feed has two counties only. Needs an official county file downloaded by hand."
     },
     {
       "year": 2026,
@@ -8794,9 +10425,44 @@
     {
       "year": 2026,
       "state_po": "NE",
-      "office": "all",
-      "state": "statewide_only",
-      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NE",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NE",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NE",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NE",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NE",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -8809,15 +10475,64 @@
       "year": 2026,
       "state_po": "NJ",
       "office": "all",
-      "state": "partial",
-      "note": "Feed has results for four counties only. Planned for Phase 16."
+      "state": "pending",
+      "note": "Pending: on 2026-11-27 the Division of Elections had not published 2026 general county results (the result links on its 2026 page are commented out and the files return 404; its periodic reports count ballots, not candidate votes). The community feed has four counties only. Revisit when the state posts its official results."
     },
     {
       "year": 2026,
       "state_po": "NM",
-      "office": "all",
-      "state": "statewide_only",
-      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NM",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NM",
+      "office": "court-of-appeals-position-1",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NM",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NM",
+      "office": "land-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NM",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NM",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NM",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -9011,9 +10726,58 @@
     {
       "year": 2026,
       "state_po": "SD",
-      "office": "all",
-      "state": "statewide_only",
-      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SD",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SD",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SD",
+      "office": "land-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SD",
+      "office": "public-service-commission",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SD",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SD",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "SD",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -9165,9 +10929,44 @@
     {
       "year": 2026,
       "state_po": "VT",
-      "office": "all",
-      "state": "statewide_only",
-      "note": "Feed has statewide totals only (no county rows). Planned for Phase 16."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "VT",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "VT",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "VT",
+      "office": "lt-governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "VT",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "VT",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -9208,8 +11007,8 @@
       "year": 2026,
       "state_po": "WI",
       "office": "all",
-      "state": "partial",
-      "note": "Feed has results for two counties only. Planned for Phase 16."
+      "state": "pending",
+      "note": "Pending: on 2026-11-27 the Wisconsin Elections Commission site (elections.wi.gov) refused automated requests (HTTP 403), which was not worked around. The community feed has two counties only. Needs the Commission's county file downloaded by hand."
     },
     {
       "year": 2026,

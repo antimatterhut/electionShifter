@@ -1,0 +1,37 @@
+{
+  "source_id": "nm-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:08:24.959Z",
+  "method": "scripted",
+  "urls": [
+    "https://electionresults.sos.nm.gov/resultsSW.aspx?type=SW&map=CTY",
+    "https://electionresults.sos.nm.gov/resultsSW.aspx?type=FED&map=CTY",
+    "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
+    "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=FED&map=CTY"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "statewide-by-county.xlsx",
+      "sha256": "ea6e63a3c517753c0b49bbf32bfe496b34ffb5e365ab07fe2cb43605dad4723e",
+      "bytes": 143489
+    },
+    {
+      "path": "federal-by-county.xlsx",
+      "sha256": "41921799e8ca913c30a30a4ecb4537d2af218cede0e2789db6bb3950f52eae9a",
+      "bytes": 33334
+    },
+    {
+      "path": "statewide-totals.csv",
+      "sha256": "639da1547b09d6e470677816644b0e902a2099eeb8b00c6c8460117c9eecc9eb",
+      "bytes": 11415
+    },
+    {
+      "path": "federal-totals.csv",
+      "sha256": "eb8ebff5820587e3c8a0c08d822a33e3bc0918d4a79a4f785660d9b12f36d214",
+      "bytes": 1272
+    }
+  ],
+  "notes": "New Mexico Secretary of State results site, 2026 general: statewide and federal contests by county (spreadsheet exports) and totals (CSV export)."
+}

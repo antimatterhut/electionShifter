@@ -1,0 +1,25 @@
+{
+  "source_id": "ne-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:08:22.345Z",
+  "method": "scripted",
+  "urls": [
+    "https://electionresults.nebraska.gov/resultsSW.aspx?type=SW&map=CTY",
+    "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=SW&map=CTY"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "statewide-by-county.xlsx",
+      "sha256": "c158624beeca0becd3d5a6152ae91d16120275a0c3ec200b9118f170f7e815dc",
+      "bytes": 30790
+    },
+    {
+      "path": "statewide-totals.csv",
+      "sha256": "c32bd5760829aec94d1ef9dd34876cd3fee160dbe72413b33e2c630125720820",
+      "bytes": 2945
+    }
+  ],
+  "notes": "Nebraska Secretary of State results site, 2026 general: statewide contests by county (spreadsheet export) and statewide totals (CSV export)."
+}

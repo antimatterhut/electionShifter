@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-27 by Phase 15 session
+Last updated: 2026-11-27 by Phase 16 session
 
 ## Phase checklist
 Legend: [ ] todo, [~] in progress, [x] done
@@ -20,16 +20,30 @@ Legend: [ ] todo, [~] in progress, [x] done
 - [x] 13. 2024 Governor and other statewide offices
 - [x] 14. Connecticut and New England rollups
 - [x] 15. Alaska
-- [ ] 16. 2026 gap states, group 1
+- [x] 16. 2026 gap states, group 1
 - [ ] 17. 2026 gap states, group 2
 - [ ] 18. National view
 - [ ] 19. Refresh and certification workflow
 - [ ] 20. v1 audit
 
 ## Next steps
-Start Phase 16 (2026 gap states, group 1) in a new session using KICKOFF_PROMPTS.md. Open decisions for the owner or architect are under "Blocked / needs architect" (Phase 15 added four; Phase 13 left 13 statewide-office races not emitted; Phase 12 left 5 after Phase 14).
+Start Phase 17 (2026 gap states, group 2) in a new session using KICKOFF_PROMPTS.md. Phase 16 left Kansas, Michigan, New Jersey and Wisconsin `pending` (see "Waiting on the owner"). Open decisions are under "Blocked / needs architect".
 
 ## Last session summary
+- Phase 16 done for all 11 states. **Ok with validation: AL (16 races), CA (8), DE (4), NE (6), NM (8), SD (8), VT (6). Pending with a written reason: KS, MI, NJ, WI.** Manifest now has 325 races = 269 + 56. No new race comes from the community feed or media; every file in the new raw snapshots came from a .gov address (tested).
+- All 56 new races are **unofficial** (Tier 2 `pending`), including DE and VT, which the state marks official (certification is Phase 19). Tier 1 passes for all: difference 0 everywhere except Alabama (below). No tolerance was changed.
+- Sources and as-of dates: AL Secretary of State precinct .xls files (Nov. 16), with the election-night export (Nov. 4) as the check total; CA Secretary of State results API (Nov. 27, **semi-official, counting still open**); DE Department of Elections county JSON (Nov. 10); NE, NM and SD results-site spreadsheet plus totals CSV (retrieved Nov. 27; the spreadsheets call themselves unofficial); VT town results and town list (Nov. 17). Raw snapshots (all dated 2026-11-27): `al-sos-2026`, `ca-sos-2026`, `de-doe-2026`, `ne-sos-2026`, `nm-sos-2026`, `sd-sos-2026`, `vt-sos-2026`.
+- **The Alabama check compares two different counts.** The precinct files have no statewide row, so Tier 1 uses the earlier election-night export. Largest difference 0.36% (a write-in line, a few votes); D and R lines are under 0.1%. **Jefferson County differs much more:** Governor votes are 2,926 (about 1.2%) lower in the precinct file than in the export. The file's ballots cast there (245,586) equal the state's "Official Total Ballots Cast" PDF, and the export lists more Governor votes than that, so the precinct file looks right. That PDF was read once, not stored, not tested: 66 of 67 counties match it exactly; Tallapoosa is 14,778 in the file and 14,478 in the PDF (the file's own Governor column adds to 14,778, so I infer a typo in the PDF). In 3 precinct columns the source's Governor votes, over and under votes do not add to ballots cast (pinned in a test); absentee and provisional columns are also inconsistent in places.
+- Pending reasons (full text in `data/overrides/coverage_notes.csv`): **KS** no 2026 general file on the Secretary of State's results page (primary files only), and ent.sos.ks.gov returns 403 with a browser challenge; **MI** mvic.sos.state.mi.us and michigan.gov return 403; **NJ** official results not published (links commented out, files 404; periodic reports count ballots only); **WI** elections.wi.gov returns 403. I did not work around any refusal. I did not collect from county sites (NJ lists one per county, some on Clarity).
+- Scope (same convention as Phase 11): statewide candidate contests only, including AL appellate courts and Public Service Commission and the NM Court of Appeals seat, uncontested ones too. Excluded: ballot measures, retention questions, U.S. House (including the at-large DE and SD seats), legislature and district boards.
+- Write-ins: only the AL and VT files list them. CA, DE, NE, NM and SD totals count the listed candidates only (each race's method note says so).
+- Code: `pipeline/fetch/states-2026.ts` (CLI `fetch-state`), adapters `al-sos`, `ca-sos`, `de-doe`, `results-export` (NE, NM, SD), `vt-sos`, shared `state-common`; own readers `pipeline/lib/xls.ts` and `xlsx.ts` instead of a new dependency (DECISIONS D-076 to D-079). 12 South Dakota "(Vote Center)" alias rows. `coverage.ts` wording updated. No schema change.
+- UI: one fix, failing test first: the first letter after a quotation mark or parenthesis in a name is now capitalized (it showed "dr. Mike"). It applies to older all-caps names too.
+- Tests: full `npm test` passes: 371 vitest and 58 Playwright. New: `tests/unit/state-sources.test.ts` (with generated .xls/.xlsx fixtures in `state-fixtures.ts`), `tests/data/states-gap.test.ts` (recounts every county cell from the raw files), `tests/e2e/states-gap.spec.ts`, one case in `format.test.ts`. The recount shares the .xls/.xlsx readers with the pipeline; the Alabama ballot-count match above is the outside check on the .xls reader. **Existing tests changed:** `no-names.test.ts` exempts the bare words GRAY (color) and YORK (New York), which are now candidate surnames (full names are still checked); `texas-races.test.ts` now reads each race file once, because one test hit the 5 s timeout in one full run (6.8 s; 0.8 s alone), assertions unchanged. Two other surname collisions were avoided by changing pipeline code, not the test.
+- Mocked or stubbed: nothing in the app or data. Unit tests use small generated files.
+- Not done / uncertain: (1) **Nebraska and South Dakota now open on an uncolored map**: the default pair is 2024 President vs 2026 Senate, and neither 2026 Senate race has a Democrat, so margin views say "Not comparable" (turnout and candidate views work). Existing rules, not changed; see Blocked. (2) Values can move at certification, California especially. (3) All-caps joint tickets show "And" capitalized (NM). (4) Looked at by eye: local-build screenshots of AL, DE, NM, SD and VT pages; not mobile, not PNG export for these states. (5) `fetch-state` posts back to the results sites' export links; a site redesign would break it (it fails if it gets no spreadsheet).
+
+### Previous session (Phase 15)
 - Phase 15 done: Alaska by 40 state House districts. Manifest now has 269 races = 266 + 3: `2024-AK-president-gen` (**certified**), `2026-AK-governor-gen` and `2026-AK-us-senate-gen` (**unofficial**). The 2026 pair render with a first-round note on the page and in the PNG.
 - **House plan check (the stop condition) passed.** (a) The Redistricting Board's page says it adopted the 2022 interim plan as the Final Proclamation on 2023-05-15, "for elections in 2024 and forward" (https://www.akredistrict.org/2023-may-final-proclamation/, map gallery); (b) the Division's 2026 General media packet heads its district list "Based on 'May Final 2023 Proclamation Plan' May 15, 2023" (https://www.elections.alaska.gov/doc/mp/2026/MediaPacket-2026-General.%20V3.pdf, read, not stored); (c) the official 2024 and 2026 precinct files list the same 523 precincts, each voting only in the House District its label names (tested). I also compared Census 2024 and 2025 district files: 25 shapes differ in detail, total area per district by at most 0.03% (not stored, not tested).
 - **Two owner decisions (asked before building):** (1) source is the Alaska Division of Elections "results by precinct" CSV, not the pinned feed: the feed was never updated after the Nov. 18 tabulation (its last data commit is 56b4b49, Nov. 6: 102,962 votes for the Senate leader against 144,583 in the state's file of Nov. 23); (2) HD99 votes go to unit `02999`.
@@ -124,13 +138,17 @@ Start Phase 16 (2026 gap states, group 1) in a new session using KICKOFF_PROMPTS
 - Deploy result (Phase 8): Actions run for dcd078c concluded success (full npm test incl. Playwright ran in CI); live URL returns 200.
 
 ## Waiting on the owner
-- (none open) Owner answered after Phase 12: MEDSL repo use with citation is approved (§9 item 6 resolved); `data/inbox/` stays as is; VA President may be emitted as unofficial.
+- Phase 16 pending states: to add **KS, MI or WI**, download the official 2026 general county file in a browser into `data/inbox/` (WI: the Elections Commission county-by-county report after certification; KS: the Secretary of State precinct or county files). **NJ**: revisit once the Division of Elections posts the official county files.
+- Nebraska and South Dakota 2026 Senate: should the leading non-Republican (an independent or petition candidate) count as the Democratic side (MASTER_PLAN §9 item 5)? `alignment.csv` is not implemented, so a yes needs code as well as a row.
+- Earlier items: none open. Owner answered after Phase 12: MEDSL repo use with citation is approved (§9 item 6 resolved); `data/inbox/` stays as is; VA President may be emitted as unofficial.
 
 ## Known issues
 - First deploy (6545b76) failed: github-pages environment only allowed a different branch. Fixed by owner in Settings → Environments.
 - Actions warnings: Node 20 action deprecation (checkout/setup-node/upload-pages-artifact run on Node 24 anyway); ubuntu-latest migrates to Ubuntu 26 from 2026-10-19. Not blocking.
 
 ## Blocked / needs architect
+- **Phase 16 (default view):** states whose 2026 Senate race has no D-R contest (NE, SD) open on an uncolored map. Either have `defaultPair` prefer a race with a D-R contest, or apply an owner-approved alignment.
+- **Phase 16 (validation):** Alabama's Tier 1 total is an earlier count from the same office (D-078). Confirm, or require the certified totals (Phase 19).
 - **Phase 15 (plan text to correct):** the blank `level=county` rows in the feed's Alaska file are HD99 votes, not copies of the statewide rows. Resolved with the owner (unit `02999`); MASTER_PLAN §Phase 15 still says to drop them.
 - **Phase 15 (schema note):** added `data/reference/ak_summary_totals.csv` (hand-typed same-source statewide totals for Tier 1), which is not in the §3.1 layout. Confirm, or replace it with a parsed source.
 - **Phase 15 → 19:** the Division posted 2026 results as Official on 2026-11-23, but both AK 2026 races are shown `unofficial`: certification needs a Tier 2 check from a separate publication. Decide whether the Division's own summary report can serve.

@@ -1,0 +1,19 @@
+{
+  "source_id": "de-doe-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:08:21.487Z",
+  "method": "scripted",
+  "urls": [
+    "https://elections.delaware.gov/results/enr/Election_ByCountyWithWilmington_ID_GE2026.json"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "Election_ByCountyWithWilmington_ID_GE2026.json",
+      "sha256": "0cb6da959b70aa857c9aafa46f3f96b3c8174126124d8480328cd16149a43c76",
+      "bytes": 45166
+    }
+  ],
+  "notes": "Delaware Department of Elections, 2026 general: results by county (marked \"OFFICIAL RESULTS\" by the Department), including its statewide column."
+}

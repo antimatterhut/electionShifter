@@ -22,6 +22,12 @@ import { medslSenateAdapter } from './sources/medsl-senate.ts';
 import { akDoeAdapter, akSummaryRows } from './sources/ak-doe.ts';
 import { CENSUS_SLDL_SOURCE_ID } from './fetch/alaska.ts';
 import { pushbuildAdapter } from './sources/pushbuild.ts';
+import { alAdapter } from './sources/al-sos.ts';
+import { caAdapter } from './sources/ca-sos.ts';
+import { deAdapter } from './sources/de-doe.ts';
+import { resultsExportAdapter } from './sources/results-export.ts';
+import type { ReadFile } from './sources/state-common.ts';
+import { vtAdapter } from './sources/vt-sos.ts';
 import { tlcAdapter } from './sources/tlc.ts';
 import { STATEWIDE_UNIT, type AdapterResult, type RaceFile, type RaceMapRow, type ReferenceRow } from './types.ts';
 import { assertComplete, tier1, tier2 } from './validate.ts';
@@ -86,6 +92,17 @@ export function writeReference(root: string): string {
   return out;
 }
 
+/** State election office sources (Phase 16). Each adapter reads one or more files of its snapshot. */
+const STATE_ADAPTERS: Record<string, (read: ReadFile, m: RaceMapRow, xw: ReturnType<typeof loadCrosswalk>) => AdapterResult> = {
+  'al-sos-2026': alAdapter,
+  'ca-sos-2026': caAdapter,
+  'de-doe-2026': deAdapter,
+  'ne-sos-2026': resultsExportAdapter,
+  'nm-sos-2026': resultsExportAdapter,
+  'sd-sos-2026': resultsExportAdapter,
+  'vt-sos-2026': vtAdapter,
+};
+
 const stable = (n: number) => Number(n.toFixed(4));
 
 /** Rebuild every generated file in memory. Keys are repo-relative paths with forward slashes. */
@@ -122,6 +139,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   const seenSnapshots = new Set<string>();
 
   const precinctText = { path: '', text: '' }; // races are sorted by id, so one state's precinct file is read once
+  const rawFiles = new Map<string, Buffer>(); // state office files are read once and shared by their races
   const checkedRaces: CheckedRace[] = [];
   const metas: Record<string, unknown>[] = [];
   const coverage: CoverageRow[] = [];
@@ -133,8 +151,20 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     }
     const isPrecinct = m.source_id === MEDSL_PRECINCT_SOURCE_ID;
     const textPath = join(dir, m.source_file);
-    let text: string;
-    if (isPrecinct) {
+    const stateAdapter = STATE_ADAPTERS[m.source_id];
+    const read: ReadFile = (name) => {
+      const path = join(dir, name);
+      let data = rawFiles.get(path);
+      if (data === undefined) {
+        data = readFileSync(path);
+        rawFiles.set(path, data);
+      }
+      return data;
+    };
+    let text = '';
+    if (stateAdapter !== undefined) {
+      // The adapter reads its own (binary or multiple) files.
+    } else if (isPrecinct) {
       if (precinctText.path !== textPath) {
         precinctText.path = textPath;
         precinctText.text = gunzipSync(readFileSync(textPath)).toString('utf8');
@@ -143,7 +173,8 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     } else if (m.source_file.endsWith('.gz')) text = gunzipSync(readFileSync(textPath)).toString('utf8');
     else text = readFileSync(textPath, 'utf8');
     let res: AdapterResult;
-    if (m.source_id.startsWith('pushbuild')) res = pushbuildAdapter(text, [m], xw);
+    if (stateAdapter !== undefined) res = stateAdapter(read, m, xw);
+    else if (m.source_id.startsWith('pushbuild')) res = pushbuildAdapter(text, [m], xw);
     else if (m.source_id.startsWith('tlc')) res = tlcAdapter(text, m, xw);
     else if (m.source_id === MEDSL_COUNTYPRES_SOURCE_ID) res = medslCountyAdapter(text, m, xw);
     else if (m.source_id === MEDSL_SOURCE_ID) res = medslSenateAdapter(text, m, xw);
