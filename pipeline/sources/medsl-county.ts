@@ -144,13 +144,23 @@ function addEmptyCell(cells: Map<string, Cell>, unit_id: string, candidate: stri
   if (!cells.has(key)) cells.set(key, { unit_id, candidate, party, lines: [] });
 }
 
+let parsed: { text: string; rows: Record<string, string>[] } | null = null;
+
+/** Parse the file once for all states (a build reads the same file for every state's race). */
+function parsedRows(tabText: string): Record<string, string>[] {
+  if (parsed === null || parsed.text !== tabText) {
+    parsed = { text: tabText, rows: parse(tabText, { columns: true, delimiter: '\t', skip_empty_lines: true, relax_quotes: true }) as Record<string, string>[] };
+  }
+  return parsed.rows;
+}
+
 /**
  * MEDSL county presidential returns (tab file, all years). Only the race's year and state are read.
  * The file's `OTHER` rows are a bucket of every other candidate in the county, so they go to other_votes
  * (as a write-in style party), not to a candidate. The file has no statewide row, so `statewide` is empty.
  */
 export function medslCountyAdapter(tabText: string, m: RaceMapRow, xw: Crosswalk): AdapterResult {
-  const src = parse(tabText, { columns: true, delimiter: '\t', skip_empty_lines: true, relax_quotes: true }) as Record<string, string>[];
+  const src = parsedRows(tabText);
   const cells = newCells();
   const countyTotals = new Map<string, Set<number>>();
   for (const r of src) {

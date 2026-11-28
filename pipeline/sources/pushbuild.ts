@@ -20,9 +20,19 @@ export function candidateName(statePo: string, candidate: string, party: string)
   return m !== null && m[2]!.trim().toUpperCase() === party.trim().toUpperCase() ? m[1]! : candidate;
 }
 
+let parsed: { text: string; rows: Record<string, string>[] } | null = null;
+
+/** Parse a state file once for all of its contests (a build reads the same file for every race of the state). */
+function parsedRows(csvText: string): Record<string, string>[] {
+  if (parsed === null || parsed.text !== csvText) {
+    parsed = { text: csvText, rows: parse(csvText, { columns: true, skip_empty_lines: true }) as Record<string, string>[] };
+  }
+  return parsed.rows;
+}
+
 /** Pushbuild feed rows for the contests listed in race_map. State rows become `statewide`. */
 export function pushbuildAdapter(csvText: string, map: RaceMapRow[], xw: Crosswalk): AdapterResult {
-  const src = parse(csvText, { columns: true, skip_empty_lines: true }) as Record<string, string>[];
+  const src = parsedRows(csvText);
   const byContest = new Map(map.map((m) => [m.source_contest, m]));
   const rows: Row[] = [];
   const statewide: Row[] = [];
