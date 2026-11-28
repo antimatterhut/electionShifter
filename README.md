@@ -168,6 +168,12 @@ Phase 17 (2026 results from state election offices: HI, KY, MA, MT, ND, NH, OR, 
 - Illinois, Maine, Mississippi, Nevada, New York and Tennessee are `pending`; the reason for each is in
   `data/overrides/coverage_notes.csv`. A site that refuses scripted requests is not worked around.
 
+Party alignment (owner-approved only): `data/overrides/alignment.csv` (`race_id, candidate_id, aligned, approved`) says
+which side a candidate counts on in margin views when that differs from the listed party: `D`, `R`, or `O` for neither
+side. `candidate_id` is the one in the race file. The build fails on an unknown race or candidate, adds a sentence to the
+race's method note, and leaves the source's party label as it is. Run `npm run data:build` after editing; the approved
+list is also pinned in `tests/data/alignment.test.ts`.
+
 Full refresh and certification workflow: Phase 19.
 
 ## Status

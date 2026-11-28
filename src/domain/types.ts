@@ -23,7 +23,8 @@ export interface Candidate {
   name: string;
   party: string;
   group: PartyGroup;
-  aligned: Side | null;
+  /** Owner-approved side for margin views, replacing `group` when set; `O` is neither side. */
+  aligned: Side | 'O' | null;
 }
 
 export interface RaceFile {

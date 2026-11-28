@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "26d62ed03e1da034539a60f012247d5741963655e81136cd4c8d5201500d6df1",
+  "build_hash": "5dd46e539ad64dfc6ee21d537e0d92054847b364c0c5e2c672bd8c2f2472054f",
   "races": [
     {
       "race_id": "2024-AK-president-gen",
@@ -1710,9 +1710,9 @@
       "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
       "file": "races/2024/NE/2024-NE-us-senate-gen.json",
       "unit_count": 93,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
-      "method_note": "Write-ins and scattering are shown as other votes.",
+      "method_note": "Site owner’s choice for margin views, not a party label from the source: DAN OSBORN (listed as BY PETITION) counts on the Democratic side. Write-ins and scattering are shown as other votes.",
       "validation": {
         "tier1": "na",
         "tier2": "pass",
@@ -3062,9 +3062,9 @@
       "source_label": "MEDSL 2024 U.S. Senate county returns (2024-elections-official)",
       "file": "races/2024/VT/2024-VT-us-senate-gen.json",
       "unit_count": 14,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
-      "method_note": "Write-ins and scattering are shown as other votes.",
+      "method_note": "Site owner’s choice for margin views, not a party label from the source: BERNIE SANDERS (listed as INDEPENDENT) counts on the Democratic side. Write-ins and scattering are shown as other votes.",
       "validation": {
         "tier1": "na",
         "tier2": "pass",
@@ -3349,7 +3349,7 @@
       "file": "races/2024/WA/2024-WA-us-senate-gen.json",
       "unit_count": 39,
       "has_dem": true,
-      "has_rep": false,
+      "has_rep": true,
       "method_note": "Write-ins and scattering are shown as other votes. MEDSL marks some of this state's results as unofficial, so it is not marked certified.",
       "validation": {
         "tier1": "na",
@@ -4206,7 +4206,7 @@
       "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/AR/2026-AR-governor-gen.json",
       "unit_count": 75,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -4284,7 +4284,7 @@
       "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/AR/2026-AR-secretary-of-state-gen.json",
       "unit_count": 75,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -4336,7 +4336,7 @@
       "source_label": "Arkansas Secretary of State (Tally ENR) election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/AR/2026-AR-us-senate-gen.json",
       "unit_count": 75,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -6078,9 +6078,9 @@
       "source_label": "Idaho Secretary of State election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/ID/2026-ID-us-senate-gen.json",
       "unit_count": 44,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
-      "method_note": null,
+      "method_note": "Site owner’s choice for margin views, not a party label from the source: Todd Achilles (listed as IND) counts on the Democratic side.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -6390,7 +6390,7 @@
       "source_label": "Maryland State Board of Elections election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/MD/2026-MD-attorney-general-gen.json",
       "unit_count": 24,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -6416,7 +6416,7 @@
       "source_label": "Maryland State Board of Elections election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/MD/2026-MD-comptroller-gen.json",
       "unit_count": 24,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -6442,7 +6442,7 @@
       "source_label": "Maryland State Board of Elections election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/MD/2026-MD-governor-gen.json",
       "unit_count": 24,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -6468,7 +6468,7 @@
       "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/MN/2026-MN-attorney-general-gen.json",
       "unit_count": 87,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -6494,7 +6494,7 @@
       "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/MN/2026-MN-auditor-gen.json",
       "unit_count": 87,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -6650,7 +6650,7 @@
       "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/MN/2026-MN-governor-gen.json",
       "unit_count": 87,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -6676,7 +6676,7 @@
       "source_label": "Minnesota Secretary of State election night feed via pushbuild/us-2026-election-results",
       "file": "races/2026/MN/2026-MN-secretary-of-state-gen.json",
       "unit_count": 87,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
       "method_note": null,
       "validation": {
@@ -6782,7 +6782,7 @@
       "unit_count": 56,
       "has_dem": true,
       "has_rep": true,
-      "method_note": "The state's file is marked unofficial, showed 727 of 728 precincts fully reported when retrieved, and reports no write-ins, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "method_note": "Site owner’s choice for margin views, not a party label from the source: SETH BODNAR (listed as IND) counts on the Democratic side; ALANI BANKHEAD (listed as DEM) counts on neither side. The state's file is marked unofficial, showed 727 of 728 precincts fully reported when retrieved, and reports no write-ins, so total votes count the listed candidates only. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -7300,9 +7300,9 @@
       "source_label": "Nebraska Secretary of State results by county",
       "file": "races/2026/NE/2026-NE-us-senate-gen.json",
       "unit_count": 93,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
-      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "method_note": "Site owner’s choice for margin views, not a party label from the source: Dan Osborn (listed as PET) counts on the Democratic side. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -8418,9 +8418,9 @@
       "source_label": "South Dakota Secretary of State results by county",
       "file": "races/2026/SD/2026-SD-us-senate-gen.json",
       "unit_count": 66,
-      "has_dem": false,
+      "has_dem": true,
       "has_rep": true,
-      "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "method_note": "Site owner’s choice for margin views, not a party label from the source: Brian L Bengs (listed as IND) counts on the Democratic side. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -11370,7 +11370,7 @@
       "state_po": "MO",
       "office": "auditor",
       "state": "partial",
-      "note": "Not emitted: Tier 1 2026-MO-auditor-gen FAILED: Scott Fitzpatrick: got 1047217, expected 1062203 (diff 14986, 1.4108%) Dustin Coffell: got 51651, expected 53671 (diff 2020, 3.7637%)"
+      "note": "Not emitted: Tier 1 2026-MO-auditor-gen FAILED: Quentin Wilson: got 887742, expected 967727 (diff 79985, 8.2652%) Scott Fitzpatrick: got 1047217, expected 1062203 (diff 14986, 1.4108%)"
     },
     {
       "year": 2026,

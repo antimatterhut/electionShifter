@@ -4,9 +4,13 @@ const PARTY_CODES: Record<string, { code: string; group: Group }> = {
   D: { code: 'DEM', group: 'D' },
   DEM: { code: 'DEM', group: 'D' },
   DEMOCRAT: { code: 'DEM', group: 'D' },
+  DEMOCRATIC: { code: 'DEM', group: 'D' },
+  // Minnesota's Democratic-Farmer-Labor Party: the state's Democratic affiliate, shown under its own name.
+  DFL: { code: 'DFL', group: 'D' },
   R: { code: 'REP', group: 'R' },
   REP: { code: 'REP', group: 'R' },
   REPUBLICAN: { code: 'REP', group: 'R' },
+  GOP: { code: 'REP', group: 'R' },
   L: { code: 'LIB', group: 'L' },
   LIB: { code: 'LIB', group: 'L' },
   LIBERTARIAN: { code: 'LIB', group: 'L' },

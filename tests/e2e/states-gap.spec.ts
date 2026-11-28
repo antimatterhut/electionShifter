@@ -39,10 +39,10 @@ for (const [st, name, units, office] of STATES) {
   });
 }
 
-test('Phase 16: a Senate race with no Democratic candidate is "not comparable" by margin but still shows turnout', async ({ page }) => {
-  await page.goto('./?v=1&state=NE&a=2024-NE-president-gen&b=2026-NE-us-senate-gen&metric=margin_swing');
+test('Phase 16: a race with no Democratic candidate is "not comparable" by margin but still shows turnout', async ({ page }) => {
+  await page.goto('./?v=1&state=NE&a=2024-NE-president-gen&b=2026-NE-auditor-gen&metric=margin_swing');
   await expect(page.locator('#not-comparable')).toBeVisible();
-  await page.goto('./?v=1&state=NE&a=2024-NE-president-gen&b=2026-NE-us-senate-gen&metric=turnout_change_pct');
+  await page.goto('./?v=1&state=NE&a=2024-NE-president-gen&b=2026-NE-auditor-gen&metric=turnout_change_pct');
   await expect(page.locator('#not-comparable')).toBeHidden();
   await expect(page.locator('#map path[data-fill="missing"]')).toHaveCount(0);
 });
@@ -55,3 +55,17 @@ test('Phase 16: a pending state still opens on its 2024 races and offers no 2026
   expect((await page.locator('#year-b option').allTextContents()).map((s) => s.trim())).toEqual(['2024']);
   expect(problems).toEqual([]);
 });
+
+// Owner-approved alignment (2026-11-27): the named independent counts on the Democratic side, and the page says so.
+for (const [st, units] of [['ID', 44], ['MT', 56], ['NE', 93], ['SD', 66]] as const) {
+  test(`alignment: ${st} 2026 U.S. Senate is comparable by margin and discloses the choice`, async ({ page }) => {
+    const problems = watch(page);
+    await page.goto(`./?v=1&state=${st}&a=2024-${st}-president-gen&b=2026-${st}-us-senate-gen&metric=margin_swing`);
+    await expect(page.locator('#map path[data-unit]')).toHaveCount(units);
+    await expect(page.locator('#map path[data-fill="missing"]')).toHaveCount(0);
+    await expect(page.locator('#not-comparable')).toBeHidden();
+    await expect(page.locator('#source')).toContainText('counts on the Democratic side');
+    await expect(page.locator('#source')).toContainText('not a party label from the source');
+    expect(problems).toEqual([]);
+  });
+}

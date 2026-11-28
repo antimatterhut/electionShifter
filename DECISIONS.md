@@ -75,6 +75,8 @@ Format: ID, decision, reason. Changes require a new entry; don't rewrite history
 - D-085 Hawaii precincts map to counties by explicit alias rows derived from the county contests on each precinct's ballot. Precinct 13-09, which has none, goes to Maui, as the state's Maui County report does; Kalawao stays blank, as in 2024.
 - D-086 DC's two statehood delegation seats are their own offices (`statehood-senator`, `statehood-representative`), never `us-senate`. The Delegate to the U.S. House is left out like other U.S. House races. DC counts are first choices.
 - D-087 Kentucky's pages give a party number, not a name; the adapter's number-to-party table is checked in a test against an official county recap stored with the snapshot.
+- D-088 Owner-approved (2026-11-27): `data/overrides/alignment.csv` sets the side a candidate counts on in margin views. Democratic side: the independents named there in the 2024 Nebraska and Vermont and the 2026 Idaho, Montana, Nebraska and South Dakota Senate races. In Montana the Democratic nominee counts on neither side (`aligned: "O"`, added to §3.7 with the owner's choice). The source's party and group are unchanged, validation ignores alignment, and each aligned race says so in its method note (on the page and in the PNG).
+- D-089 `DEMOCRATIC`, `DFL` and `GOP` are read as major parties (`DFL` keeps its own label). Before this, 11 candidates on the map and one in the partial Missouri auditor race were grouped as other (owner approved the fix, 2026-11-27).
 
 ## Process
 - D-080 Texas slice first, then features, then geographic breadth. Proves the path before scaling.

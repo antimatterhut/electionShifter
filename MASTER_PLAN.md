@@ -180,7 +180,7 @@ RaceMeta = {
 ```ts
 { schema_version:1, race_id:string,
   units:string[],                 // unit_ids, sorted ascending
-  candidates:{ candidate_id:string, name:string, party:string, group:"D"|"R"|"L"|"G"|"I"|"O", aligned:"D"|"R"|null }[],
+  candidates:{ candidate_id:string, name:string, party:string, group:"D"|"R"|"L"|"G"|"I"|"O", aligned:"D"|"R"|"O"|null }[],  // "O": neither side (owner-approved 2026-11-27)
   votes:(number|null)[][],        // votes[candidate][unit]; null = not reported
   other_votes:(number|null)[],    // write-ins and scatter, per unit
   total_votes:(number|null)[]     // sum of candidates + other_votes

@@ -14,7 +14,8 @@ export interface Candidate {
   name: string;
   party: string;
   group: Group;
-  aligned: 'D' | 'R' | null;
+  /** Owner-approved side for margin views (alignment.csv); `O` is neither side. */
+  aligned: 'D' | 'R' | 'O' | null;
 }
 
 export interface RaceFile {

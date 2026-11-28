@@ -30,6 +30,14 @@ Legend: [ ] todo, [~] in progress, [x] done
 Start Phase 18 (national view) in a new session using KICKOFF_PROMPTS.md. Ten states are still `pending` for 2026 from Phases 16 and 17 (KS, MI, NJ, WI, IL, ME, MS, NV, NY, TN; see "Waiting on the owner"); Phase 18 may show them as pending. Open decisions are under "Blocked / needs architect".
 
 ## Last session summary
+**Owner follow-up after Phase 17 (2026-11-27).** This replaces what the summary below says about New Hampshire, West Virginia, Montana's Senate margins and Nebraska and South Dakota being uncolored.
+- New Hampshire and West Virginia stay (owner: fine).
+- Alignment implemented (`data/overrides/alignment.csv`, `pipeline/alignment.ts`; D-088). Democratic side: 2024 NE and VT Senate (Osborn, Sanders); 2026 ID, MT, NE and SD Senate (Achilles, Bodnar, Osborn, Bengs). Montana's Democratic nominee counts on neither side (new `aligned: "O"`, §3.7 line updated). Montana's statewide margin is now 184,574 against 235,693 (Republican by 10.45 points). Party labels are unchanged; each of the six races carries a sentence saying this is the site owner's choice.
+- Bug fixed, failing test first (D-089): `DEMOCRATIC`, `DFL` and `GOP` were grouped as other, so 10 races in AR, MD, MN (2026) and WA (2024) had wrong or "Not comparable" margin views (11 candidates). The reason text for the partial MO auditor race changed for the same cause; it stays not emitted.
+- A check across the 17 changed race files showed votes, units and totals unchanged; only candidate group or alignment (and party code for the 11) differ.
+- Tests: full `npm test` passes: 430 vitest and 73 Playwright. New: `tests/unit/alignment.test.ts`, `tests/data/alignment.test.ts`, 4 browser tests. **One existing test changed because the decision changed its premise:** the "no Democratic candidate" browser test in `states-gap.spec.ts` used the Nebraska Senate race; it now uses the Nebraska auditor race, same assertions.
+- Not done / uncertain: the disclosure sits in the Sources text below the map and in the PNG footer, not beside the legend; viewed by eye for Montana only (local page and PNG). Not applied to any race outside the list (for example, other independents in down-ballot offices were not reviewed).
+
 - Phase 17 done for all 16 states. **Ok with validation: DC (6 races), HI (1), KY (1), MA (6), MT (2), ND (9), NH (2), OR (2), WV (1), WY (6). Pending with a written reason: IL, ME, MS, NV, NY, TN.** Manifest now has 361 races = 325 + 36. 2026 coverage: 38 states ok, 1 partial, 11 pending, 1 statewide_only. No new race comes from the community feed or media; a test lists the only hosts the new raw files may come from.
 - All 36 new races are **unofficial** (Tier 2 `pending`), including ND, WY and HI, whose files are marked official or final. Tier 1 passes for all with difference 0. No tolerance was changed.
 - **Tier 1 is weaker for some states:** the statewide row is in the same file or sheet as the county rows for MA, MT, NH, ND and WY. It is a separate file or page for DC, HI, KY, OR and WV. Extra checks against a second official document (tested): HI county rows equal the four county summary reports; NH county rows equal the town spreadsheets; MA Governor county sums equal the county pages' totals; KY party labels equal those in one county recap.
@@ -156,9 +164,7 @@ Start Phase 18 (national view) in a new session using KICKOFF_PROMPTS.md. Ten st
 
 ## Waiting on the owner
 - Phase 17 pending states: to add **ME, MS, NV, NY or TN**, download the official 2026 general county files (Maine: town tabulations) in a browser into `data/inbox/`. **IL**: revisit after the State Board certifies (next meeting 2026-12-04); it may then be fetchable by script.
-- Phase 17: confirm that New Hampshire and West Virginia may stay, given they refused `curl` but answered the pipeline's client (D-083).
 - Phase 16 pending states: to add **KS, MI or WI**, download the official 2026 general county file in a browser into `data/inbox/` (WI: the Elections Commission county-by-county report after certification; KS: the Secretary of State precinct or county files). **NJ**: revisit once the Division of Elections posts the official county files.
-- Nebraska and South Dakota 2026 Senate: should the leading non-Republican (an independent or petition candidate) count as the Democratic side (MASTER_PLAN §9 item 5)? `alignment.csv` is not implemented, so a yes needs code as well as a row.
 - Earlier items: none open. Owner answered after Phase 12: MEDSL repo use with citation is approved (§9 item 6 resolved); `data/inbox/` stays as is; VA President may be emitted as unofficial.
 
 ## Known issues
@@ -166,9 +172,7 @@ Start Phase 18 (national view) in a new session using KICKOFF_PROMPTS.md. Ten st
 - Actions warnings: Node 20 action deprecation (checkout/setup-node/upload-pages-artifact run on Node 24 anyway); ubuntu-latest migrates to Ubuntu 26 from 2026-10-19. Not blocking.
 
 ## Blocked / needs architect
-- **Phase 17 (independent candidates):** Montana's 2026 Senate race is led on the non-Republican side by an independent, so margin and swing views understate that side. Same open question as Nebraska and South Dakota (§9 item 5; `alignment.csv` is not implemented). Until decided, those views follow the existing D-minus-R rule with no on-page warning.
 - **Phase 17 (plan note):** the phase asks for reference totals and Tier 2 where possible; none were added, because certification and its Tier 2 check are Phase 19 (D-079).
-- **Phase 16 (default view):** states whose 2026 Senate race has no D-R contest (NE, SD) open on an uncolored map. Either have `defaultPair` prefer a race with a D-R contest, or apply an owner-approved alignment.
 - **Phase 16 (validation):** Alabama's Tier 1 total is an earlier count from the same office (D-078). Confirm, or require the certified totals (Phase 19).
 - **Phase 15 (plan text to correct):** the blank `level=county` rows in the feed's Alaska file are HD99 votes, not copies of the statewide rows. Resolved with the owner (unit `02999`); MASTER_PLAN §Phase 15 still says to drop them.
 - **Phase 15 (schema note):** added `data/reference/ak_summary_totals.csv` (hand-typed same-source statewide totals for Tier 1), which is not in the §3.1 layout. Confirm, or replace it with a parsed source.

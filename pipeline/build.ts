@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, wr
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { parse } from 'csv-parse/sync';
+import { alignmentNote, applyAlignment, type AlignmentRow } from './alignment.ts';
 import { crosscheckMarkdown, type CheckedRace } from './crosscheck.ts';
 import { coverageMarkdown, officeOfRace, sortCoverage, statewideOfficesMarkdown, type CoverageRace, type CoverageRow } from './coverage.ts';
 import { loadCrosswalk } from './crosswalk.ts';
@@ -137,6 +138,8 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
   const mapPath = join(root, 'data/overrides/race_map.csv');
   const map = readCsv<RaceMapRow>(mapPath);
   const refs = readCsv<ReferenceRow>(referencePath(root));
+  const alignPath = join(root, 'data/overrides/alignment.csv');
+  const alignment = readCsv<AlignmentRow>(alignPath);
   const gapsPath = join(root, 'data/overrides/unit_gaps.csv');
   const unitGaps = readCsv<{ source_id: string; state_po: string; unit_id: string; reason: string }>(gapsPath);
   for (const g of unitGaps) if (!xw.unitIds.has(g.unit_id)) throw new Error(`unit_gaps.csv: unknown unit ${g.unit_id}`);
@@ -151,6 +154,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     `aliases.csv:${sha256(readFileSync(join(root, 'data/crosswalk/aliases.csv')))}`,
     `coverage_notes.csv:${sha256(readFileSync(join(root, 'data/overrides/coverage_notes.csv')))}`,
     `unit_gaps.csv:${sha256(readFileSync(gapsPath))}`,
+    `alignment.csv:${sha256(readFileSync(alignPath))}`,
     `excluded_rows.csv:${sha256(readFileSync(join(root, 'data/overrides/excluded_rows.csv')))}`,
     `census:${sha256(readFileSync(join(snapshotFor(root, 'census-cb'), 'SOURCE.json')))}`,
     `census-ct:${sha256(readFileSync(join(snapshotFor(root, CENSUS_CT_SOURCE_ID), 'SOURCE.json')))}`,
@@ -280,7 +284,11 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     record(true);
 
     const file = `races/${m.year}/${m.state_po}/${m.race_id}.json`;
-    out.set(`${V1}/${file}`, JSON.stringify(race) + '\n');
+    // Validation above reads the source's own parties; alignment only says which side a candidate counts on in the app.
+    const shown = applyAlignment(race, alignment);
+    const side = (s: 'D' | 'R') => shown.candidates.some((c) => (c.aligned ?? c.group) === s);
+    const note = [alignmentNote(race, alignment), m.method_note].filter(Boolean).join(' ');
+    out.set(`${V1}/${file}`, JSON.stringify(shown) + '\n');
     metas.push({
       race_id: m.race_id,
       year: Number(m.year),
@@ -296,9 +304,9 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
       source_label: m.source_label,
       file,
       unit_count: units.length,
-      has_dem: race.candidates.some((c) => c.group === 'D'),
-      has_rep: race.candidates.some((c) => c.group === 'R'),
-      method_note: m.method_note === '' ? null : m.method_note,
+      has_dem: side('D'),
+      has_rep: side('R'),
+      method_note: note === '' ? null : note,
       validation: { tier1: t1, tier2: t2, max_diff_pct: stable(maxDiff) },
     });
     coverage.push({
@@ -309,6 +317,8 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
       note: '',
     });
   }
+  const emitted = new Set(metas.map((x) => x.race_id));
+  for (const a of alignment) if (!emitted.has(a.race_id)) throw new Error(`alignment.csv: ${a.race_id} is not a race on the map`);
   const manifest = {
     schema_version: 1,
     geo_version: GEO_VERSION,
