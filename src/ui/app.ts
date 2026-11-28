@@ -412,10 +412,10 @@ async function render(root: HTMLElement): Promise<void> {
       ...h2hNames(),
     };
     lastBlocked = blocked;
-    lastLegend = blocked === null ? legendModel(spec.metric, scale, spec.basis, labelA, labelB, legendCands, noun) : null;
+    lastLegend = blocked === null ? legendModel(spec.metric, scale, spec.basis, labelA, labelB, legendCands, noun, true) : null;
     $('#legend-wrap').replaceChildren(
       blocked === null
-        ? renderLegend(spec.metric, scale, spec.basis, labelA, labelB, legendCands, noun)
+        ? renderLegend(spec.metric, scale, spec.basis, labelA, labelB, legendCands, noun, true)
         : document.createElement('div'),
     );
 

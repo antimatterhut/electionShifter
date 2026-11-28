@@ -34,7 +34,7 @@ export interface LegendModel {
   notes: string[];
 }
 
-/** 1,000,000 as "1M" and 10,000 as "10k", for scales whose large numbers would overlap. */
+/** 1,000,000 as "1M" and 10,000 as "10k", for tick labels whose large numbers would overlap. */
 function shortCount(n: number): string {
   if (n >= 1_000_000) return `${fmtCount(n / 1_000_000)}M`;
   if (n >= 1_000) return `${fmtCount(n / 1_000)}k`;
@@ -117,8 +117,10 @@ export function renderLegend(
   let scaleHtml: string;
   if (m.gradient) {
     const css = m.gradient.stops.map((x) => `${x.color} ${(x.pos * 100).toFixed(1)}%`).join(', ');
+    // Ticks can be closer together than their labels are wide, so neighbors alternate between two rows, counting out from zero.
+    const zero = m.gradient.ticks.findIndex((t) => t.label === '0');
     const ticks = m.gradient.ticks
-      .map((t) => `<span class="tick" style="left:${(t.pos * 100).toFixed(2)}%">${t.label}</span>`)
+      .map((t, i) => `<span class="tick${(i - zero) % 2 ? ' low' : ''}" style="left:${(t.pos * 100).toFixed(2)}%">${t.label}</span>`)
       .join('');
     scaleHtml = `<div class="gradient" role="img" aria-label="Color scale from ${fmt0(spec)} votes in the negative direction to ${fmt0(spec)} in the positive direction, spaced logarithmically"><div class="bar" style="background:linear-gradient(to right, ${css})"></div><div class="ticks">${ticks}</div></div>
     <ul><li><span class="swatch hatch"></span><span>Missing</span></li></ul>`;

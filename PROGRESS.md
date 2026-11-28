@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-27 by Phase 20 session
+Last updated: 2026-11-27 by bug-fix session (legend labels)
 
 ## Phase checklist
 Legend: [ ] todo, [~] in progress, [x] done
@@ -25,6 +25,9 @@ Legend: [ ] todo, [~] in progress, [x] done
 - [x] 18. National view
 - [x] 19. Refresh and certification workflow
 - [x] 20. v1 audit (done; **two Definition of Done items are not met in full**, see below and `docs/V1_AUDIT.md`)
+
+## Bug fixes after v1
+- **Raw-vote legend labels overlapped (fixed 2026-11-27).** Large scales printed their numbers on top of each other, because the first and last labels were shifted into their neighbors and log-scale ticks sit closer than full numbers are wide. Labels are now all centered on their ticks, abbreviated (10k, 1M) in state views as already done nationally (the PNG export too), and staggered on two rows on the page. `tests/e2e/legend.spec.ts` checks 1280, 820, 390 and 360 px (6 of its 8 tests failed before the fix). Not checked below 360 px or outside Chromium.
 
 ## Next steps
 All planned phases are done. What stands between this and the full Definition of Done is two owner or architect
