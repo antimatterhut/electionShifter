@@ -1,0 +1,37 @@
+{
+  "source_id": "or-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:50.422Z",
+  "method": "scripted",
+  "urls": [
+    "https://results.oregonvotes.gov/ResultsExport.aspx",
+    "https://results.oregonvotes.gov/ResultsExport.aspx",
+    "https://results.oregonvotes.gov/ResultsExport.aspx",
+    "https://results.oregonvotes.gov/ResultsExport.aspx"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "statewide.xlsx",
+      "sha256": "30420a4a063a1df52bbbd3ee08b49c07d8c0b27b1689446fac8a3bc7428776f3",
+      "bytes": 17713
+    },
+    {
+      "path": "statewide.csv",
+      "sha256": "f297debe7debbefa808b9b5b4e36c6d0aa8696aef5a6928d7673b0fa83aa63a7",
+      "bytes": 4740
+    },
+    {
+      "path": "governor.xlsx",
+      "sha256": "a72543fc2d3420315375f9e32e97b696a014309506bab3c6619099d1aee64304",
+      "bytes": 9358
+    },
+    {
+      "path": "governor.csv",
+      "sha256": "027d75ace3f8609ee56f36eed77669d259fcffd15afda3fcc96c7b9b3e58d001",
+      "bytes": 837
+    }
+  ],
+  "notes": "Oregon Secretary of State results site, 2026 general (marked unofficial): the statewide and Governor contests by county (spreadsheet exports) and their totals with party (CSV exports)."
+}

@@ -70,6 +70,11 @@ Format: ID, decision, reason. Changes require a new entry; don't rewrite history
 - D-077 Small readers for `.xls` and `.xlsx` (`pipeline/lib/`) instead of a spreadsheet dependency. They read cell values only and throw on anything else.
 - D-078 Alabama county values come from the later precinct files; the Tier 1 total is the Secretary of State's earlier election-night export (the precinct files have no statewide row). Same publisher, different count, so small differences are expected and stay inside the §6 tolerance.
 - D-079 Phase 16 races are all `unofficial`, including those the state marks official: certification needs a recorded Tier 2 check (Phase 19).
+- D-083 Phase 17 follows D-076 and D-079. "Refuses" means an error status, a browser challenge or a cookie loop answering the pipeline's own client with its default headers; no header is changed and no challenge is answered. New Hampshire's spreadsheet server and West Virginia's reporting service refused a `curl` request and answered that client.
+- D-084 An official state results service counts as a state source wherever it is hosted: West Virginia's vendor-hosted reports (linked from sos.wv.gov) and the Massachusetts, DC and Kentucky sites. The allowed hosts are listed in `states-gap-group2.test.ts`.
+- D-085 Hawaii precincts map to counties by explicit alias rows derived from the county contests on each precinct's ballot. Precinct 13-09, which has none, goes to Maui, as the state's Maui County report does; Kalawao stays blank, as in 2024.
+- D-086 DC's two statehood delegation seats are their own offices (`statehood-senator`, `statehood-representative`), never `us-senate`. The Delegate to the U.S. House is left out like other U.S. House races. DC counts are first choices.
+- D-087 Kentucky's pages give a party number, not a name; the adapter's number-to-party table is checked in a test against an official county recap stored with the snapshot.
 
 ## Process
 - D-080 Texas slice first, then features, then geographic breadth. Proves the path before scaling.

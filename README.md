@@ -153,6 +153,21 @@ Phase 16 (2026 results from state election offices: AL, CA, DE, NE, NM, SD, VT):
   `data/overrides/coverage_notes.csv` and `docs/coverage-2026.md`. To add one, put the official county file in
   `data/inbox/` and write its adapter.
 
+Phase 17 (2026 results from state election offices: HI, KY, MA, MT, ND, NH, OR, WV, WY and the DC Board of Elections):
+- The same command stores their files: `npm run data:fetch:state -- YYYY-MM-DD <source_id>` with `dc-boe-2026`,
+  `hi-oe-2026`, `ky-sbe-2026`, `ma-sos-2026`, `mt-sos-2026`, `nd-sos-2026`, `nh-sos-2026`, `or-sos-2026`,
+  `wv-sos-2026` or `wy-sos-2026`. Give a source id: without one the command fetches all 17 state sources and stops at
+  the first snapshot that already exists. Addresses are in `pipeline/fetch/states-2026-group2.ts`; the West Virginia
+  election number there is the one linked from sos.wv.gov for this election.
+- After a new snapshot, update `as_of` (and the Montana precinct count in `method_note`) in `race_map.csv`, then run
+  `npm run data:build`. `tests/data/states-gap-group2.test.ts` pins totals and the Phase 17 pending reasons.
+- Adapters (`pipeline/sources/`): `county-grid.ts` is shared by `wy-sos.ts`, `nh-sos.ts` and `mt-or-export.ts`
+  (county-by-candidate spreadsheets); `ma-sos.ts` sums towns to counties; `hi-oe.ts` sums precincts to counties by the
+  `hi-oe-2026` rows in `aliases.csv` (a new precinct needs a new row); `ky-sbe.ts` reads the results site's HTML;
+  `nd-sos.ts` reads the results service's JSON; `wv-sos.ts` the XML and CSV reports; `dc-boe.ts` the precinct CSV.
+- Illinois, Maine, Mississippi, Nevada, New York and Tennessee are `pending`; the reason for each is in
+  `data/overrides/coverage_notes.csv`. A site that refuses scripted requests is not worked around.
+
 Full refresh and certification workflow: Phase 19.
 
 ## Status

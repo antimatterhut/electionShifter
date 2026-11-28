@@ -1,0 +1,31 @@
+{
+  "source_id": "nd-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:42.324Z",
+  "method": "scripted",
+  "urls": [
+    "https://api.resultsnd.sos.nd.gov/Election/GetElectionInfo?cId=north-dakota&electionID=348",
+    "https://api.resultsnd.sos.nd.gov/Contest/GetContestSearchList?cid=north-dakota&electionID=348",
+    "https://api.resultsnd.sos.nd.gov/Contest/GetContestResults?cId=north-dakota&electionID=348&contestType=SW"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "election.json",
+      "sha256": "17548e291766191732bd7f5226c1ebd23a5496f9a156353431886b2d065ca278",
+      "bytes": 159124
+    },
+    {
+      "path": "contests.json",
+      "sha256": "d564cb82f326f0075a5ef2cc2c118c79b2e80a42673ddb9d414f87c79c84b937",
+      "bytes": 375306
+    },
+    {
+      "path": "state.json",
+      "sha256": "aeb40acbbf6ed2eb9f6ca47c3664a1ac4b19251f05292873dbd6c243cd9e552a",
+      "bytes": 310442
+    }
+  ],
+  "notes": "North Dakota Secretary of State election results service (the data behind resultsnd.sos.nd.gov), 2026 general, marked official: election description, contest and candidate list, and the state contest results by county."
+}

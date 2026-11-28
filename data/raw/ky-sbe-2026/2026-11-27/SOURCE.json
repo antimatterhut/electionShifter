@@ -1,0 +1,31 @@
+{
+  "source_id": "ky-sbe-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:36.251Z",
+  "method": "scripted",
+  "urls": [
+    "https://vrsws.sos.ky.gov/liveresults/Statewide",
+    "https://vrsws.sos.ky.gov/liveresults/ViewContestByCounty",
+    "https://elect.ky.gov/results/2020-2029/2026ElectionReports/GeneralRecaps/Adair.pdf"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "statewide.html",
+      "sha256": "8bfb141aa2f61b48ff40135e0e55804894288a4505422ae41d7ac41faa0d0ec4",
+      "bytes": 14688826
+    },
+    {
+      "path": "county-1.html",
+      "sha256": "9c57c03de21346b5be9a711153e61395e58be7ff759ec6c1839a17ef63cb3189",
+      "bytes": 258777
+    },
+    {
+      "path": "recap-Adair.pdf",
+      "sha256": "efdc2c16f9cf6129d0182663e61830f484a1434d74696470afd0d4b3b078ca1f",
+      "bytes": 1120062
+    }
+  ],
+  "notes": "Kentucky State Board of Elections results site, 2026 general (marked unofficial): the statewide page and the county breakdown of the U.S. Senate contest (the page's own \"County Results\" request), plus one official county recap, which prints each candidate's party."
+}

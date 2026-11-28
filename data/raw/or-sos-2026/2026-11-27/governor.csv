@@ -1,0 +1,5 @@
+ContestID,ContestName,NominatingParty,PartyCode,AreaType,AreaNum,OfficeSeqNo,BallotOrder,CandidateID,CandidateName,CurrentDateTime,VoteFor,CandidateVotes,CandidatePercentage,PrecinctsReporting
+300038702,"Governor","","","","Statewide Partisan",115010008,,9901,"Write-in",11/27/2026 4:52:50 PM,1,2406,0.00120854541061661,397/1318,
+300038702,"Governor","Democrat, Working Families","","","Statewide Partisan",115010008,,100084063,"Tina Kotek",11/27/2026 4:52:50 PM,1,1061773,0.533333701690206,397/1318,
+300038702,"Governor","Pacific Green","","","Statewide Partisan",115010008,,300060194,"Brett Smith",11/27/2026 4:52:50 PM,1,58165,0.0292165601864154,397/1318,
+300038702,"Governor","Republican, Libertarian","","","Statewide Partisan",115010008,,300060193,"Christine Drazan",11/27/2026 4:52:50 PM,1,868479,0.436241192712763,397/1318,

@@ -1,0 +1,133 @@
+{
+  "source_id": "ma-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:39.910Z",
+  "method": "scripted",
+  "urls": [
+    "https://electionstats.state.ma.us/elections/download/173526/precincts_include:0/",
+    "https://electionstats.state.ma.us/elections/download/173531/precincts_include:0/",
+    "https://electionstats.state.ma.us/elections/download/173520/precincts_include:0/",
+    "https://electionstats.state.ma.us/elections/download/173530/precincts_include:0/",
+    "https://electionstats.state.ma.us/elections/download/173533/precincts_include:0/",
+    "https://electionstats.state.ma.us/elections/download/173521/precincts_include:0/",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Barnstable",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Berkshire",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Bristol",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Dukes",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Essex",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Franklin",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Hampden",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Hampshire",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Middlesex",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Nantucket",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Norfolk",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Plymouth",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Suffolk",
+    "https://electionstats.state.ma.us/elections/view/173526/filter_by_county:Worcester"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "governor.csv",
+      "sha256": "329d719661fb4cb8c075349dd22fa50fc884ef05e77a3266ce788618105fc594",
+      "bytes": 14971
+    },
+    {
+      "path": "us-senate.csv",
+      "sha256": "48bc8dee667684cdd4f713ad80c8113ac6ccfbb28e4340f5d76350db05b7ff1b",
+      "bytes": 16216
+    },
+    {
+      "path": "attorney-general.csv",
+      "sha256": "eae8dc8f6cd953015be8cf773b0fe0bf3e752fd0115b1949196595f2e390477a",
+      "bytes": 13773
+    },
+    {
+      "path": "secretary-of-the-commonwealth.csv",
+      "sha256": "ab16a4972d1e475708e339444cdb548465948bc409bd76d7de24c969daada457",
+      "bytes": 13762
+    },
+    {
+      "path": "treasurer.csv",
+      "sha256": "c3ab3fc9e5735fffdf3fc21d50ef34264abfc45fc14598c5d5891e69d1fea081",
+      "bytes": 13835
+    },
+    {
+      "path": "auditor.csv",
+      "sha256": "36cfcdc793ea01d58f1fdd748197204b3a17ed8e3883136061389844ea1229a5",
+      "bytes": 14124
+    },
+    {
+      "path": "county-Barnstable.html",
+      "sha256": "56489090e79b922e3559a35169082f95a25f21966da81d77ef9fca47887c2783",
+      "bytes": 250024
+    },
+    {
+      "path": "county-Berkshire.html",
+      "sha256": "5d4d7e437fe0306450e9b1a0ea3222737ddd1b2abd349d6597e04a93fbc9f68c",
+      "bytes": 260133
+    },
+    {
+      "path": "county-Bristol.html",
+      "sha256": "15c5e949aec919a0166d8c387c1595b9a32625a0eb75302384db01f82e3dae87",
+      "bytes": 255290
+    },
+    {
+      "path": "county-Dukes.html",
+      "sha256": "3e2197123ddb02eef6272f3ec04e3dc7edc9c68a3e582859a0a6397802d6b3d1",
+      "bytes": 242172
+    },
+    {
+      "path": "county-Essex.html",
+      "sha256": "37cdbe9e32aad99b82b9cd9b778e53a5eeb9e7c9cb5f495a4b44126028e73ea3",
+      "bytes": 267072
+    },
+    {
+      "path": "county-Franklin.html",
+      "sha256": "67550237423e28f5efe1c7de673d4b79e98355e11467dffc59ec1058cd16c48f",
+      "bytes": 255503
+    },
+    {
+      "path": "county-Hampden.html",
+      "sha256": "3511f505647cbe68a1894e59e7f624022c78dd78aa9f2e0b92c2d9a44da0ca6d",
+      "bytes": 256043
+    },
+    {
+      "path": "county-Hampshire.html",
+      "sha256": "b86098e7722d4dfe4e5997ef67c1fd1fce4be7d9f0c7284f39a2d58ee50a0c18",
+      "bytes": 252406
+    },
+    {
+      "path": "county-Middlesex.html",
+      "sha256": "b32d036ef2e48ea4ae008c03e1dec928980c77a55bc43881cbd9617d166370ec",
+      "bytes": 284556
+    },
+    {
+      "path": "county-Nantucket.html",
+      "sha256": "27f720a9a8073ecc42fc257a6debe23a2ad5259ddf80f8844890f73802018c32",
+      "bytes": 238361
+    },
+    {
+      "path": "county-Norfolk.html",
+      "sha256": "23dc13d0fd2c1bf4c57ac66304700a533516c369be7ee1656491a5bc1ef763b6",
+      "bytes": 262488
+    },
+    {
+      "path": "county-Plymouth.html",
+      "sha256": "55b9cdd245de25333ed8efb81d67a392c3c5707b4cb4294d76df0a5c37f16e72",
+      "bytes": 261284
+    },
+    {
+      "path": "county-Suffolk.html",
+      "sha256": "cc8c28e99c4456026e205b3a317a1192a0f9fe2198945086869609522bf225e1",
+      "bytes": 241138
+    },
+    {
+      "path": "county-Worcester.html",
+      "sha256": "ce6b4a501d22dae6bf0a31fe8f9c69ce1df8424bae8fcc88f94447b3e09e5079",
+      "bytes": 286632
+    }
+  ],
+  "notes": "Secretary of the Commonwealth of Massachusetts election database (PD43+), 2026 general: each statewide contest by city and town (CSV download), and the county pages of the Governor contest, which list each county's towns."
+}

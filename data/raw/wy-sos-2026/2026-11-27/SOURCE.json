@@ -1,0 +1,19 @@
+{
+  "source_id": "wy-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:52.491Z",
+  "method": "scripted",
+  "urls": [
+    "https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_Wyoming_General_Results.zip"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "2026_Wyoming_General_Results.zip",
+      "sha256": "c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1",
+      "bytes": 647239
+    }
+  ],
+  "notes": "Wyoming Secretary of State, 2026 general: the official results spreadsheets (zip), including the statewide candidate summary by county."
+}

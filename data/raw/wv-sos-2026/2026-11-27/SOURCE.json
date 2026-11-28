@@ -1,0 +1,25 @@
+{
+  "source_id": "wv-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:51.157Z",
+  "method": "scripted",
+  "urls": [
+    "https://results.enr.clarityelections.com/WV/127496/387101/reports/detailxml.zip",
+    "https://results.enr.clarityelections.com/WV/127496/387101/reports/summary.zip"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "detailxml.zip",
+      "sha256": "af38560020c162ea3d398fa21f2f235d2e0cfede3c68556361534e25aa5bd0e2",
+      "bytes": 16804
+    },
+    {
+      "path": "summary.zip",
+      "sha256": "9ee3a000215bb9a730a37ecae7b1a94fe28a2ea8e65c154198ccc1fc50c017b0",
+      "bytes": 7169
+    }
+  ],
+  "notes": "West Virginia results reporting service linked from the Secretary of State's website (sos.wv.gov/elections), 2026 general: county detail (XML) and summary (CSV) reports."
+}

@@ -1,0 +1,145 @@
+{
+  "source_id": "nh-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:46.359Z",
+  "method": "scripted",
+  "urls": [
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-summary.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-belknap.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-carroll.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-cheshire.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-coos.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-grafton.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-hillsborough.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-merrimack.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-rockingham.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-strafford.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-governor-sullivan.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-summary.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-belknap.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-carroll.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-cheshire.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-coos.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-grafton.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-hillsborough.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-merrimack.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-rockingham.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-strafford.xlsx",
+    "https://www.sos.nh.gov/sites/g/files/ehbemt561/files/media/media_document/2026-ge-us-senator-sullivan.xlsx"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "2026-ge-governor-summary.xlsx",
+      "sha256": "847bd28331973ad4dbe20cb68f588a965609f55bc1c9f14bccf832dabb803e1f",
+      "bytes": 10988
+    },
+    {
+      "path": "2026-ge-governor-belknap.xlsx",
+      "sha256": "c8a79bb4f79a203aab701857df2c9feaa55ef58f5954792b5ef87f2445a60c7e",
+      "bytes": 11166
+    },
+    {
+      "path": "2026-ge-governor-carroll.xlsx",
+      "sha256": "124c87f05cc25360e210b70209a703156edc016a17a94654dee6a49bd3c5cdae",
+      "bytes": 11307
+    },
+    {
+      "path": "2026-ge-governor-cheshire.xlsx",
+      "sha256": "1b2293b3203953745473968466cbe1d75f52a659ff46a81d7c66b9e2bffb7e0a",
+      "bytes": 11668
+    },
+    {
+      "path": "2026-ge-governor-coos.xlsx",
+      "sha256": "8845b532b77f1d2c5daa845ecbc5736206da436a1d4e9f3f93d817a4685e1973",
+      "bytes": 12358
+    },
+    {
+      "path": "2026-ge-governor-grafton.xlsx",
+      "sha256": "ba14a1b9fe5e5693b56f74f908560c50f5e0810074d42abc4146e7572847858e",
+      "bytes": 12275
+    },
+    {
+      "path": "2026-ge-governor-hillsborough.xlsx",
+      "sha256": "d59d7310cce7c3f4ee1c236532455592a9879a3e812008939d119b224bcab072",
+      "bytes": 12692
+    },
+    {
+      "path": "2026-ge-governor-merrimack.xlsx",
+      "sha256": "d0b0139dcf341d899eb305bb7ee384157918f4d4d1dece3eb708b9e7c32930fd",
+      "bytes": 12129
+    },
+    {
+      "path": "2026-ge-governor-rockingham.xlsx",
+      "sha256": "96824bf1f0c0f780420b3a341197db7c36f58cc9a4509470c1d4ca808799ea5e",
+      "bytes": 12303
+    },
+    {
+      "path": "2026-ge-governor-strafford.xlsx",
+      "sha256": "53da53943ff0577d1b8c93840dc1cc10b1ad189ed5a8799cf03a67c96d2e45ae",
+      "bytes": 11706
+    },
+    {
+      "path": "2026-ge-governor-sullivan.xlsx",
+      "sha256": "371cb3e1dfbee671ae10ccadb9aeae465eae2d2e68ba03f2d16b3e321b4adaac",
+      "bytes": 11268
+    },
+    {
+      "path": "2026-ge-us-senator-summary.xlsx",
+      "sha256": "76a2c1fa69239c16733aff2ef54f66b606a0842a8eaaa10e863a0a640c66c409",
+      "bytes": 10962
+    },
+    {
+      "path": "2026-ge-us-senator-belknap.xlsx",
+      "sha256": "f3ae25b336b00ed83119e72f4231ceb1bf8de45a24ec8b432e4f69444f23e1ab",
+      "bytes": 11196
+    },
+    {
+      "path": "2026-ge-us-senator-carroll.xlsx",
+      "sha256": "774b6939eecb9257268b3da1265566410be0cc474a622bb694cc7bdc1f2ba7db",
+      "bytes": 11313
+    },
+    {
+      "path": "2026-ge-us-senator-cheshire.xlsx",
+      "sha256": "6b402e1353ac8604dfaf1c4999b0bfae547fb8c0a7736bb20dbccc818e2875ad",
+      "bytes": 11684
+    },
+    {
+      "path": "2026-ge-us-senator-coos.xlsx",
+      "sha256": "1443e3ba022b7cb9ca3afe0ff5188e83a5fb7e145a486e35b764c1391b3630e0",
+      "bytes": 12246
+    },
+    {
+      "path": "2026-ge-us-senator-grafton.xlsx",
+      "sha256": "dae7c95685118e1716e5a3bb46ebdbf00ad9b1e409d9b5b439b2aeee492534ec",
+      "bytes": 12351
+    },
+    {
+      "path": "2026-ge-us-senator-hillsborough.xlsx",
+      "sha256": "746c55884068b897a79635f817bb282474323b0d919b95adaf9aa9b8ecedfab5",
+      "bytes": 12690
+    },
+    {
+      "path": "2026-ge-us-senator-merrimack.xlsx",
+      "sha256": "688f9088c4db33f609eb147cc624340b7a1c28af893248123cfcf71ac161ca86",
+      "bytes": 11573
+    },
+    {
+      "path": "2026-ge-us-senator-rockingham.xlsx",
+      "sha256": "bd02d35cec02920eaeb88cf3bec32c8e24fb54c727b90ab77cb1233de273609f",
+      "bytes": 12318
+    },
+    {
+      "path": "2026-ge-us-senator-strafford.xlsx",
+      "sha256": "01e6acc92c4067237999604081b876a44ecf7dfb175291842d18e57b33eba1d8",
+      "bytes": 11688
+    },
+    {
+      "path": "2026-ge-us-senator-sullivan.xlsx",
+      "sha256": "b9357cd5b26b1940791abb82dde8052b66cc7417d161cb4e7ad7eb3d02334df8",
+      "bytes": 11218
+    }
+  ],
+  "notes": "New Hampshire Secretary of State, 2026 general: the county summary spreadsheet for Governor and U.S. Senator, and each county by town (kept as a check)."
+}

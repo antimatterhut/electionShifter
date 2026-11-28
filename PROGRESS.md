@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-27 by Phase 16 session
+Last updated: 2026-11-27 by Phase 17 session
 
 ## Phase checklist
 Legend: [ ] todo, [~] in progress, [x] done
@@ -21,15 +21,30 @@ Legend: [ ] todo, [~] in progress, [x] done
 - [x] 14. Connecticut and New England rollups
 - [x] 15. Alaska
 - [x] 16. 2026 gap states, group 1
-- [ ] 17. 2026 gap states, group 2
+- [x] 17. 2026 gap states, group 2
 - [ ] 18. National view
 - [ ] 19. Refresh and certification workflow
 - [ ] 20. v1 audit
 
 ## Next steps
-Start Phase 17 (2026 gap states, group 2) in a new session using KICKOFF_PROMPTS.md. Phase 16 left Kansas, Michigan, New Jersey and Wisconsin `pending` (see "Waiting on the owner"). Open decisions are under "Blocked / needs architect".
+Start Phase 18 (national view) in a new session using KICKOFF_PROMPTS.md. Ten states are still `pending` for 2026 from Phases 16 and 17 (KS, MI, NJ, WI, IL, ME, MS, NV, NY, TN; see "Waiting on the owner"); Phase 18 may show them as pending. Open decisions are under "Blocked / needs architect".
 
 ## Last session summary
+- Phase 17 done for all 16 states. **Ok with validation: DC (6 races), HI (1), KY (1), MA (6), MT (2), ND (9), NH (2), OR (2), WV (1), WY (6). Pending with a written reason: IL, ME, MS, NV, NY, TN.** Manifest now has 361 races = 325 + 36. 2026 coverage: 38 states ok, 1 partial, 11 pending, 1 statewide_only. No new race comes from the community feed or media; a test lists the only hosts the new raw files may come from.
+- All 36 new races are **unofficial** (Tier 2 `pending`), including ND, WY and HI, whose files are marked official or final. Tier 1 passes for all with difference 0. No tolerance was changed.
+- **Tier 1 is weaker for some states:** the statewide row is in the same file or sheet as the county rows for MA, MT, NH, ND and WY. It is a separate file or page for DC, HI, KY, OR and WV. Extra checks against a second official document (tested): HI county rows equal the four county summary reports; NH county rows equal the town spreadsheets; MA Governor county sums equal the county pages' totals; KY party labels equal those in one county recap.
+- Sources and as-of dates (raw snapshots all dated 2026-11-27): `dc-boe-2026` precinct CSV and citywide XML, "Pre-certified" (Nov. 20); `hi-oe-2026` final precinct and summary text files (Nov. 10); `ky-sbe-2026` results site, **unofficial** (retrieved Nov. 27); `ma-sos-2026` town CSVs (retrieved Nov. 27); `mt-sos-2026` county spreadsheet, **unofficial**, 727 of 728 precincts fully reported (Nov. 20); `nd-sos-2026` results service JSON, marked official (Nov. 27); `nh-sos-2026` county summaries and town files (retrieved Nov. 27); `or-sos-2026` county spreadsheets and CSV totals, **unofficial** (Nov. 27); `wv-sos-2026` county XML and summary CSV (Nov. 16); `wy-sos-2026` official summary spreadsheet (retrieved Nov. 27).
+- Pending reasons (full text in `data/overrides/coverage_notes.csv`): **IL** the State Board of Elections had posted no 2026 general results (latest 2026 download is the primary); **ME** maine.gov HTTP 403; **MS** the 2026 general results page on sos.ms.gov HTTP 403 (Cloudflare); **NV** results.nv.gov / silverstateelection.nv.gov and nvsos.gov answer with a bot-protection challenge; **NY** elections.ny.gov and nyenr.elections.ny.gov HTTP 403 browser challenge; **TN** sos.tn.gov, elections.tn.gov and tnelectionresults.com HTTP 403. I did not work around any of these and did not collect from county sites.
+- **For the owner to check (D-083, D-084):** New Hampshire's spreadsheet links and West Virginia's report server refused a `curl` request (403) and answered the pipeline's own client (Node `fetch`, default headers, nothing spoofed, no challenge answered). I treated that client's answer as the test. If a refusal to any client should count, drop NH and WV. West Virginia's files are on a vendor host (results.enr.clarityelections.com) that sos.wv.gov links to.
+- Judgment calls (DECISIONS D-085 to D-087): Hawaii precincts map to counties by 247 new alias rows read from each precinct's county contests; precinct 13-09 (no county contest) goes to Maui, as the state's Maui report does, and Kalawao stays blank. DC statehood "senator" and "representative" are separate offices, never `us-senate`; the Delegate is left out as a U.S. House seat; DC counts are first choices. Kentucky's pages give a party number, mapped in code and tested against an official recap.
+- Scope (same convention as Phases 11 and 16): statewide candidate contests, including statewide courts (MT Supreme Court #4, two ND Supreme Court seats), DC citywide offices and uncontested races. Excluded: ballot measures, retention questions, U.S. House (including at-large ND and WY and the DC Delegate), legislature, district courts and commissions (MT Public Service Commission districts), Hawaii's Office of Hawaiian Affairs trustees (a board).
+- Write-ins: listed by DC, KY, MA ("All Others"), ND, NH, OR and WY. HI, MT and WV totals count the listed candidates only (each race's method note says so).
+- Code: `pipeline/fetch/states-2026-group2.ts` and shared `state-download.ts` (same `fetch-state` command); adapters `dc-boe`, `hi-oe`, `ky-sbe`, `ma-sos`, `mt-or-export`, `nd-sos`, `nh-sos`, `wv-sos`, `wy-sos`, shared `county-grid`. No new dependency, no schema change. The 2024 cross-check report now lists only MEDSL unit gaps (it would have picked up the 2026 Hawaii one). Raw data grows by about 25 MB (15 MB is the Kentucky statewide page).
+- Tests: full `npm test` passes: 420 vitest and 69 Playwright. New: `tests/unit/state-sources-group2.test.ts` (one fixture per format), `tests/data/states-gap-group2.test.ts` (recounts every county value from the raw files), `tests/e2e/states-gap-group2.spec.ts`. **No existing test was changed.** One real bug was caught before commit (Massachusetts Democrats grouped as "other"; failing test first). The no-names and no-backslash tests caught code and note text, fixed in code and data.
+- Mocked or stubbed: nothing in the app or data. Unit tests use small generated files.
+- Not done / uncertain: (1) Counts can move at certification, Oregon especially (open count) and Montana (one precinct partly reported); Kentucky's file may be the election-night count, and I did not compare it with all 120 official county recaps. (2) **Montana's 2026 Senate margin views compare the Republican with the Democrat (59,984), not with the independent who got more votes (184,574)**; see Blocked. (3) The DC tooltip says "District of Columbia County" (older wording rule, also on 2024 pages; not changed). (4) Names are title-cased for display, so Massachusetts tickets show "And" and Hawaii shows "Last, First / Last, First". (5) Looked at by eye: local-build screenshots of DC, HI, MA, MT and ND; not KY, NH, OR, WV or WY, not mobile, not PNG export. (6) `fetch-state` depends on each site's layout; a redesign will make it or the adapter fail. The West Virginia election number is fixed in code for this election.
+
+### Previous session (Phase 16)
 - Phase 16 done for all 11 states. **Ok with validation: AL (16 races), CA (8), DE (4), NE (6), NM (8), SD (8), VT (6). Pending with a written reason: KS, MI, NJ, WI.** Manifest now has 325 races = 269 + 56. No new race comes from the community feed or media; every file in the new raw snapshots came from a .gov address (tested).
 - All 56 new races are **unofficial** (Tier 2 `pending`), including DE and VT, which the state marks official (certification is Phase 19). Tier 1 passes for all: difference 0 everywhere except Alabama (below). No tolerance was changed.
 - Sources and as-of dates: AL Secretary of State precinct .xls files (Nov. 16), with the election-night export (Nov. 4) as the check total; CA Secretary of State results API (Nov. 27, **semi-official, counting still open**); DE Department of Elections county JSON (Nov. 10); NE, NM and SD results-site spreadsheet plus totals CSV (retrieved Nov. 27; the spreadsheets call themselves unofficial); VT town results and town list (Nov. 17). Raw snapshots (all dated 2026-11-27): `al-sos-2026`, `ca-sos-2026`, `de-doe-2026`, `ne-sos-2026`, `nm-sos-2026`, `sd-sos-2026`, `vt-sos-2026`.
@@ -42,6 +57,7 @@ Start Phase 17 (2026 gap states, group 2) in a new session using KICKOFF_PROMPTS
 - Tests: full `npm test` passes: 371 vitest and 58 Playwright. New: `tests/unit/state-sources.test.ts` (with generated .xls/.xlsx fixtures in `state-fixtures.ts`), `tests/data/states-gap.test.ts` (recounts every county cell from the raw files), `tests/e2e/states-gap.spec.ts`, one case in `format.test.ts`. The recount shares the .xls/.xlsx readers with the pipeline; the Alabama ballot-count match above is the outside check on the .xls reader. **Existing tests changed:** `no-names.test.ts` exempts the bare words GRAY (color) and YORK (New York), which are now candidate surnames (full names are still checked); `texas-races.test.ts` now reads each race file once, because one test hit the 5 s timeout in one full run (6.8 s; 0.8 s alone), assertions unchanged. Two other surname collisions were avoided by changing pipeline code, not the test.
 - Mocked or stubbed: nothing in the app or data. Unit tests use small generated files.
 - Not done / uncertain: (1) **Nebraska and South Dakota now open on an uncolored map**: the default pair is 2024 President vs 2026 Senate, and neither 2026 Senate race has a Democrat, so margin views say "Not comparable" (turnout and candidate views work). Existing rules, not changed; see Blocked. (2) Values can move at certification, California especially. (3) All-caps joint tickets show "And" capitalized (NM). (4) Looked at by eye: local-build screenshots of AL, DE, NM, SD and VT pages; not mobile, not PNG export for these states. (5) `fetch-state` posts back to the results sites' export links; a site redesign would break it (it fails if it gets no spreadsheet).
+- Deploy result (Phase 16, checked in the Phase 17 session): Actions run for 3ff8aeb concluded success.
 
 ### Previous session (Phase 15)
 - Phase 15 done: Alaska by 40 state House districts. Manifest now has 269 races = 266 + 3: `2024-AK-president-gen` (**certified**), `2026-AK-governor-gen` and `2026-AK-us-senate-gen` (**unofficial**). The 2026 pair render with a first-round note on the page and in the PNG.
@@ -138,6 +154,8 @@ Start Phase 17 (2026 gap states, group 2) in a new session using KICKOFF_PROMPTS
 - Deploy result (Phase 8): Actions run for dcd078c concluded success (full npm test incl. Playwright ran in CI); live URL returns 200.
 
 ## Waiting on the owner
+- Phase 17 pending states: to add **ME, MS, NV, NY or TN**, download the official 2026 general county files (Maine: town tabulations) in a browser into `data/inbox/`. **IL**: revisit after the State Board certifies (next meeting 2026-12-04); it may then be fetchable by script.
+- Phase 17: confirm that New Hampshire and West Virginia may stay, given they refused `curl` but answered the pipeline's client (D-083).
 - Phase 16 pending states: to add **KS, MI or WI**, download the official 2026 general county file in a browser into `data/inbox/` (WI: the Elections Commission county-by-county report after certification; KS: the Secretary of State precinct or county files). **NJ**: revisit once the Division of Elections posts the official county files.
 - Nebraska and South Dakota 2026 Senate: should the leading non-Republican (an independent or petition candidate) count as the Democratic side (MASTER_PLAN §9 item 5)? `alignment.csv` is not implemented, so a yes needs code as well as a row.
 - Earlier items: none open. Owner answered after Phase 12: MEDSL repo use with citation is approved (§9 item 6 resolved); `data/inbox/` stays as is; VA President may be emitted as unofficial.
@@ -147,6 +165,8 @@ Start Phase 17 (2026 gap states, group 2) in a new session using KICKOFF_PROMPTS
 - Actions warnings: Node 20 action deprecation (checkout/setup-node/upload-pages-artifact run on Node 24 anyway); ubuntu-latest migrates to Ubuntu 26 from 2026-10-19. Not blocking.
 
 ## Blocked / needs architect
+- **Phase 17 (independent candidates):** Montana's 2026 Senate race is led on the non-Republican side by an independent, so margin and swing views understate that side. Same open question as Nebraska and South Dakota (§9 item 5; `alignment.csv` is not implemented). Until decided, those views follow the existing D-minus-R rule with no on-page warning.
+- **Phase 17 (plan note):** the phase asks for reference totals and Tier 2 where possible; none were added, because certification and its Tier 2 check are Phase 19 (D-079).
 - **Phase 16 (default view):** states whose 2026 Senate race has no D-R contest (NE, SD) open on an uncolored map. Either have `defaultPair` prefer a race with a D-R contest, or apply an owner-approved alignment.
 - **Phase 16 (validation):** Alabama's Tier 1 total is an earlier count from the same office (D-078). Confirm, or require the certified totals (Phase 19).
 - **Phase 15 (plan text to correct):** the blank `level=county` rows in the feed's Alaska file are HD99 votes, not copies of the statewide rows. Resolved with the owner (unit `02999`); MASTER_PLAN §Phase 15 still says to drop them.

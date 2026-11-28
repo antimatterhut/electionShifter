@@ -1,0 +1,31 @@
+{
+  "source_id": "dc-boe-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:31.607Z",
+  "method": "scripted",
+  "urls": [
+    "https://electionresults.dcboe.org/electionResults/getElectionInfo/2026-General-Election",
+    "https://electionresults.dcboe.org/Downloads/Reports/November_3_2026_General_Election_Pre-certified_Results.csv",
+    "https://electionresults.dcboe.org/Downloads/Reports/November_3_2026_General_Election_Pre-certified_Results.xml"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "election.json",
+      "sha256": "b5a1827fad5f69778f024a492ee1aaa57899da7a43853773be62b08e1f84d47a",
+      "bytes": 1319
+    },
+    {
+      "path": "results.csv",
+      "sha256": "9d9d31611665fe17b46883c4ab8804d8e8ace54dc5dc33635b2fbd04b39cdb48",
+      "bytes": 1026690
+    },
+    {
+      "path": "results.xml",
+      "sha256": "25cc6de08df2380871162ca2b5ae46b0daf3920dd47c95b31d8676c55c56f864",
+      "bytes": 330327
+    }
+  ],
+  "notes": "District of Columbia Board of Elections, 2026 general, \"Pre-certified Results\": every precinct (CSV) and the citywide totals (XML), with the report description. Ranked-choice contests are reported by first choice."
+}

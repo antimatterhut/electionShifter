@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "4a4a82550807ffb77e8de717e66584ca9c6f608ecdd73da0a9c09ba24700a13c",
+  "build_hash": "26d62ed03e1da034539a60f012247d5741963655e81136cd4c8d5201500d6df1",
   "races": [
     {
       "race_id": "2024-AK-president-gen",
@@ -4996,6 +4996,162 @@
       }
     },
     {
+      "race_id": "2026-DC-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DC",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-20",
+      "source_ids": [
+        "dc-boe-2026"
+      ],
+      "source_label": "District of Columbia Board of Elections precinct results summed",
+      "file": "races/2026/DC/2026-DC-attorney-general-gen.json",
+      "unit_count": 1,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Pre-certified results. DC uses ranked-choice voting; these are first-choice votes. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DC-council-at-large-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DC",
+      "office": "council-at-large",
+      "office_label": "At-Large Member of the Council",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-20",
+      "source_ids": [
+        "dc-boe-2026"
+      ],
+      "source_label": "District of Columbia Board of Elections precinct results summed",
+      "file": "races/2026/DC/2026-DC-council-at-large-gen.json",
+      "unit_count": 1,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Pre-certified results. DC uses ranked-choice voting; these are first-choice votes. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DC-council-chair-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DC",
+      "office": "council-chair",
+      "office_label": "Chairman of the Council",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-20",
+      "source_ids": [
+        "dc-boe-2026"
+      ],
+      "source_label": "District of Columbia Board of Elections precinct results summed",
+      "file": "races/2026/DC/2026-DC-council-chair-gen.json",
+      "unit_count": 1,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Pre-certified results. DC uses ranked-choice voting; these are first-choice votes. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DC-mayor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DC",
+      "office": "mayor",
+      "office_label": "Mayor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-20",
+      "source_ids": [
+        "dc-boe-2026"
+      ],
+      "source_label": "District of Columbia Board of Elections precinct results summed",
+      "file": "races/2026/DC/2026-DC-mayor-gen.json",
+      "unit_count": 1,
+      "has_dem": true,
+      "has_rep": false,
+      "method_note": "Pre-certified results. DC uses ranked-choice voting; these are first-choice votes. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DC-statehood-representative-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DC",
+      "office": "statehood-representative",
+      "office_label": "U.S. Representative (statehood delegation)",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-20",
+      "source_ids": [
+        "dc-boe-2026"
+      ],
+      "source_label": "District of Columbia Board of Elections precinct results summed",
+      "file": "races/2026/DC/2026-DC-statehood-representative-gen.json",
+      "unit_count": 1,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Pre-certified results. DC uses ranked-choice voting; these are first-choice votes. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-DC-statehood-senator-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "DC",
+      "office": "statehood-senator",
+      "office_label": "U.S. Senator (statehood delegation)",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-20",
+      "source_ids": [
+        "dc-boe-2026"
+      ],
+      "source_label": "District of Columbia Board of Elections precinct results summed",
+      "file": "races/2026/DC/2026-DC-statehood-senator-gen.json",
+      "unit_count": 1,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Pre-certified results. DC uses ranked-choice voting; these are first-choice votes. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-DE-attorney-general-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -5516,6 +5672,32 @@
       }
     },
     {
+      "race_id": "2026-HI-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "HI",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-10",
+      "source_ids": [
+        "hi-oe-2026"
+      ],
+      "source_label": "Hawaii Office of Elections precinct results summed to counties",
+      "file": "races/2026/HI/2026-HI-governor-gen.json",
+      "unit_count": 5,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Final report; precinct results summed to counties. Candidates are governor and lieutenant governor tickets. Kalawao County is blank: its votes are counted in Maui County. The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-IA-agriculture-commissioner-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -5984,6 +6166,32 @@
       }
     },
     {
+      "race_id": "2026-KY-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "KY",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ky-sbe-2026"
+      ],
+      "source_label": "Kentucky State Board of Elections county results",
+      "file": "races/2026/KY/2026-KY-us-senate-gen.json",
+      "unit_count": 120,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked unofficial by the State Board of Elections. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-LA-us-senate-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -6003,6 +6211,162 @@
       "has_dem": true,
       "has_rep": true,
       "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MA-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MA",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ma-sos-2026"
+      ],
+      "source_label": "Secretary of the Commonwealth of Massachusetts town results summed to counties",
+      "file": "races/2026/MA/2026-MA-attorney-general-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Write-ins are the source's 'All Others'; blank ballots are not counted. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MA-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MA",
+      "office": "auditor",
+      "office_label": "Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ma-sos-2026"
+      ],
+      "source_label": "Secretary of the Commonwealth of Massachusetts town results summed to counties",
+      "file": "races/2026/MA/2026-MA-auditor-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": false,
+      "method_note": "Town results summed to counties. Write-ins are the source's 'All Others'; blank ballots are not counted. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MA-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MA",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ma-sos-2026"
+      ],
+      "source_label": "Secretary of the Commonwealth of Massachusetts town results summed to counties",
+      "file": "races/2026/MA/2026-MA-governor-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Write-ins are the source's 'All Others'; blank ballots are not counted. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MA-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MA",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of the Commonwealth",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ma-sos-2026"
+      ],
+      "source_label": "Secretary of the Commonwealth of Massachusetts town results summed to counties",
+      "file": "races/2026/MA/2026-MA-secretary-of-state-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Write-ins are the source's 'All Others'; blank ballots are not counted. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MA-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MA",
+      "office": "treasurer",
+      "office_label": "Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ma-sos-2026"
+      ],
+      "source_label": "Secretary of the Commonwealth of Massachusetts town results summed to counties",
+      "file": "races/2026/MA/2026-MA-treasurer-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Write-ins are the source's 'All Others'; blank ballots are not counted. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MA-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MA",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "ma-sos-2026"
+      ],
+      "source_label": "Secretary of the Commonwealth of Massachusetts town results summed to counties",
+      "file": "races/2026/MA/2026-MA-us-senate-gen.json",
+      "unit_count": 14,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Town results summed to counties. Write-ins are the source's 'All Others'; blank ballots are not counted. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -6374,6 +6738,58 @@
       }
     },
     {
+      "race_id": "2026-MT-supreme-court-seat-4-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MT",
+      "office": "supreme-court",
+      "office_label": "Supreme Court Justice #4",
+      "seat": "Seat 4",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-20",
+      "source_ids": [
+        "mt-sos-2026"
+      ],
+      "source_label": "Montana Secretary of State results by county",
+      "file": "races/2026/MT/2026-MT-supreme-court-seat-4-gen.json",
+      "unit_count": 56,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": "The state's file is marked unofficial, showed 727 of 728 precincts fully reported when retrieved, and reports no write-ins, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-MT-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "MT",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-20",
+      "source_ids": [
+        "mt-sos-2026"
+      ],
+      "source_label": "Montana Secretary of State results by county",
+      "file": "races/2026/MT/2026-MT-us-senate-gen.json",
+      "unit_count": 56,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The state's file is marked unofficial, showed 727 of 728 precincts fully reported when retrieved, and reports no write-ins, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
       "race_id": "2026-NC-court-of-appeals-seat-01-gen",
       "year": 2026,
       "election_date": "2026-11-03",
@@ -6497,6 +6913,240 @@
       "has_dem": true,
       "has_rep": true,
       "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-agriculture-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "agriculture-commissioner",
+      "office_label": "Agriculture Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-agriculture-commissioner-gen.json",
+      "unit_count": 53,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-attorney-general-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "attorney-general",
+      "office_label": "Attorney General",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-attorney-general-gen.json",
+      "unit_count": 53,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-public-service-commission-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "public-service-commission",
+      "office_label": "Public Service Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-public-service-commission-gen.json",
+      "unit_count": 53,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-public-service-commission-unexpired-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "public-service-commission",
+      "office_label": "Public Service Commissioner, unexpired 2-year term",
+      "seat": "Unexpired Term",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-public-service-commission-unexpired-gen.json",
+      "unit_count": 53,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-secretary-of-state-gen.json",
+      "unit_count": 53,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-superintendent-unexpired-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "superintendent",
+      "office_label": "Superintendent of Public Instruction, unexpired 2-year term",
+      "seat": "Unexpired Term",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-superintendent-unexpired-gen.json",
+      "unit_count": 53,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-supreme-court-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "supreme-court",
+      "office_label": "Justice of the Supreme Court",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-supreme-court-gen.json",
+      "unit_count": 53,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-supreme-court-unexpired-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "supreme-court",
+      "office_label": "Justice of the Supreme Court, unexpired 8-year term",
+      "seat": "Unexpired Term",
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-supreme-court-unexpired-gen.json",
+      "unit_count": 53,
+      "has_dem": false,
+      "has_rep": false,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-ND-tax-commissioner-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "ND",
+      "office": "tax-commissioner",
+      "office_label": "Tax Commissioner",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nd-sos-2026"
+      ],
+      "source_label": "North Dakota Secretary of State results by county (marked official by the state)",
+      "file": "races/2026/ND/2026-ND-tax-commissioner-gen.json",
+      "unit_count": 53,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked official by the state. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -6653,6 +7303,58 @@
       "has_dem": false,
       "has_rep": true,
       "method_note": "The source lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NH-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NH",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nh-sos-2026"
+      ],
+      "source_label": "New Hampshire Secretary of State county summary",
+      "file": "races/2026/NH/2026-NH-governor-gen.json",
+      "unit_count": 10,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The Secretary of State's summary by county. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-NH-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "NH",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "nh-sos-2026"
+      ],
+      "source_label": "New Hampshire Secretary of State county summary",
+      "file": "races/2026/NH/2026-NH-us-senate-gen.json",
+      "unit_count": 10,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The Secretary of State's summary by county. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -7069,6 +7771,58 @@
       "has_dem": true,
       "has_rep": true,
       "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OR-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OR",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "or-sos-2026"
+      ],
+      "source_label": "Oregon Secretary of State results by county",
+      "file": "races/2026/OR/2026-OR-governor-gen.json",
+      "unit_count": 36,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked unofficial by the state. Where a candidate has several nominating parties, the first recognized party is used. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-OR-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "OR",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "or-sos-2026"
+      ],
+      "source_label": "Oregon Secretary of State results by county",
+      "file": "races/2026/OR/2026-OR-us-senate-gen.json",
+      "unit_count": 36,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "Marked unofficial by the state. Where a candidate has several nominating parties, the first recognized party is used. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -8447,6 +9201,188 @@
       "has_dem": false,
       "has_rep": false,
       "method_note": null,
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WV-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WV",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-16",
+      "source_ids": [
+        "wv-sos-2026"
+      ],
+      "source_label": "West Virginia Secretary of State results reporting service, by county",
+      "file": "races/2026/WV/2026-WV-us-senate-gen.json",
+      "unit_count": 55,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The report lists no write-in line, so total votes count the listed candidates only. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WY-auditor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WY",
+      "office": "auditor",
+      "office_label": "State Auditor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "wy-sos-2026"
+      ],
+      "source_label": "Wyoming Secretary of State official county summary",
+      "file": "races/2026/WY/2026-WY-auditor-gen.json",
+      "unit_count": 23,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "The Secretary of State's official summary. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WY-governor-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WY",
+      "office": "governor",
+      "office_label": "Governor",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "wy-sos-2026"
+      ],
+      "source_label": "Wyoming Secretary of State official county summary",
+      "file": "races/2026/WY/2026-WY-governor-gen.json",
+      "unit_count": 23,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The Secretary of State's official summary. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WY-secretary-of-state-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WY",
+      "office": "secretary-of-state",
+      "office_label": "Secretary of State",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "wy-sos-2026"
+      ],
+      "source_label": "Wyoming Secretary of State official county summary",
+      "file": "races/2026/WY/2026-WY-secretary-of-state-gen.json",
+      "unit_count": 23,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The Secretary of State's official summary. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WY-superintendent-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WY",
+      "office": "superintendent",
+      "office_label": "Superintendent of Public Instruction",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "wy-sos-2026"
+      ],
+      "source_label": "Wyoming Secretary of State official county summary",
+      "file": "races/2026/WY/2026-WY-superintendent-gen.json",
+      "unit_count": 23,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The Secretary of State's official summary. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WY-treasurer-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WY",
+      "office": "treasurer",
+      "office_label": "State Treasurer",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "wy-sos-2026"
+      ],
+      "source_label": "Wyoming Secretary of State official county summary",
+      "file": "races/2026/WY/2026-WY-treasurer-gen.json",
+      "unit_count": 23,
+      "has_dem": false,
+      "has_rep": true,
+      "method_note": "The Secretary of State's official summary. Unofficial here until certification is checked.",
+      "validation": {
+        "tier1": "pass",
+        "tier2": "pending",
+        "max_diff_pct": 0
+      }
+    },
+    {
+      "race_id": "2026-WY-us-senate-gen",
+      "year": 2026,
+      "election_date": "2026-11-03",
+      "state_po": "WY",
+      "office": "us-senate",
+      "office_label": "U.S. Senate",
+      "seat": null,
+      "stage": "gen",
+      "status": "unofficial",
+      "as_of": "2026-11-27",
+      "source_ids": [
+        "wy-sos-2026"
+      ],
+      "source_label": "Wyoming Secretary of State official county summary",
+      "file": "races/2026/WY/2026-WY-us-senate-gen.json",
+      "unit_count": 23,
+      "has_dem": true,
+      "has_rep": true,
+      "method_note": "The Secretary of State's official summary. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
@@ -9928,9 +10864,44 @@
     {
       "year": 2026,
       "state_po": "DC",
-      "office": "all",
-      "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "DC",
+      "office": "council-at-large",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "DC",
+      "office": "council-chair",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "DC",
+      "office": "mayor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "DC",
+      "office": "statehood-representative",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "DC",
+      "office": "statehood-senator",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -10075,9 +11046,9 @@
     {
       "year": 2026,
       "state_po": "HI",
-      "office": "all",
-      "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "office": "governor",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -10189,7 +11160,7 @@
       "state_po": "IL",
       "office": "all",
       "state": "pending",
-      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+      "note": "Pending: on 2026-11-27 the State Board of Elections had posted no 2026 general results (its vote total search and download pages list nothing later than the 2026 primary for this year; its next board meeting is 2026-12-04). The community feed has a candidate list only. Revisit when the Board posts the certified totals."
     },
     {
       "year": 2026,
@@ -10222,9 +11193,9 @@
     {
       "year": 2026,
       "state_po": "KY",
-      "office": "all",
-      "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -10236,9 +11207,44 @@
     {
       "year": 2026,
       "state_po": "MA",
-      "office": "all",
-      "state": "pending",
-      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MA",
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MA",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MA",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MA",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MA",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -10266,7 +11272,7 @@
       "state_po": "ME",
       "office": "all",
       "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "note": "Pending: on 2026-11-27 maine.gov refused automated requests (HTTP 403) for the Secretary of State's election results pages, which was not worked around. The community feed has no Maine file. Needs the official town tabulations downloaded by hand."
     },
     {
       "year": 2026,
@@ -10371,14 +11377,21 @@
       "state_po": "MS",
       "office": "all",
       "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "note": "Pending: on 2026-11-27 the Secretary of State's 2026 general results page on sos.ms.gov refused automated requests (HTTP 403, a Cloudflare block page), which was not worked around. The community feed has no Mississippi file. Needs the official county results downloaded by hand."
     },
     {
       "year": 2026,
       "state_po": "MT",
-      "office": "all",
-      "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "office": "supreme-court-seat-4",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "MT",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -10418,9 +11431,65 @@
     {
       "year": 2026,
       "state_po": "ND",
-      "office": "all",
-      "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "office": "agriculture-commissioner",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "attorney-general",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "public-service-commission",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "public-service-commission-unexpired",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "superintendent-unexpired",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "supreme-court",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "supreme-court-unexpired",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "ND",
+      "office": "tax-commissioner",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -10467,9 +11536,16 @@
     {
       "year": 2026,
       "state_po": "NH",
-      "office": "all",
-      "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "NH",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -10539,14 +11615,14 @@
       "state_po": "NV",
       "office": "all",
       "state": "pending",
-      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+      "note": "Pending: on 2026-11-27 the Secretary of State's results site (results.nv.gov, which redirects to silverstateelection.nv.gov) and nvsos.gov answered scripted requests with a bot-protection challenge, which was not worked around. The community feed has a candidate list only. Needs the official county results downloaded by hand."
     },
     {
       "year": 2026,
       "state_po": "NY",
       "office": "all",
       "state": "pending",
-      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+      "note": "Pending: on 2026-11-27 the State Board of Elections sites (elections.ny.gov and nyenr.elections.ny.gov) refused automated requests (HTTP 403, browser challenge), which was not worked around. The community feed has a candidate list only. Needs the Board's county results downloaded by hand."
     },
     {
       "year": 2026,
@@ -10614,9 +11690,16 @@
     {
       "year": 2026,
       "state_po": "OR",
-      "office": "all",
-      "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "OR",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
@@ -10784,7 +11867,7 @@
       "state_po": "TN",
       "office": "all",
       "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "note": "Pending: on 2026-11-27 the Secretary of State's sites (sos.tn.gov, elections.tn.gov and tnelectionresults.com) refused automated requests (HTTP 403), which was not worked around. The community feed has no Tennessee file. Needs the official county results downloaded by hand."
     },
     {
       "year": 2026,
@@ -11013,16 +12096,51 @@
     {
       "year": 2026,
       "state_po": "WV",
-      "office": "all",
-      "state": "pending",
-      "note": "Not in the feed. Planned for Phase 17."
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     },
     {
       "year": 2026,
       "state_po": "WY",
-      "office": "all",
-      "state": "pending",
-      "note": "Feed has a candidate list only, with no results. Planned for Phase 17."
+      "office": "auditor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WY",
+      "office": "governor",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WY",
+      "office": "secretary-of-state",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WY",
+      "office": "superintendent",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WY",
+      "office": "treasurer",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "year": 2026,
+      "state_po": "WY",
+      "office": "us-senate",
+      "state": "ok",
+      "note": ""
     }
   ]
 }

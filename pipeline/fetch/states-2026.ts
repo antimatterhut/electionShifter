@@ -1,32 +1,13 @@
 /**
  * Phase 16: 2026 general results by county (Vermont: by town) from each state's own election office.
  * Only stable public endpoints are used. A site that refuses scripted requests is not worked around.
+ * Phase 17's sources are in states-2026-group2.ts; `fetch-state` covers both.
  */
 import { download, writeSnapshot, type FetchedFile } from '../lib/snapshot.ts';
+import { get, post, type StateSource } from './state-download.ts';
+import { GROUP2_SOURCES } from './states-2026-group2.ts';
 
 const LICENSE = 'Official state election office publication (public record); no license statement found';
-
-/** One of the ASP.NET results sites' export links: load the page, then post it back for the file. */
-async function postbackDownload(pageUrl: string, target: string): Promise<Uint8Array> {
-  const page = await fetch(pageUrl);
-  if (!page.ok) throw new Error(`GET ${pageUrl} -> HTTP ${page.status}`);
-  const html = await page.text();
-  const decode = (s: string) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-  const body = new URLSearchParams();
-  for (const m of html.matchAll(/<input type="hidden" name="([^"]+)"[^>]*?value="([^"]*)"/g)) body.set(m[1]!, decode(m[2]!));
-  body.set('__EVENTTARGET', target);
-  body.set('__EVENTARGUMENT', '');
-  const cookie = page.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
-  const res = await fetch(pageUrl, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie }, body });
-  if (!res.ok) throw new Error(`POST ${pageUrl} ${target} -> HTTP ${res.status}`);
-  const data = new Uint8Array(await res.arrayBuffer());
-  // A failed postback answers 200 with an HTML error page, so require a zip container (xlsx).
-  if (data[0] !== 0x50 || data[1] !== 0x4b) throw new Error(`POST ${pageUrl} ${target} did not return a spreadsheet`);
-  return data;
-}
-
-const get = async (name: string, url: string): Promise<FetchedFile> => ({ name, url, data: await download(url) });
-const post = async (name: string, url: string, target: string): Promise<FetchedFile> => ({ name, url, data: await postbackDownload(url, target) });
 
 export const AL_ZIP = '2026GeneralElectionPrecinctResults.zip';
 export const AL_EXPORT = 'ElectionNightExport.xlsx';
@@ -44,12 +25,8 @@ const NE = 'https://electionresults.nebraska.gov';
 const NM = 'https://electionresults.sos.nm.gov';
 const SW_EXPORT = 'ctl00$NavLinks$lnkbtnSWExport';
 
-interface StateSource {
-  notes: string;
-  files: () => Promise<FetchedFile[]>;
-}
-
 export const STATE_SOURCES: Record<string, StateSource> = {
+  ...GROUP2_SOURCES,
   'al-sos-2026': {
     notes:
       "Alabama Secretary of State, 2026 general: precinct-level results (one .xls per county, posted November 2026) and the election-night results export (last updated 2026-11-04, before provisional ballots), used only as the statewide check total.",

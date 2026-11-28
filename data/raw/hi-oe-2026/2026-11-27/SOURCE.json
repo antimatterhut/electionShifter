@@ -1,0 +1,49 @@
+{
+  "source_id": "hi-oe-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:32.495Z",
+  "method": "scripted",
+  "urls": [
+    "https://elections.hawaii.gov/wp-content/results/2026%20General/media.txt",
+    "https://elections.hawaii.gov/wp-content/results/2026%20General/summary.txt",
+    "https://elections.hawaii.gov/wp-content/results/2026%20General/coh.pdf",
+    "https://elections.hawaii.gov/wp-content/results/2026%20General/com.pdf",
+    "https://elections.hawaii.gov/wp-content/results/2026%20General/cok.pdf",
+    "https://elections.hawaii.gov/wp-content/results/2026%20General/cch.pdf"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "media.txt",
+      "sha256": "c8cc8576e80bd32161118111e1d353460d0b58a6b0fdd34bddb6e56639ae1a5a",
+      "bytes": 1885088
+    },
+    {
+      "path": "summary.txt",
+      "sha256": "b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4",
+      "bytes": 22026
+    },
+    {
+      "path": "coh.pdf",
+      "sha256": "29743dbcba7a18bf3cf5ba0229a3b097316f4f7cc9dd735a50aa3c930277c0a6",
+      "bytes": 9441
+    },
+    {
+      "path": "com.pdf",
+      "sha256": "0bb3d2fc122afbe65ffc71289acc53e0ef1a802ab7448a80501c1e1e60220d55",
+      "bytes": 15082
+    },
+    {
+      "path": "cok.pdf",
+      "sha256": "dd8e88d93fb7da8c4e78fea291270071d5e3e2c33d38f8a2f2d32badc2c113e7",
+      "bytes": 8592
+    },
+    {
+      "path": "cch.pdf",
+      "sha256": "7102a5a55fe0b12b25c5b3569603b2c3825b0a6876874ef5ccab216ef5135296",
+      "bytes": 23908
+    }
+  ],
+  "notes": "Hawaii Office of Elections, 2026 general, final reports: precinct detail and statewide summary text files, and the four county summary reports (kept as a check)."
+}

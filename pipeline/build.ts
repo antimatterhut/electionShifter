@@ -28,6 +28,15 @@ import { deAdapter } from './sources/de-doe.ts';
 import { resultsExportAdapter } from './sources/results-export.ts';
 import type { ReadFile } from './sources/state-common.ts';
 import { vtAdapter } from './sources/vt-sos.ts';
+import { dcAdapter } from './sources/dc-boe.ts';
+import { hiAdapter } from './sources/hi-oe.ts';
+import { kyAdapter } from './sources/ky-sbe.ts';
+import { maAdapter } from './sources/ma-sos.ts';
+import { mtAdapter, orAdapter } from './sources/mt-or-export.ts';
+import { ndAdapter } from './sources/nd-sos.ts';
+import { nhAdapter } from './sources/nh-sos.ts';
+import { wvAdapter } from './sources/wv-sos.ts';
+import { wyAdapter } from './sources/wy-sos.ts';
 import { tlcAdapter } from './sources/tlc.ts';
 import { STATEWIDE_UNIT, type AdapterResult, type RaceFile, type RaceMapRow, type ReferenceRow } from './types.ts';
 import { assertComplete, tier1, tier2 } from './validate.ts';
@@ -92,15 +101,25 @@ export function writeReference(root: string): string {
   return out;
 }
 
-/** State election office sources (Phase 16). Each adapter reads one or more files of its snapshot. */
+/** State election office sources (Phases 16 and 17). Each adapter reads one or more files of its snapshot. */
 const STATE_ADAPTERS: Record<string, (read: ReadFile, m: RaceMapRow, xw: ReturnType<typeof loadCrosswalk>) => AdapterResult> = {
   'al-sos-2026': alAdapter,
   'ca-sos-2026': caAdapter,
+  'dc-boe-2026': dcAdapter,
   'de-doe-2026': deAdapter,
+  'hi-oe-2026': hiAdapter,
+  'ky-sbe-2026': kyAdapter,
+  'ma-sos-2026': maAdapter,
+  'mt-sos-2026': mtAdapter,
+  'nd-sos-2026': ndAdapter,
   'ne-sos-2026': resultsExportAdapter,
+  'nh-sos-2026': nhAdapter,
   'nm-sos-2026': resultsExportAdapter,
+  'or-sos-2026': orAdapter,
   'sd-sos-2026': resultsExportAdapter,
   'vt-sos-2026': vtAdapter,
+  'wv-sos-2026': wvAdapter,
+  'wy-sos-2026': wyAdapter,
 };
 
 const stable = (n: number) => Number(n.toFixed(4));
@@ -311,7 +330,7 @@ export async function buildAll(root: string): Promise<Map<string, string>> {
     ...readCsv<{ source_id: string; state_po: string; source_label: string; reason: string }>(join(root, 'data/overrides/excluded_rows.csv'))
       .filter((r) => r.source_id.startsWith('medsl') && r.source_id !== MEDSL_PRECINCT_SOURCE_ID)
       .map((r) => `${r.source_id} ${r.state_po} "${r.source_label}": ${r.reason}`),
-    ...unitGaps.map((g) => `${g.source_id} ${g.state_po} unit ${g.unit_id}: ${g.reason}`),
+    ...unitGaps.filter((g) => g.source_id.startsWith('medsl')).map((g) => `${g.source_id} ${g.state_po} unit ${g.unit_id}: ${g.reason}`),
   ];
   out.set(
     'docs/crosscheck-2024.md',

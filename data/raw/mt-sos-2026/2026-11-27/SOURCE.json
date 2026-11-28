@@ -1,0 +1,19 @@
+{
+  "source_id": "mt-sos-2026",
+  "snapshot": "2026-11-27",
+  "retrieved_at": "2026-11-28T00:52:41.340Z",
+  "method": "scripted",
+  "urls": [
+    "https://electionresults.mt.gov/ResultsExport.aspx"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "statewide-by-county.xlsx",
+      "sha256": "f7e9a1d3cda45c3e8f3b4e0ceec43d17a6c9f687e2367693e495bdb4f0214ae0",
+      "bytes": 38956
+    }
+  ],
+  "notes": "Montana Secretary of State results site, 2026 general (the file calls itself unofficial): statewide contests by county (spreadsheet export)."
+}
