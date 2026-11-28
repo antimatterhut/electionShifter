@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-27 by Phase 18 session (Minnesota follow-up)
+Last updated: 2026-11-27 by Phase 19 session
 
 ## Phase checklist
 Legend: [ ] todo, [~] in progress, [x] done
@@ -23,13 +23,28 @@ Legend: [ ] todo, [~] in progress, [x] done
 - [x] 16. 2026 gap states, group 1
 - [x] 17. 2026 gap states, group 2
 - [x] 18. National view
-- [ ] 19. Refresh and certification workflow
+- [x] 19. Refresh and certification workflow
 - [ ] 20. v1 audit
 
 ## Next steps
-Start Phase 19 (refresh and certification workflow) in a new session using KICKOFF_PROMPTS.md. Ten states are still `pending` for 2026 (KS, MI, NJ, WI, IL, ME, MS, NV, NY, TN; see "Waiting on the owner").
+Start Phase 20 (v1 audit) in a new session using KICKOFF_PROMPTS.md. When the Texas canvass is done, the owner can certify by following `docs/REFRESH.md` (see "Waiting on the owner"). Ten states are still `pending` for 2026 (KS, MI, NJ, WI, IL, ME, MS, NV, NY, TN).
 
 ## Last session summary
+**Phase 19: refresh and certification workflow (2026-11-27).**
+- Done: `npm run data:refresh -- --source <id> [--state XX]` adds a complete new snapshot, sets `as_of`, rebuilds, prints a vote report and adds it to `docs/CHANGELOG-DATA.md`; if the build fails, nothing is changed. `docs/REFRESH.md` is the certification procedure. Each page shows "Data last updated" under the sources. README updated.
+- Certification rule, enforced by the build (`pipeline/certify.ts`; D-097, D-099): `certified_source` and `certified_date` (two new `race_map.csv` columns), certified independent totals, passing Tier 2; for feed races, county data dated on or after the certification and no "unofficial" or "election night" wording.
+- **No race changed status and no vote changed.** The manifest differs only in its hash and two corrected dates. Manifest schema unchanged.
+- **The 69 certified 2024 races record the basis they already had (D-098): the MEDSL state file, dated 2025-11-20, not each state's canvass document.** Five MEDSL rows marked certified that fail Tier 2 (President ME, MO; Senate ME, MS, VA) have no certification recorded and stay held back.
+- Live check of the command (in a scratch copy): the feed's `tx.csv` at its latest commit (6bc4020) is byte-identical to ours, so nothing was written. The feed's last results commit is 56b4b49 (Nov. 6); the later one (Nov. 14) is a README change by its message.
+- Rehearsal in a scratch copy with **pretend** data: a simulated post-canvass feed update (download replaced; 7 votes added per candidate per county) and pretend official totals, then the document's steps for all 18 Texas 2026 races. All 18 certified with Tier 2 passing and the full `npm test` passed. The first two attempts failed: my new tests, then one older export test, depended on the current Texas data; fixed. The document's git, deploy and live-page steps were not rehearsed.
+- Bugs fixed, failing test first: `data:reference` rewrote the whole reference file (it would have erased hand-entered totals); the two 2024 Nebraska Senate dates read `20251110`.
+- Tests: full `npm test` passes: 499 vitest and 90 Playwright. New: `tests/unit/certify.test.ts`, `refresh.test.ts`, `tests/data/refresh.test.ts`, `reference-file.test.ts`, `tests/e2e/refresh.spec.ts`.
+- **Existing tests changed** so that golden values stay with the pinned snapshot (`tests/pinned.ts`, `tests/fixtures/pinned/`): `tx.test.ts` (golden values and Tier 1 use pinned races; the 2026 status and date now follow `race_map.csv`; the MEDSL-row test ignores hand-entered rows), `texas-races.test.ts` (golden values pinned; "2024 Railroad Commissioner is unofficial" became "a race with no total on file is unofficial"), and the `map`, `metrics`, `racepicker` and `export` browser tests now see pinned Texas data. `refresh.spec.ts` checks the published data separately.
+- Mocked or stubbed: nothing in the app or data. Refresh tests replace the download and use made-up totals in temporary copies.
+- Not done / uncertain: (1) **Texas can be certified from the document only if the feed publishes post-canvass county results.** If it never does, a developer must add an official county source. (2) The date guard knows when the feed file was fetched, not whether its content is final; the document asks the person to check. (3) The build cannot tell whether a hand-entered total was really copied from the official document. (4) **Tests for other states still state their 2026 races are unofficial with current dates**, so refreshing or certifying them needs a developer first. (5) Refresh of state election office sources was tested only with a stand-in download, never against a real state site. (6) The page does not show the certification source or date; that needs a new manifest field (a §3.6 schema change, so not made). (7) The data tests now take about 100 s locally.
+- Deploy result: Actions run 46108508950 for 7cca608 concluded success. The live manifest and the Texas 2026 Senate file are byte-identical to the committed ones. A headless Chromium visit to five live pages (Texas twice, Nebraska 2024, both national modes) showed the "Data last updated" line, the expected badges and painted maps, Collin's swing still +23.18, and no console or page errors. Seen there: **the default Texas page reads "Data last updated: 2026-11-09"** although its 2026 race is as of Nov. 6, because the 2024 Texas race carries its Nov. 9 retrieval date. The line says it is the newest date of the two races; the per-race dates are in the sources above it.
+
+### Previous session (Phase 18 and Minnesota follow-up)
 **Owner follow-up after Phase 18: Minnesota (2026-11-27).** This replaces what the summary below says about Minnesota and its mosaic counts.
 - Added `2026-MN-us-senate-gen`, missed in Phase 11: one `race_map.csv` row. Unofficial; all 87 counties; county sums equal the feed's statewide row (Tier 1 difference 0). From the same pinned feed snapshot as the other Minnesota races (as of 2026-11-06). No other race file changed. Manifest now has 362 races.
 - Effects: `?state=MN` opens 2024 President vs 2026 U.S. Senate; the Senate-first mosaic is now 26 Senate, Ohio's special and 7 Governor (Governor first is unchanged).
@@ -184,6 +199,8 @@ Start Phase 19 (refresh and certification workflow) in a new session using KICKO
 - Deploy result (Phase 8): Actions run for dcd078c concluded success (full npm test incl. Playwright ran in CI); live URL returns 200.
 
 ## Waiting on the owner
+- **Texas certification:** after the state canvass, follow `docs/REFRESH.md`. As of 2026-11-27 the community feed has no results newer than Nov. 6.
+- **Confirm D-098:** whether the 2024 races may stay certified on the MEDSL state file, or each needs the state's own canvass recorded.
 - Phase 17 pending states: to add **ME, MS, NV, NY or TN**, download the official 2026 general county files (Maine: town tabulations) in a browser into `data/inbox/`. **IL**: revisit after the State Board certifies (next meeting 2026-12-04); it may then be fetchable by script.
 - Phase 16 pending states: to add **KS, MI or WI**, download the official 2026 general county file in a browser into `data/inbox/` (WI: the Elections Commission county-by-county report after certification; KS: the Secretary of State precinct or county files). **NJ**: revisit once the Division of Elections posts the official county files.
 - Earlier items: none open. Owner answered after Phase 12: MEDSL repo use with citation is approved (§9 item 6 resolved); `data/inbox/` stays as is; VA President may be emitted as unofficial.
