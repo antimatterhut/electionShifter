@@ -191,11 +191,11 @@ States by status: ok 38, partial 1, pending 11, statewide_only 1.
 | 2026-MN-us-senate-gen | 87 | pass | pending | 0 |
 | 2026-MT-supreme-court-seat-4-gen | 56 | pass | pending | 0 |
 | 2026-MT-us-senate-gen | 56 | pass | pending | 0 |
-| 2026-NC-court-of-appeals-seat-01-gen | 100 | pass | pending | 0 |
-| 2026-NC-court-of-appeals-seat-02-gen | 100 | pass | pending | 0 |
-| 2026-NC-court-of-appeals-seat-03-gen | 100 | pass | pending | 0 |
-| 2026-NC-supreme-court-seat-01-gen | 100 | pass | pending | 0 |
-| 2026-NC-us-senate-gen | 100 | pass | pending | 0 |
+| 2026-NC-court-of-appeals-seat-01-gen | 100 | pass | pending | 0.0004 |
+| 2026-NC-court-of-appeals-seat-02-gen | 100 | pass | pending | 0.0004 |
+| 2026-NC-court-of-appeals-seat-03-gen | 100 | pass | pending | 0.0004 |
+| 2026-NC-supreme-court-seat-01-gen | 100 | pass | pending | 0.0004 |
+| 2026-NC-us-senate-gen | 100 | pass | pending | 0.0082 |
 | 2026-ND-agriculture-commissioner-gen | 53 | pass | pending | 0 |
 | 2026-ND-attorney-general-gen | 53 | pass | pending | 0 |
 | 2026-ND-public-service-commission-gen | 53 | pass | pending | 0 |

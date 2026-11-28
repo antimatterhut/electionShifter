@@ -1,0 +1,25 @@
+{
+  "source_id": "nc-sbe-2026",
+  "snapshot": "2026-11-28",
+  "retrieved_at": "2026-11-28T09:32:46.979Z",
+  "method": "scripted",
+  "urls": [
+    "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip",
+    "https://er.ncsbe.gov/enr/20261103/data/results_0.txt"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "results_pct_20261103.zip",
+      "sha256": "4fcc5999bbafe8f6e3e350632fa9f7f6009e10b00e14df2d4f86d095cc90fc8c",
+      "bytes": 2240941
+    },
+    {
+      "path": "results_0.txt",
+      "sha256": "bff9b35e0b5875bccd4015f48e3212b65270cce38843d94d7810f9e9e1f0c446",
+      "bytes": 197630
+    }
+  ],
+  "notes": "North Carolina State Board of Elections, 2026 general: the precinct results file (every contest, precinct and county) and the statewide file behind the results site (marked unofficial), used only as the statewide check total."
+}

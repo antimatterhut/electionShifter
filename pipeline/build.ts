@@ -35,6 +35,7 @@ import { hiAdapter } from './sources/hi-oe.ts';
 import { kyAdapter } from './sources/ky-sbe.ts';
 import { maAdapter } from './sources/ma-sos.ts';
 import { mtAdapter, orAdapter } from './sources/mt-or-export.ts';
+import { ncAdapter } from './sources/nc-sbe.ts';
 import { ndAdapter } from './sources/nd-sos.ts';
 import { nhAdapter } from './sources/nh-sos.ts';
 import { wvAdapter } from './sources/wv-sos.ts';
@@ -119,6 +120,7 @@ const STATE_ADAPTERS: Record<string, (read: ReadFile, m: RaceMapRow, xw: ReturnT
   'ky-sbe-2026': kyAdapter,
   'ma-sos-2026': maAdapter,
   'mt-sos-2026': mtAdapter,
+  'nc-sbe-2026': ncAdapter,
   'nd-sos-2026': ndAdapter,
   'ne-sos-2026': resultsExportAdapter,
   'nh-sos-2026': nhAdapter,

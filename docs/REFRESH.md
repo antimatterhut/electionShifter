@@ -177,7 +177,7 @@ Set `status` back to `unofficial`, empty `certified_source` and `certified_date`
 
 The same rules and the same build checks apply to every state. **The test suite is only prepared for Texas:** several
 tests of other states state that their 2026 races are unofficial and give their current dates (in
-`tests/data/states-2026.test.ts`, `states-gap.test.ts`, `states-gap-group2.test.ts`, `alaska.test.ts` and
+`tests/data/states-2026.test.ts`, `nc-sbe.test.ts`, `states-gap.test.ts`, `states-gap-group2.test.ts`, `alaska.test.ts` and
 `new-england.test.ts`, and some browser tests). Refreshing or certifying those states needs a developer to bind those
 tests to their snapshots first, as `tests/pinned.ts` does for Texas.
 

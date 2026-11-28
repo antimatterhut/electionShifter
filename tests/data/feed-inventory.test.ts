@@ -51,7 +51,9 @@ describe('2026 feed inventory', () => {
     expect(files.length).toBeGreaterThan(20);
     let found = 0;
     for (const file of files) {
-      const mapped = new Set(map.filter((m) => m.source_id === 'pushbuild-2026' && m.source_file === file).map((m) => m.source_contest));
+      // North Carolina is built from the State Board of Elections, which uses the same contest names (D-106).
+      const mine = (m: RaceMapRow) => (file === 'nc.csv' ? m.source_id === 'nc-sbe-2026' : m.source_id === 'pushbuild-2026' && m.source_file === file);
+      const mapped = new Set(map.filter(mine).map((m) => m.source_contest));
       // Alaska is built from the Division of Elections file, not the feed (D-073).
       if (file === 'ak.csv') continue;
       for (const contest of statewideContests(csv<Row>(join(dir, file)))) {

@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-27 by bug-fix session (legend labels)
+Last updated: 2026-11-28 by bug-fix session (North Carolina counties)
 
 ## Phase checklist
 Legend: [ ] todo, [~] in progress, [x] done
@@ -28,6 +28,9 @@ Legend: [ ] todo, [~] in progress, [x] done
 
 ## Bug fixes after v1
 - **Raw-vote legend labels overlapped (fixed 2026-11-27).** Large scales printed their numbers on top of each other, because the first and last labels were shifted into their neighbors and log-scale ticks sit closer than full numbers are wide. Labels are now all centered on their ticks, abbreviated (10k, 1M) in state views as already done nationally (the PNG export too), and staggered on two rows on the page. `tests/e2e/legend.spec.ts` checks 1280, 820, 390 and 360 px (6 of its 8 tests failed before the fix). Not checked below 360 px or outside Chromium. Full `npm test` passed. Deploy: Actions run 46116592854 for 866d941 concluded success, the live URL returned 200, `npm run test:live` passed 29 of 29 and the legend tests passed 8 of 8 against the live site.
+
+- **Four North Carolina counties showed each other's 2026 results (fixed 2026-11-28).** Reported for Martin County. The community feed had McDowell's results under Martin, Macon's under McDowell, Madison's under Macon and Martin's under Madison, in all five races. Confirmed against the State Board of Elections' precinct file and the county names in the feed's local contests. On the owner's choice (D-106) the five races now come from the Board (`nc-sbe-2026`, as of 2026-11-13, still unofficial); the other 96 counties changed by at most 1.7% in total votes. `tests/data/nc-sbe.test.ts` (4 tests) failed before the fix. **Existing tests changed because the source changed:** `states-2026.test.ts` expects the new as-of date for North Carolina and leaves it out of the feed-sum check (the new test checks it against the Board's file); `feed-inventory.test.ts` matches the feed's `nc.csv` contests to the `nc-sbe-2026` rows.
+  - **Still open:** other feed states have not been checked against an official county file. A search of the feed's local contest names found no other whole-county swap, but only Arkansas and Indiana name their counties often enough to judge (a few Colorado, Iowa, Idaho and South Carolina contests name another county; they look like districts that cross county lines, unverified). Some counties have unusually low 2026 turnout against 2024 (for example Archuleta and Montrose, Colorado), which may be incomplete counts; not investigated.
 
 ## Next steps
 All planned phases are done. What stands between this and the full Definition of Done is two owner or architect

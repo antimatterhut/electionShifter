@@ -14,6 +14,8 @@ export const AL_EXPORT = 'ElectionNightExport.xlsx';
 export const DE_FILE = 'Election_ByCountyWithWilmington_ID_GE2026.json';
 export const VT_ELECTION_FILE = 'election.json';
 export const VT_RESULTS_FILE = 'statewide.json';
+export const NC_ZIP = 'results_pct_20261103.zip';
+export const NC_STATEWIDE = 'results_0.txt';
 /** California contest slugs in the Secretary of State's results API; one file per contest, every county plus statewide. */
 export const CA_CONTESTS = [
   'governor', 'lieutenant-governor', 'secretary-of-state', 'controller', 'treasurer', 'attorney-general',
@@ -46,6 +48,14 @@ export const STATE_SOURCES: Record<string, StateSource> = {
   'de-doe-2026': {
     notes: 'Delaware Department of Elections, 2026 general: results by county (marked "OFFICIAL RESULTS" by the Department), including its statewide column.',
     files: async () => [await get(DE_FILE, `https://elections.delaware.gov/results/enr/${DE_FILE}`)],
+  },
+  'nc-sbe-2026': {
+    notes:
+      'North Carolina State Board of Elections, 2026 general: the precinct results file (every contest, precinct and county) and the statewide file behind the results site (marked unofficial), used only as the statewide check total.',
+    files: async () => [
+      await get(NC_ZIP, `https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/${NC_ZIP}`),
+      await get(NC_STATEWIDE, `https://er.ncsbe.gov/enr/20261103/data/${NC_STATEWIDE}`),
+    ],
   },
   'ne-sos-2026': {
     notes: 'Nebraska Secretary of State results site, 2026 general: statewide contests by county (spreadsheet export) and statewide totals (CSV export).',

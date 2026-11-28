@@ -202,11 +202,11 @@ total of the same source (MASTER_PLAN §6).
 | 2026-MN-us-senate-gen | 2026-11-06 | pass | pending |
 | 2026-MT-supreme-court-seat-4-gen | 2026-11-20 | pass | pending |
 | 2026-MT-us-senate-gen | 2026-11-20 | pass | pending |
-| 2026-NC-court-of-appeals-seat-01-gen | 2026-11-06 | pass | pending |
-| 2026-NC-court-of-appeals-seat-02-gen | 2026-11-06 | pass | pending |
-| 2026-NC-court-of-appeals-seat-03-gen | 2026-11-06 | pass | pending |
-| 2026-NC-supreme-court-seat-01-gen | 2026-11-06 | pass | pending |
-| 2026-NC-us-senate-gen | 2026-11-06 | pass | pending |
+| 2026-NC-court-of-appeals-seat-01-gen | 2026-11-13 | pass | pending |
+| 2026-NC-court-of-appeals-seat-02-gen | 2026-11-13 | pass | pending |
+| 2026-NC-court-of-appeals-seat-03-gen | 2026-11-13 | pass | pending |
+| 2026-NC-supreme-court-seat-01-gen | 2026-11-13 | pass | pending |
+| 2026-NC-us-senate-gen | 2026-11-13 | pass | pending |
 | 2026-ND-agriculture-commissioner-gen | 2026-11-27 | pass | pending |
 | 2026-ND-attorney-general-gen | 2026-11-27 | pass | pending |
 | 2026-ND-public-service-commission-gen | 2026-11-27 | pass | pending |

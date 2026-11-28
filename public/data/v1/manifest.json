@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "geo_version": "2025c",
-  "build_hash": "3d7a4118b6815caf023c7f00fcda36751166b6d4b7c50f82a57585d3f37ce86e",
+  "build_hash": "07be40fd7455482af8988ddd8b7c6da80d77d261b887c72baead3f882d81c6ea",
   "races": [
     {
       "race_id": "2024-AK-president-gen",
@@ -6825,20 +6825,20 @@
       "seat": "Seat 01",
       "stage": "gen",
       "status": "unofficial",
-      "as_of": "2026-11-06",
+      "as_of": "2026-11-13",
       "source_ids": [
-        "pushbuild-2026"
+        "nc-sbe-2026"
       ],
-      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "source_label": "North Carolina State Board of Elections precinct results summed to counties",
       "file": "races/2026/NC/2026-NC-court-of-appeals-seat-01-gen.json",
       "unit_count": 100,
       "has_dem": true,
       "has_rep": true,
-      "method_note": null,
+      "method_note": "County values come from the precinct file dated Nov. 13. The statewide check total is the Board's later statewide count (Nov. 24), so totals differ by a few votes. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
-        "max_diff_pct": 0
+        "max_diff_pct": 0.0004
       }
     },
     {
@@ -6851,20 +6851,20 @@
       "seat": "Seat 02",
       "stage": "gen",
       "status": "unofficial",
-      "as_of": "2026-11-06",
+      "as_of": "2026-11-13",
       "source_ids": [
-        "pushbuild-2026"
+        "nc-sbe-2026"
       ],
-      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "source_label": "North Carolina State Board of Elections precinct results summed to counties",
       "file": "races/2026/NC/2026-NC-court-of-appeals-seat-02-gen.json",
       "unit_count": 100,
       "has_dem": true,
       "has_rep": true,
-      "method_note": null,
+      "method_note": "County values come from the precinct file dated Nov. 13. The statewide check total is the Board's later statewide count (Nov. 24), so totals differ by a few votes. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
-        "max_diff_pct": 0
+        "max_diff_pct": 0.0004
       }
     },
     {
@@ -6877,20 +6877,20 @@
       "seat": "Seat 03",
       "stage": "gen",
       "status": "unofficial",
-      "as_of": "2026-11-06",
+      "as_of": "2026-11-13",
       "source_ids": [
-        "pushbuild-2026"
+        "nc-sbe-2026"
       ],
-      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "source_label": "North Carolina State Board of Elections precinct results summed to counties",
       "file": "races/2026/NC/2026-NC-court-of-appeals-seat-03-gen.json",
       "unit_count": 100,
       "has_dem": true,
       "has_rep": true,
-      "method_note": null,
+      "method_note": "County values come from the precinct file dated Nov. 13. The statewide check total is the Board's later statewide count (Nov. 24), so totals differ by a few votes. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
-        "max_diff_pct": 0
+        "max_diff_pct": 0.0004
       }
     },
     {
@@ -6903,20 +6903,20 @@
       "seat": "Seat 01",
       "stage": "gen",
       "status": "unofficial",
-      "as_of": "2026-11-06",
+      "as_of": "2026-11-13",
       "source_ids": [
-        "pushbuild-2026"
+        "nc-sbe-2026"
       ],
-      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "source_label": "North Carolina State Board of Elections precinct results summed to counties",
       "file": "races/2026/NC/2026-NC-supreme-court-seat-01-gen.json",
       "unit_count": 100,
       "has_dem": true,
       "has_rep": true,
-      "method_note": null,
+      "method_note": "County values come from the precinct file dated Nov. 13. The statewide check total is the Board's later statewide count (Nov. 24), so totals differ by a few votes. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
-        "max_diff_pct": 0
+        "max_diff_pct": 0.0004
       }
     },
     {
@@ -6929,20 +6929,20 @@
       "seat": null,
       "stage": "gen",
       "status": "unofficial",
-      "as_of": "2026-11-06",
+      "as_of": "2026-11-13",
       "source_ids": [
-        "pushbuild-2026"
+        "nc-sbe-2026"
       ],
-      "source_label": "North Carolina State Board of Elections election night feed via pushbuild/us-2026-election-results",
+      "source_label": "North Carolina State Board of Elections precinct results summed to counties",
       "file": "races/2026/NC/2026-NC-us-senate-gen.json",
       "unit_count": 100,
       "has_dem": true,
       "has_rep": true,
-      "method_note": null,
+      "method_note": "County values come from the precinct file dated Nov. 13. The statewide check total is the Board's later statewide count (Nov. 24), so totals differ by a few votes. Unofficial here until certification is checked.",
       "validation": {
         "tier1": "pass",
         "tier2": "pending",
-        "max_diff_pct": 0
+        "max_diff_pct": 0.0082
       }
     },
     {

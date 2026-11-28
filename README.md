@@ -211,7 +211,7 @@ Phase 16 (2026 results from state election offices: AL, CA, DE, NE, NM, SD, VT):
 Phase 17 (2026 results from state election offices: HI, KY, MA, MT, ND, NH, OR, WV, WY and the DC Board of Elections):
 - The same command stores their files: `npm run data:fetch:state -- YYYY-MM-DD <source_id>` with `dc-boe-2026`,
   `hi-oe-2026`, `ky-sbe-2026`, `ma-sos-2026`, `mt-sos-2026`, `nd-sos-2026`, `nh-sos-2026`, `or-sos-2026`,
-  `wv-sos-2026` or `wy-sos-2026`. Give a source id: without one the command fetches all 17 state sources and stops at
+  `wv-sos-2026` or `wy-sos-2026`. Give a source id: without one the command fetches all 18 state sources and stops at
   the first snapshot that already exists. Addresses are in `pipeline/fetch/states-2026-group2.ts`; the West Virginia
   election number there is the one linked from sos.wv.gov for this election.
 - After a new snapshot, update `as_of` (and the Montana precinct count in `method_note`) in `race_map.csv`, then run
@@ -222,6 +222,12 @@ Phase 17 (2026 results from state election offices: HI, KY, MA, MT, ND, NH, OR, 
   `nd-sos.ts` reads the results service's JSON; `wv-sos.ts` the XML and CSV reports; `dc-boe.ts` the precinct CSV.
 - Illinois, Maine, Mississippi, Nevada, New York and Tennessee are `pending`; the reason for each is in
   `data/overrides/coverage_notes.csv`. A site that refuses scripted requests is not worked around.
+
+North Carolina 2026 (State Board of Elections, not the community feed, which had four counties rotated):
+- Source `nc-sbe-2026`: the precinct results zip (summed to counties by `pipeline/sources/nc-sbe.ts`) and the
+  statewide file of the results site, used as the check total. Refresh with
+  `npm run data:refresh -- --source nc-sbe-2026 --as-of YYYY-MM-DD`. `tests/data/nc-sbe.test.ts` pins the 2026-11-28
+  snapshot's date and four counties' votes.
 
 Party alignment (owner-approved only): `data/overrides/alignment.csv` (`race_id, candidate_id, aligned, approved`) says
 which side a candidate counts on in margin views when that differs from the listed party: `D`, `R`, or `O` for neither

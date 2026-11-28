@@ -97,14 +97,15 @@ describe('emitted races', () => {
       expect(() => assertComplete(r), m.race_id).not.toThrow();
       expect(m.validation.tier1, m.race_id).toBe('pass');
       expect(m.status, m.race_id).toBe('unofficial');
-      expect(m.as_of, m.race_id).toBe('2026-11-06');
+      expect(m.as_of, m.race_id).toBe(m.state_po === 'NC' ? '2026-11-13' : '2026-11-06');
     }
   });
 
   it('county sums reproduce the feed statewide row, recomputed here without the pipeline', () => {
     const dir = latestSnapshot(join(root, 'data/raw'), 'pushbuild-2026');
     const byFile = new Map<string, Record<string, string>[]>();
-    for (const m of emitted) {
+    // North Carolina is no longer read from the feed (D-106); tests/data/nc-sbe.test.ts checks it against its source.
+    for (const m of emitted.filter((x) => x.state_po !== 'NC')) {
       const mm = map.find((x) => x.race_id === m.race_id)!;
       if (!byFile.has(mm.source_file)) byFile.set(mm.source_file, csv<Record<string, string>>(join('data/raw/pushbuild-2026', dir.split(/[\\/]/).pop()!, mm.source_file)));
       const rows = byFile.get(mm.source_file)!.filter((r) => r.state === mm.state_po && r.contest === mm.source_contest);
