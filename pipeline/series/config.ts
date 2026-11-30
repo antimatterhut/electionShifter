@@ -48,6 +48,8 @@ export interface SeriesConfig {
   default_metro?: string;
   rings?: { metro: string; groups: RingConfig[] };
   highlights?: string[];
+  /** Highlighted counties labeled on statewide maps: all (default), or only those outside the default metro. */
+  statewide_labels?: 'all' | 'outside_metro';
   counter_current?: [string, string];
   growth?: [string, string];
   retention?: [string, string];
@@ -77,6 +79,7 @@ export function checkConfig(c: SeriesConfig, stateCounties: readonly string[]): 
     if (new Set(list).size !== list.length) fail(`${where}: a county is listed twice`);
   };
   counties(c.highlights ?? [], 'highlights');
+  if (c.statewide_labels !== undefined && !['all', 'outside_metro'].includes(c.statewide_labels)) fail(`unknown statewide_labels "${c.statewide_labels}"`);
   for (const [id, m] of Object.entries(c.metros ?? {})) {
     if ((m.cbsa === undefined) === (m.counties === undefined)) fail(`metro ${id} needs either "cbsa" or "counties"`);
     if (m.counties !== undefined && m.source_url === undefined) fail(`metro ${id}: a county list needs a source_url`);

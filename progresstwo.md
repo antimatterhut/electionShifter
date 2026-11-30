@@ -87,3 +87,40 @@
 ### 2026-11-29 23:35: Phase 2 verified
 - Full `npm test` passed: verify OK, 618 vitest, 127 Playwright (the browser tests are this phase's other-state check).
   No existing assertion was changed.
+
+### 2026-11-29 23:36: Phase 2 deployed
+- Commit 4acfc07; Actions run 46374828012 concluded success; the live URL returned 200 and the live manifest is
+  byte-identical to the committed one.
+
+### 2026-11-30 01:43: Phase 3, tasks 1 to 4 (rendering and sample maps)
+- Changed: Source Sans 3 (3.052R, OFL) in `assets/fonts/` with license and checksums; `pipeline/lib/font.ts`
+  (text widths); `pipeline/series/render/{theme,layout,legend,map,labels,png}.ts` plus `svg.ts`, `geometry.ts` and
+  `countymap.ts`, which the plan did not name; `pipeline/series/build.ts`; `npm run series:build`;
+  `data/series/NC/series.json`; optional `statewide_labels` setting; README; tests
+  `tests/unit/series-render.test.ts` and `tests/data/series-images.test.ts`. No new npm dependency.
+- Point scale adjusted once, as the plan allows: edges 1, 3, 6, 10, 15, 20, 30, 40 (the web app ends 15, 25, 40, 60).
+  Across all seven pairs, swing and trend values above 40 are 8 of 2,226 and none is above 60.
+- Samples in `output/` (not committed): `ga_swing_2020_2024`, `ga_swing_metro_2020_2024`,
+  `ga_swing_2024_2026`, `ga_swing_metro_2024_2026`, `ga_swing_2020_2024_labels_outside_metro`,
+  `nc_swing_2020_2024`.
+- Visual check (each PNG opened):
+  - Fixed: long leader lines on the statewide map and a Rockdale label beside its county; a two-sentence status line
+    repeated for each year. A setting with short leader lines was tried and rejected: it put the Fulton label on a
+    neighboring county of the other color.
+  - Metro maps and North Carolina: legend, labels and footer legible; no overlap; all 29 metro labels on their
+    counties. White halo text stays readable on the darkest fills used.
+  - Statewide with all ten labels: no overlap; Houston, Forsyth, Fulton and Fayette have leader lines across other
+    counties (Houston's and Forsyth's are long).
+  - Statewide with only the four non-metro labels: cleaner; Houston's label sits partly on its neighbor.
+  - The red steps for 6 to 10 and 10 to 15 points are hard to tell apart (the web app's ramp, reused by the plan).
+- Checked by tests: 159 county paths (29 on metro maps); hand-checked fills; title, subtitle, legend, source and
+  status; UNOFFICIAL exactly when an input is unofficial; midterm note only on pairs with 2026; labels never overlap
+  on any of the 14 swing maps; in Chromium, text widths equal the measured widths, all text is on the page and label
+  text is inside its box; SVG rebuild byte-identical; PNG 1600 wide; North Carolina draws 100 counties.
+- Problems and fixes: (1) Label placement took about 12 seconds per map (every candidate tested against every county
+  boundary); it now skips counties by bounding box: 14 maps in about 8 seconds, byte-identical. (2) Label boxes
+  differed between maps because "D+88.8" is wider than "R+88.8"; room for both is reserved (test failed first).
+  (3) Two words in code matched candidate surnames; reworded.
+- Full `npm test` passed: verify OK, 653 vitest, 127 Playwright. No existing assertion was changed.
+- Open, for the owner: approve the look; choose all ten labels (current default) or only those outside the metro.
+- Next: **stop.** Phase 4 starts after approval.

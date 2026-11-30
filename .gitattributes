@@ -8,3 +8,6 @@ docs/crosscheck-2024.md text eol=lf
 docs/coverage-2026.md text eol=lf
 docs/coverage-2024-statewide.md text eol=lf
 docs/unofficial-races.md text eol=lf
+assets/fonts/*.ttf binary
+assets/fonts/*.woff2 binary
+assets/fonts/LICENSE.md -text

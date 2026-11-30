@@ -1,0 +1,19 @@
+{
+  "state": "NC",
+  "slug": "north-carolina",
+  "name": "North Carolina",
+  "elections": [
+    {
+      "id": "2020P", "year": 2020, "office": "president", "label": "2020 President",
+      "source": "medsl-countypres", "official": "fec",
+      "certification": { "by": "Federal Election Commission, Federal Elections 2020", "date": "2022-10" }
+    },
+    {
+      "id": "2024P", "year": 2024, "office": "president", "label": "2024 President",
+      "source": "medsl-countypres", "official": "fec",
+      "certification": { "by": "Federal Election Commission, official 2024 presidential results", "date": "2025-01-16" }
+    }
+  ],
+  "pairs": [["2020P", "2024P"]],
+  "midterm_trend": "state"
+}

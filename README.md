@@ -251,6 +251,12 @@ snapshot under `data/raw/` and refuses to overwrite one:
 election's county sums against official statewide totals (it fails if one is over the tolerance) and writes CSV
 tables to `output/georgia/tables/`. `output/` is not committed.
 
+`npm run series:build -- --state GA` draws the series' images as SVG and PNG under `output/georgia/<type>/`
+(needs `npx playwright install chromium`). So far the types are `swing` and `metro_swing`. Options:
+`--only swing`, `--pair 2020P,2024P`, `--metro arc11`, `--labels outside_metro` (statewide maps label only
+highlighted counties outside the metro). A state is configured by `data/series/<ST>/series.json`; Alaska,
+Connecticut, Maine, Missouri and Rhode Island are not supported.
+
 ## Status
 v1 audit done (Phase 20). All planned phases are built. Not everything in the Definition of Done is met; read
 `docs/V1_AUDIT.md`. In short: no 2026 race is certified yet, several states are still missing, some 2024 races have
