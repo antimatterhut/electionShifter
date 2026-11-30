@@ -247,6 +247,10 @@ snapshot under `data/raw/` and refuses to overwrite one:
 | `npm run series:fetch:omb` | Metro area counties (OMB, July 2023) |
 | `npm run series:fetch:census-500k` | 1:500,000 county boundaries |
 
+`npm run series:check -- --state GA` loads the series defined in `data/series/GA/series.json`, checks every
+election's county sums against official statewide totals (it fails if one is over the tolerance) and writes CSV
+tables to `output/georgia/tables/`. `output/` is not committed.
+
 ## Status
 v1 audit done (Phase 20). All planned phases are built. Not everything in the Definition of Done is met; read
 `docs/V1_AUDIT.md`. In short: no 2026 race is certified yet, several states are still missing, some 2024 races have

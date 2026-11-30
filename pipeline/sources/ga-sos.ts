@@ -58,7 +58,8 @@ export function parseResultsPage(bytes: Uint8Array): ResultsPage {
       const where = `${locality}, ${name}`;
       const options = (b.summaryResults?.ballotOptions ?? []).map((o) => {
         const published = o.name[0]!.text;
-        const party = o.party?.abbreviation ?? '';
+        // Counties differ ("Rep", "REP"), and some leave the field blank with the party only in the name.
+        const party = o.party?.abbreviation || (/\((Rep|Dem|Lib|Grn|Ind)\)/i.exec(published)?.[1] ?? '');
         const clean = published.replace(/(\s*\((?:I|Rep|Dem|Lib|Grn|Ind)\))+\s*$/i, '').trim();
         return { name: clean, party, votes: count(o.voteCount, where) };
       });

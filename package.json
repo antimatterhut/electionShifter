@@ -29,6 +29,7 @@
     "series:fetch:fec": "node pipeline/cli.ts fetch-fec",
     "series:fetch:ga-sos": "node pipeline/cli.ts fetch-ga-sos",
     "series:fetch:acs": "node pipeline/cli.ts fetch-acs",
+    "series:check": "node pipeline/series/cli.ts check",
     "data:build": "node pipeline/cli.ts build",
     "data:verify": "node pipeline/cli.ts verify"
   },

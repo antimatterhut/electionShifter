@@ -1,0 +1,69 @@
+{
+  "state": "GA",
+  "slug": "georgia",
+  "name": "Georgia",
+  "elections": [
+    {
+      "id": "2008P", "year": 2008, "office": "president", "label": "2008 President",
+      "source": "medsl-countypres", "official": "fec",
+      "certification": { "by": "Federal Election Commission, Federal Elections 2008", "date": "2009-07" }
+    },
+    {
+      "id": "2012P", "year": 2012, "office": "president", "label": "2012 President",
+      "source": "medsl-countypres", "official": "fec",
+      "certification": { "by": "Federal Election Commission, Federal Elections 2012", "date": "2013-07" }
+    },
+    {
+      "id": "2016P", "year": 2016, "office": "president", "label": "2016 President",
+      "source": "medsl-countypres", "official": "fec",
+      "certification": { "by": "Federal Election Commission, Federal Elections 2016", "date": "2017-12" }
+    },
+    {
+      "id": "2020P", "year": 2020, "office": "president", "label": "2020 President",
+      "source": "medsl-countypres", "official": "fec",
+      "certification": { "by": "Federal Election Commission, Federal Elections 2020", "date": "2022-10" }
+    },
+    {
+      "id": "2024P", "year": 2024, "office": "president", "label": "2024 President",
+      "source": "medsl-countypres", "official": "fec",
+      "certification": { "by": "Federal Election Commission, official 2024 presidential results", "date": "2025-01-16" }
+    },
+    {
+      "id": "2026S", "year": 2026, "office": "us-senate", "label": "2026 U.S. Senate", "midterm": true,
+      "source": "ga-sos", "contest": "US Senate", "official": "ga-sos",
+      "certification": { "by": "Georgia Secretary of State", "date": "2026-11-20" }
+    }
+  ],
+  "pairs": [
+    ["2008P", "2012P"],
+    ["2012P", "2016P"],
+    ["2016P", "2020P"],
+    ["2020P", "2024P"],
+    ["2024P", "2026S"],
+    ["2012P", "2024P"],
+    ["2008P", "2026S"]
+  ],
+  "midterm_trend": "state",
+  "metros": {
+    "msa29": { "label": "Atlanta metro", "cbsa": "12060" },
+    "arc11": {
+      "label": "Atlanta Region",
+      "counties": ["13057", "13063", "13067", "13089", "13097", "13113", "13117", "13121", "13135", "13151", "13247"],
+      "source_url": "https://atlantaregional.org/about-arc/"
+    }
+  },
+  "default_metro": "msa29",
+  "rings": {
+    "metro": "msa29",
+    "groups": [
+      { "id": "core", "label": "Core", "counties": ["13063", "13089", "13121"] },
+      { "id": "inner", "label": "Inner suburbs", "counties": ["13067", "13097", "13135", "13151", "13247"] },
+      { "id": "outer", "label": "Outer metro", "rest": true }
+    ]
+  },
+  "highlights": ["13135", "13121", "13117", "13067", "13151", "13113", "13153", "13051", "13303", "13073"],
+  "counter_current": ["2012P", "2024P"],
+  "growth": ["2008P", "2024P"],
+  "retention": ["2024P", "2026S"],
+  "survey": { "population_start": 2012, "population_end": 2024, "attainment": 2024 }
+}

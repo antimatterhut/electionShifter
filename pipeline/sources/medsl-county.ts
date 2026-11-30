@@ -147,7 +147,7 @@ function addEmptyCell(cells: Map<string, Cell>, unit_id: string, candidate: stri
 let parsed: { text: string; rows: Record<string, string>[] } | null = null;
 
 /** Parse the file once for all states (a build reads the same file for every state's race). */
-function parsedRows(tabText: string): Record<string, string>[] {
+export function medslCountyRows(tabText: string): Record<string, string>[] {
   if (parsed === null || parsed.text !== tabText) {
     parsed = { text: tabText, rows: parse(tabText, { columns: true, delimiter: '\t', skip_empty_lines: true, relax_quotes: true }) as Record<string, string>[] };
   }
@@ -160,7 +160,7 @@ function parsedRows(tabText: string): Record<string, string>[] {
  * (as a write-in style party), not to a candidate. The file has no statewide row, so `statewide` is empty.
  */
 export function medslCountyAdapter(tabText: string, m: RaceMapRow, xw: Crosswalk): AdapterResult {
-  const src = parsedRows(tabText);
+  const src = medslCountyRows(tabText);
   const cells = newCells();
   const countyTotals = new Map<string, Set<number>>();
   for (const r of src) {

@@ -51,3 +51,39 @@
   tests draw other states' maps, which is this phase's other-state check. No existing assertion was changed.
 - Open: nothing in Phase 1.
 - Next: commit, push, check the deploy; then Phase 2, task 1 (series configuration).
+
+### 2026-11-29 23:20: Phase 1 deployed
+- Commit b3fe9d5; Actions run 46373815046 concluded success; the live URL returned 200 and the live manifest is
+  byte-identical to the committed one.
+
+### 2026-11-29 23:33: Phase 2, tasks 1 to 4 (configuration, loader, math, tables)
+- Changed: `data/series/GA/series.json`; `pipeline/series/{config,load,check,compute,tables,cli}.ts`;
+  `src/domain/series.ts`; `npm run series:check`; README; tests `tests/unit/series-math.test.ts` and
+  `tests/data/series-ga.test.ts`. `compute.ts` and `cli.ts` are two files the plan did not name. The county-file row
+  parser in `medsl-county.ts` is now exported. No schema change, no change to the web app.
+- Regions: `msa29` is read from the OMB file (code 12060); `arc11` is the list on
+  https://atlantaregional.org/about-arc/ (read 2026-11-29); rings 3, 5 and 21.
+- Checked:
+  - Six elections, each the same 159 counties, no nulls; D, R and all votes equal an independent recount from the raw
+    files for every county and year (including 2020's summed vote modes).
+  - Statewide, county sums minus official (D / R / all votes): 2008 +14 / -15 / +792; 2012 0 / 0 / 0;
+    2016 0 / 0 / -21; 2020 **+874** / -17 / -1,478; 2024 0 / 0 / -858; 2026 0 / 0 / 0. All D and R lines are within
+    max(50, 0.05%); all votes is reported only. Official totals: Federal Election Commission 2008 to 2024, Georgia
+    Secretary of State 2026.
+  - National two-party margin, county file / federal: 2008 +7.36 / +7.38; 2012 +4.02 / +3.93 (the county file is
+    0.10 points more Democratic that year); 2016 +2.22 / +2.23; 2020 +4.53 / +4.54; 2024 -1.50 / -1.50. National
+    trend uses the county file, as the plan says.
+  - Hand-computed Gwinnett, Washington (flipped twice) and Taliaferro; group sum 9.46 against an average of 15.73;
+    regions add to the state exactly and shares to 100%; two table builds byte-identical; 18 counties changed winner,
+    9 more than once; 121 counties swung Republican 2012 to 2024.
+- Status: all six elections labeled certified. 2008 to 2024 rest on the federal totals check; the dates recorded are
+  the Federal Election Commission's publication dates (July 2009, July 2013, December 2017, October 2022,
+  January 16, 2025), not state certification dates. 2026 requires counties to equal the statewide figures exactly.
+- Problem and fix: county pages write the party as "Rep"/"Dem" or "REP"/"DEM", and some leave it blank. The reader now
+  takes it from the name when blank (failing test first). The statewide sums were already correct, because lines are
+  joined by candidate.
+- Next: full `npm test`, commit, push, check the deploy; then Phase 3.
+
+### 2026-11-29 23:35: Phase 2 verified
+- Full `npm test` passed: verify OK, 618 vitest, 127 Playwright (the browser tests are this phase's other-state check).
+  No existing assertion was changed.

@@ -57,6 +57,14 @@ describe('state results page', () => {
     expect(parseResultsPage(bytes(body)).contests[0]!.name).toBe('Office One');
   });
 
+  it('takes the party from the name when a county leaves the party field blank', () => {
+    const body = page();
+    const option = body.ballotItems[0]!.summaryResults!.ballotOptions[1]!;
+    option.name[0]!.text = 'Second Person (I)(Rep)';
+    option.party.abbreviation = '';
+    expect(parseResultsPage(bytes(body)).contests[0]!.options[1]).toEqual({ name: 'Second Person', party: 'Rep', votes: 5 });
+  });
+
   it('refuses a contest whose candidates do not add to its total', () => {
     expect(() => parseResultsPage(bytes(page({ total: 13 })))).toThrow(/add to 12, the contest total is 13/);
   });
