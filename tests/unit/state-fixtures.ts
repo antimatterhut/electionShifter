@@ -27,6 +27,25 @@ export interface XlsOptions {
   mulrk?: boolean;
   /** Add a formula record. */
   formula?: boolean;
+  /** Formula cells with a stored result: a number, text (followed by its STRING record), or a boolean or error code. */
+  formulas?: { r: number; c: number; result: number | string | { special: 1 | 2 } }[];
+}
+
+/** A FORMULA record. Its 8 result bytes are a double, or a type byte and 0xffff for a result that is not a number. */
+function formulaRecords(f: NonNullable<XlsOptions['formulas']>[number]): Buffer[] {
+  const result = Buffer.alloc(8);
+  const out: Buffer[] = [];
+  if (typeof f.result === 'number') result.writeDoubleLE(f.result);
+  else {
+    result.writeUInt16LE(0xffff, 6);
+    if (typeof f.result === 'object') result[0] = f.result.special;
+    else if (f.result === '') result[0] = 3;
+  }
+  out.push(record(0x0006, u16(f.r), u16(f.c), u16(0), result, Buffer.alloc(6)));
+  if (typeof f.result === 'string' && f.result !== '') {
+    out.push(record(0x0207, u16(f.result.length), Buffer.from([0]), Buffer.from(f.result, 'latin1')));
+  }
+  return out;
 }
 
 function workbookStream(sheet: string, rows: Value[][], o: XlsOptions): Buffer {
@@ -51,6 +70,7 @@ function workbookStream(sheet: string, rows: Value[][], o: XlsOptions): Buffer {
     });
   });
   if (o.formula) cells.push(record(0x0006, Buffer.alloc(20)));
+  for (const f of o.formulas ?? []) cells.push(...formulaRecords(f));
 
   const encode = (s: string) => {
     const wide = [...s].some((ch) => ch.charCodeAt(0) > 255);

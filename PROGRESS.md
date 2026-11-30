@@ -3,8 +3,7 @@
 Last updated: 2026-11-29 by planning session (Georgia swing-map series)
 
 ## Georgia swing-map series (new work, outside MASTER_PLAN)
-- **Plan written in `plantwo.md`; waiting for the owner's approval.** No code, data or output changed. Answer D1
-  (2026 source) with the approval; the other decisions have defaults.
+- **Approved 2026-11-29 (D1: certified); work in progress. See `progresstwo.md`.** The two lines below describe the planning audit.
 - Found during the audit: Georgia certified 2026 on 2026-11-20; the project's Nov. 6 feed data differs from the
   official U.S. Senate totals by +2,364 (Democratic) and +1,087 (Republican) votes. The web app was not changed.
 - Checks: full `npm test` passed on the unchanged code (verify OK, 514 vitest, 127 Playwright). Georgia figures in

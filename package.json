@@ -24,6 +24,11 @@
     "data:fetch:tonmcg": "node pipeline/cli.ts fetch-tonmcg",
     "data:refresh": "node pipeline/cli.ts refresh",
     "data:reference": "node pipeline/cli.ts fill-reference",
+    "series:fetch:census-500k": "node pipeline/cli.ts fetch-census-500k",
+    "series:fetch:omb": "node pipeline/cli.ts fetch-omb",
+    "series:fetch:fec": "node pipeline/cli.ts fetch-fec",
+    "series:fetch:ga-sos": "node pipeline/cli.ts fetch-ga-sos",
+    "series:fetch:acs": "node pipeline/cli.ts fetch-acs",
     "data:build": "node pipeline/cli.ts build",
     "data:verify": "node pipeline/cli.ts verify"
   },

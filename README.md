@@ -235,6 +235,18 @@ side. `candidate_id` is the one in the race file. The build fails on an unknown 
 race's method note, and leaves the source's party label as it is. Run `npm run data:build` after editing; the approved
 list is also pinned in `tests/data/alignment.test.ts`.
 
+### Swing-map series data
+Raw files used only by the swing-map series (`plantwo.md`, `progresstwo.md`). Each command writes a new dated
+snapshot under `data/raw/` and refuses to overwrite one:
+
+| Command | Source |
+|---|---|
+| `npm run series:fetch:fec` | Federal Election Commission presidential results, 2008 to 2024 |
+| `npm run series:fetch:ga-sos` | Georgia Secretary of State results service (stops if a page is not official) |
+| `npm run series:fetch:acs` | Census American Community Survey; needs `CENSUS_API_KEY` in `.env` |
+| `npm run series:fetch:omb` | Metro area counties (OMB, July 2023) |
+| `npm run series:fetch:census-500k` | 1:500,000 county boundaries |
+
 ## Status
 v1 audit done (Phase 20). All planned phases are built. Not everything in the Definition of Done is met; read
 `docs/V1_AUDIT.md`. In short: no 2026 race is certified yet, several states are still missing, some 2024 races have

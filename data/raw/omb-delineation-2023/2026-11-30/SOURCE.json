@@ -1,0 +1,19 @@
+{
+  "source_id": "omb-delineation-2023",
+  "snapshot": "2026-11-30",
+  "retrieved_at": "2026-11-30T07:18:18.779Z",
+  "method": "scripted",
+  "urls": [
+    "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx"
+  ],
+  "upstream_commit": null,
+  "license": "Public domain (U.S. government work); not confirmed in writing",
+  "files": [
+    {
+      "path": "list1_2023.xlsx",
+      "sha256": "952c4b1e78acbb54e6ec9412434b7602fedacbf021736351a63c181bdb753629",
+      "bytes": 143798
+    }
+  ],
+  "notes": "Core based statistical areas and their counties, OMB delineation of July 2023, as published by the U.S. Census Bureau."
+}

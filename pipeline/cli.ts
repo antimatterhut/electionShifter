@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchCensus, fetchCensusCtCousub } from './fetch/census.ts';
@@ -9,6 +10,10 @@ import { fetchMedslTown } from './fetch/medsl-town.ts';
 import { fetchAkDoe, fetchCensusSldl, fetchPushbuildAk } from './fetch/alaska.ts';
 import { fetchTlc } from './fetch/tlc.ts';
 import { fetchState, STATE_SOURCES } from './fetch/states-2026.ts';
+import { fetchCensus500k, fetchOmb } from './fetch/census-extra.ts';
+import { fetchFec } from './fetch/fec.ts';
+import { fetchGaSos } from './fetch/ga-sos.ts';
+import { fetchAcs } from './fetch/acs.ts';
 import { buildAll, verifyBuild, writeAll, writeReference } from './build.ts';
 import { parseRefreshArgs, refresh, CHANGELOG } from './refresh.ts';
 
@@ -32,6 +37,18 @@ if (cmd === 'refresh') {
   console.log('Wrote snapshot', await fetchCensus(rawRoot, date));
 } else if (cmd === 'fetch-pushbuild') {
   console.log('Wrote snapshot', await fetchPushbuild(rawRoot, date, process.argv[4], process.argv[5]?.split(',') ?? PUSHBUILD_STATES));
+} else if (cmd === 'fetch-census-500k') {
+  console.log('Wrote snapshot', await fetchCensus500k(rawRoot, date));
+} else if (cmd === 'fetch-omb') {
+  console.log('Wrote snapshot', await fetchOmb(rawRoot, date));
+} else if (cmd === 'fetch-fec') {
+  console.log('Wrote snapshot', await fetchFec(rawRoot, date));
+} else if (cmd === 'fetch-ga-sos') {
+  console.log('Wrote snapshot', await fetchGaSos(rawRoot, date));
+} else if (cmd === 'fetch-acs') {
+  const envFile = join(root, '.env');
+  if (existsSync(envFile)) process.loadEnvFile(envFile);
+  console.log('Wrote snapshot', await fetchAcs(rawRoot, date, process.argv[4] ?? '13', process.env.CENSUS_API_KEY));
 } else if (cmd === 'fetch-census-ct') {
   console.log('Wrote snapshot', await fetchCensusCtCousub(rawRoot, date));
 } else if (cmd === 'fetch-medsl-town') {
@@ -74,7 +91,7 @@ if (cmd === 'refresh') {
   console.log('verify OK: rebuilt output is byte-identical to the committed output');
 } else {
   console.error(
-    'usage: node pipeline/cli.ts <refresh --source <id> [--state XX]|fetch-census|fetch-census-ct|fetch-census-sldl|fetch-ak-doe YYYY-MM-DD 2024|2026|fetch-pushbuild-ak|fetch-pushbuild|fetch-state [YYYY-MM-DD] [source_id]|fetch-tlc|fetch-medsl [YYYY-MM-DD] [sha] | ingest-medsl-county [YYYY-MM-DD] [inbox-dir] | fetch-tonmcg [YYYY-MM-DD] [sha] | fetch-medsl-town [YYYY-MM-DD] [sha] | fetch-medsl-precinct [YYYY-MM-DD] [sha] [ST,ST] | map-medsl-precinct | fill-reference | build | verify>',
+    'usage: node pipeline/cli.ts <refresh --source <id> [--state XX]|fetch-census|fetch-census-ct|fetch-census-sldl|fetch-ak-doe YYYY-MM-DD 2024|2026|fetch-pushbuild-ak|fetch-pushbuild|fetch-state [YYYY-MM-DD] [source_id]|fetch-tlc|fetch-medsl [YYYY-MM-DD] [sha] | ingest-medsl-county [YYYY-MM-DD] [inbox-dir] | fetch-tonmcg [YYYY-MM-DD] [sha] | fetch-medsl-town [YYYY-MM-DD] [sha] | fetch-medsl-precinct [YYYY-MM-DD] [sha] [ST,ST] | map-medsl-precinct | fill-reference | build | verify | fetch-census-500k|fetch-omb|fetch-fec|fetch-ga-sos [YYYY-MM-DD] | fetch-acs [YYYY-MM-DD] [state-fips]>',
   );
   process.exit(1);
 }

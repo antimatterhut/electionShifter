@@ -77,6 +77,21 @@ describe('xls reader (BIFF8)', () => {
     expect(() => readXls(xlsFile('S', [['x']], { formula: true }))).toThrow(/formula/);
   });
 
+  it('reads the stored result of a formula cell only when asked to', () => {
+    const file = xlsFile('S', [['a', 'b']], {
+      formulas: [{ r: 1, c: 0, result: 2078688 }, { r: 1, c: 1, result: 'Total' }, { r: 2, c: 0, result: 0.5 }, { r: 2, c: 1, result: '' }],
+    });
+    expect(() => readXls(file)).toThrow(/formula/);
+    expect(readXls(file, { formulaResults: true })[0]!.rows).toEqual([['a', 'b'], [2078688, 'Total'], [0.5, '']]);
+  });
+
+  it('refuses a formula whose stored result is a boolean or an error', () => {
+    for (const special of [1, 2] as const) {
+      const file = xlsFile('S', [['a']], { formulas: [{ r: 1, c: 0, result: { special } }] });
+      expect(() => readXls(file, { formulaResults: true })).toThrow(/boolean or error/);
+    }
+  });
+
   it('rejects a file that is not .xls', () => {
     expect(() => readXls(Buffer.from('plain text, not a compound file at all'))).toThrow(/Not an \.xls/);
   });

@@ -1,0 +1,31 @@
+{
+  "source_id": "census-acs",
+  "snapshot": "2026-11-30",
+  "retrieved_at": "2026-11-30T07:18:38.332Z",
+  "method": "scripted",
+  "urls": [
+    "https://api.census.gov/data/2012/acs/acs5?get=group(B01003)&for=county:*&in=state:13",
+    "https://api.census.gov/data/2024/acs/acs5?get=group(B01003)&for=county:*&in=state:13",
+    "https://api.census.gov/data/2024/acs/acs5?get=group(B15003)&for=county:*&in=state:13"
+  ],
+  "upstream_commit": null,
+  "license": "Public domain (U.S. Census Bureau work); not confirmed in writing",
+  "files": [
+    {
+      "path": "acs5-2012-B01003-state13.json",
+      "sha256": "1d77dd2234c2634e3ca63810c68512596fd448fd64a0cbbf7426dea537a9d418",
+      "bytes": 14459
+    },
+    {
+      "path": "acs5-2024-B01003-state13.json",
+      "sha256": "a8461400d8c02d1b1857646e598300e93a0d3782bf02da55466cd22d12b0267b",
+      "bytes": 14459
+    },
+    {
+      "path": "acs5-2024-B15003-state13.json",
+      "sha256": "e1d265f23ef4e6eea44c1aeaf16a68a47f2ec374b7f284ab040b9768dbf33722",
+      "bytes": 95353
+    }
+  ],
+  "notes": "American Community Survey 5-year estimates by county, state FIPS 13: total population (2008-2012 and 2020-2024) and educational attainment (2020-2024). Addresses omit the API key."
+}

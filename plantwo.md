@@ -1,6 +1,6 @@
 # plantwo: Georgia swing-map series
 
-Status: **awaiting owner approval. Nothing below is implemented.** Written 2026-11-29.
+Status: **approved 2026-11-29 (D1: certified; other decisions at their defaults).** Progress: `progresstwo.md`. Written 2026-11-29.
 
 Goal: publication-quality maps and charts of Georgia's county results, 2008 to 2026. Every capability is
 state-agnostic and driven by config; Georgia is the first configured state. The existing web app and its

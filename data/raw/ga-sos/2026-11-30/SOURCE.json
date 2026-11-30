@@ -1,0 +1,979 @@
+{
+  "source_id": "ga-sos",
+  "snapshot": "2026-11-30",
+  "retrieved_at": "2026-11-30T07:18:35.683Z",
+  "method": "scripted",
+  "urls": [
+    "https://results.sos.ga.gov/results/public/api/elections/Georgia/2024NovGen/data",
+    "https://results.sos.ga.gov/results/public/api/elections/appling-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/atkinson-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/bacon-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/baker-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/baldwin-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/banks-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/barrow-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/bartow-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/ben-hill-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/berrien-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/bibb-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/bleckley-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/brantley-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/brooks-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/bryan-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/bulloch-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/burke-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/butts-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/calhoun-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/camden-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/candler-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/carroll-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/catoosa-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/charlton-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/chatham-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/chattahoochee-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/chattooga-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/cherokee-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/clarke-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/clay-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/clayton-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/clinch-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/cobb-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/coffee-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/colquitt-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/columbia-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/cook-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/coweta-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/crawford-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/crisp-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/dade-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/dawson-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/decatur-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/dekalb-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/dodge-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/dooly-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/dougherty-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/douglas-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/early-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/echols-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/effingham-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/elbert-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/emanuel-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/evans-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/fannin-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/fayette-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/floyd-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/forsyth-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/franklin-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/fulton-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/gilmer-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/glascock-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/glynn-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/gordon-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/grady-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/greene-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/gwinnett-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/habersham-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/hall-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/hancock-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/haralson-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/harris-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/hart-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/heard-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/henry-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/houston-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/irwin-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/jackson-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/jasper-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/jeff-davis-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/jefferson-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/jenkins-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/johnson-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/jones-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/lamar-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/lanier-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/laurens-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/lee-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/liberty-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/lincoln-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/long-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/lowndes-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/lumpkin-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/macon-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/madison-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/marion-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/mcduffie-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/mcintosh-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/meriwether-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/miller-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/mitchell-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/monroe-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/montgomery-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/morgan-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/murray-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/muscogee-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/newton-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/oconee-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/oglethorpe-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/paulding-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/peach-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/pickens-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/pierce-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/pike-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/polk-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/pulaski-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/putnam-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/quitman-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/rabun-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/randolph-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/richmond-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/rockdale-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/schley-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/screven-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/seminole-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/spalding-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/stephens-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/stewart-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/sumter-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/talbot-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/taliaferro-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/tattnall-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/taylor-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/telfair-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/terrell-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/thomas-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/tift-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/toombs-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/towns-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/treutlen-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/troup-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/turner-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/twiggs-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/union-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/upson-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/walker-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/walton-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/ware-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/warren-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/washington-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/wayne-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/webster-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/wheeler-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/white-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/whitfield-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/wilcox-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/wilkes-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/wilkinson-county-ga/11032026GeneralAndSpecialElection/data",
+    "https://results.sos.ga.gov/results/public/api/elections/worth-county-ga/11032026GeneralAndSpecialElection/data"
+  ],
+  "upstream_commit": null,
+  "license": "Official state election office publication (public record); no license statement found",
+  "files": [
+    {
+      "path": "2024-statewide.json.gz",
+      "sha256": "941c23e9f44a65e9f160d84b7850a1d4abf1a08ecc9f2ddf3d775843f7432912",
+      "bytes": 54601
+    },
+    {
+      "path": "2026-appling-county-ga.json.gz",
+      "sha256": "97316c16ce7fa09ec94c5465864bd1d9e223e08fc19b5d8dc59d82373fd4406d",
+      "bytes": 14624
+    },
+    {
+      "path": "2026-atkinson-county-ga.json.gz",
+      "sha256": "543bc982c59c3766b21afc9e897f62b074d0cd62b506ebd70e2fef2af4925504",
+      "bytes": 14168
+    },
+    {
+      "path": "2026-bacon-county-ga.json.gz",
+      "sha256": "f4baf418804ba8b056dd1cbdf0e3f0e6e95e972c04642ea5c4a755ba3727fb09",
+      "bytes": 14236
+    },
+    {
+      "path": "2026-baker-county-ga.json.gz",
+      "sha256": "b86ce41bbeb77c3abfec35bcc65976ae3b6c700a3a609b41d84e1cf8fe41f366",
+      "bytes": 13972
+    },
+    {
+      "path": "2026-baldwin-county-ga.json.gz",
+      "sha256": "75a9c10f4aae77a2b866b05b88c90b45ded3de94fe5b33de876fb318e059cdab",
+      "bytes": 14940
+    },
+    {
+      "path": "2026-banks-county-ga.json.gz",
+      "sha256": "6ef7a05f21292119940231a0d622d382f5a8fdc096e783120547622616d586f3",
+      "bytes": 14730
+    },
+    {
+      "path": "2026-barrow-county-ga.json.gz",
+      "sha256": "007108c4ee26babde65048afa2eebf2700dfa46c7686e0b829af786d7f71c56c",
+      "bytes": 15641
+    },
+    {
+      "path": "2026-bartow-county-ga.json.gz",
+      "sha256": "431aba7a726b51d10c912db9a892c2ac699543f86d938fed229962bfaa1dfec1",
+      "bytes": 15899
+    },
+    {
+      "path": "2026-ben-hill-county-ga.json.gz",
+      "sha256": "d8875c98485ebf606aeee4720fb7edaf662851795911afd0454098a435c85bd9",
+      "bytes": 13699
+    },
+    {
+      "path": "2026-berrien-county-ga.json.gz",
+      "sha256": "6a14fce88d5df586c78286bdb4226825c15076cf7aae15ad2df7aa681536c775",
+      "bytes": 14784
+    },
+    {
+      "path": "2026-bibb-county-ga.json.gz",
+      "sha256": "b6e9e4980b789820250727a366203bf9e260b63a22f8189edbb8e0b8e16ad5f8",
+      "bytes": 16148
+    },
+    {
+      "path": "2026-bleckley-county-ga.json.gz",
+      "sha256": "32ddd8f923c84ddbaf2d4d5ceb1b0fd0e6bb736b293e77aca40a49e41a96091f",
+      "bytes": 13852
+    },
+    {
+      "path": "2026-brantley-county-ga.json.gz",
+      "sha256": "6a92619c515b7cb5de812a6f4b6cacdacd25f173ba79f69dad737d28a764a39d",
+      "bytes": 14120
+    },
+    {
+      "path": "2026-brooks-county-ga.json.gz",
+      "sha256": "19fd9defb567eda0f00a13e0ef827995c63818ff65147b76b7bbeb8e9ddb2b7f",
+      "bytes": 14942
+    },
+    {
+      "path": "2026-bryan-county-ga.json.gz",
+      "sha256": "e769308da592b88ae3d148a29379dbff363209252fffc947ef2018c90b5f77fc",
+      "bytes": 15611
+    },
+    {
+      "path": "2026-bulloch-county-ga.json.gz",
+      "sha256": "e9885907f71d0a1371c67ea6b2877b08bd460936022fb15a16bdd3436023f77d",
+      "bytes": 15212
+    },
+    {
+      "path": "2026-burke-county-ga.json.gz",
+      "sha256": "1da8113a9f2d22e5fb10bee82a98bc2609fb66d6fa9f7bdf3dd76a4fcab902f7",
+      "bytes": 14697
+    },
+    {
+      "path": "2026-butts-county-ga.json.gz",
+      "sha256": "19e365bacfa14b054c79fe7ddbf3ad1f236e0f93d8fbdf585248cc4c730d7f41",
+      "bytes": 14166
+    },
+    {
+      "path": "2026-calhoun-county-ga.json.gz",
+      "sha256": "cc020fffadf91f4c3c04aebafeccd2ffb90cf49cfc167a3f04f127b56e8dc844",
+      "bytes": 14276
+    },
+    {
+      "path": "2026-camden-county-ga.json.gz",
+      "sha256": "7261344566d1974f46c0e884c115f35aff084a47e2caa0067ebd7ff5519f5905",
+      "bytes": 15373
+    },
+    {
+      "path": "2026-candler-county-ga.json.gz",
+      "sha256": "1623d648d3b66f8037956577af5ba864fba87709c93262693e246ec95e10a58c",
+      "bytes": 14354
+    },
+    {
+      "path": "2026-carroll-county-ga.json.gz",
+      "sha256": "f14bf72b26f04f2cd6643b05607b8b72085b3bdd49953c73cf3c9d6c4811a3fc",
+      "bytes": 16108
+    },
+    {
+      "path": "2026-catoosa-county-ga.json.gz",
+      "sha256": "c3964d043ac83d6d76ccba1a867bd89942d3cc21221433b073df15fe4de229f9",
+      "bytes": 15170
+    },
+    {
+      "path": "2026-charlton-county-ga.json.gz",
+      "sha256": "ad200aaf83a8dd96efaabab2ea7a92eb270559b751914ed8df6f61945597bf42",
+      "bytes": 14520
+    },
+    {
+      "path": "2026-chatham-county-ga.json.gz",
+      "sha256": "5d2bb26f4e0e92e0e3f51a40f7472dc94070927e67642182d610fac8c8667661",
+      "bytes": 17999
+    },
+    {
+      "path": "2026-chattahoochee-county-ga.json.gz",
+      "sha256": "33970ddf323b8908787efe0a3d56e466ee832470cc8353cfe81edcfe576a1d45",
+      "bytes": 13820
+    },
+    {
+      "path": "2026-chattooga-county-ga.json.gz",
+      "sha256": "972c10c1aba58b9fe7119c0c9352fbfafc6e9320c030a02bd3a9dc53e1f86281",
+      "bytes": 14673
+    },
+    {
+      "path": "2026-cherokee-county-ga.json.gz",
+      "sha256": "06b9656405af7c932fb796a26b269b452e7689c7f1a21dd09565aff6e387c644",
+      "bytes": 18603
+    },
+    {
+      "path": "2026-clarke-county-ga.json.gz",
+      "sha256": "ed37c6c6062ea0e3ad5323a8f2c40f137e2f5f7f6974fbcccd650e970b5cae90",
+      "bytes": 15743
+    },
+    {
+      "path": "2026-clay-county-ga.json.gz",
+      "sha256": "f7092eb7dd5941e966767507d320261c35823bcb2f08d3f0e89e925a36591ec2",
+      "bytes": 14265
+    },
+    {
+      "path": "2026-clayton-county-ga.json.gz",
+      "sha256": "de6882a11386b1be96a26be5c6ac731163f13473ae87ac068afe2bdd13c96504",
+      "bytes": 17683
+    },
+    {
+      "path": "2026-clinch-county-ga.json.gz",
+      "sha256": "e583df2b286f42d5de519eb3f704ef90916cb1809499161e21ec56cf7b96bcd7",
+      "bytes": 14121
+    },
+    {
+      "path": "2026-cobb-county-ga.json.gz",
+      "sha256": "55067c8b1d19421bef7d11ce1d6e717b5700fc88a1814eb0d719157071bcaa29",
+      "bytes": 23032
+    },
+    {
+      "path": "2026-coffee-county-ga.json.gz",
+      "sha256": "524cef99ab8fe28cc465e6f8b0b802c6581f8401423ac5d4be5ef849babc659e",
+      "bytes": 14637
+    },
+    {
+      "path": "2026-colquitt-county-ga.json.gz",
+      "sha256": "a6a7aea5281f26d86dc3d732384b0d935f3f4de28a301c1e5deef337b915fbb0",
+      "bytes": 14863
+    },
+    {
+      "path": "2026-columbia-county-ga.json.gz",
+      "sha256": "1a99d641e6cb463fcbfde909e755a9926a1e4029821475a3795ead3900584cd4",
+      "bytes": 17093
+    },
+    {
+      "path": "2026-cook-county-ga.json.gz",
+      "sha256": "e3e9a62d9d794ecaa2e69d3c4fccfe17b14e888d336cc1f8fa3f03060ee97dab",
+      "bytes": 14473
+    },
+    {
+      "path": "2026-coweta-county-ga.json.gz",
+      "sha256": "88bc7f002b61e80ac01b6a2eea48c7bc07ddc2a5fccb07934041e14fc976f0e2",
+      "bytes": 16245
+    },
+    {
+      "path": "2026-crawford-county-ga.json.gz",
+      "sha256": "cb72090235d3f52ca99cb03d0ab52e3594c3b7d9f93751f10ed172bdc9440a5d",
+      "bytes": 14109
+    },
+    {
+      "path": "2026-crisp-county-ga.json.gz",
+      "sha256": "b8350b557905595160f5bf264049d80edda38d5d2e8c932784706b8d3a5552b0",
+      "bytes": 14651
+    },
+    {
+      "path": "2026-dade-county-ga.json.gz",
+      "sha256": "1f2d49412db7c8ae5243153f1d2b974c7ae235ebe61f074940ad3f3a7a164c0f",
+      "bytes": 14606
+    },
+    {
+      "path": "2026-dawson-county-ga.json.gz",
+      "sha256": "de0a208c9714ed16977db77cf9ed3efff2b04309e11c862e4bad9d786affb06f",
+      "bytes": 14771
+    },
+    {
+      "path": "2026-decatur-county-ga.json.gz",
+      "sha256": "ca0bd0fc5f3e925c8e45c0c1098ca43cba05f2884656ebe7e269575988eea6e4",
+      "bytes": 14672
+    },
+    {
+      "path": "2026-dekalb-county-ga.json.gz",
+      "sha256": "dbc87c364ab76331f87d51b213fd45f5e53b67ab6ce481c66853438d9e345ad4",
+      "bytes": 25844
+    },
+    {
+      "path": "2026-dodge-county-ga.json.gz",
+      "sha256": "bd7515b8180c5c6e076823fe79c1dfd2c21341a8a66642f52a719ecdcbcb3ed3",
+      "bytes": 14264
+    },
+    {
+      "path": "2026-dooly-county-ga.json.gz",
+      "sha256": "c131f9ae007ebc65532ffd7aae60161664a502d8183feb206cf17645ea9d1453",
+      "bytes": 14506
+    },
+    {
+      "path": "2026-dougherty-county-ga.json.gz",
+      "sha256": "6de1ff768b000797027c18205a4e73ccaa90d3713d76a4d521ce6fd5d9f7f822",
+      "bytes": 15977
+    },
+    {
+      "path": "2026-douglas-county-ga.json.gz",
+      "sha256": "828a9e5034b0861064b7b02b5b8001eed8861c8bb31001df9a30315b252956be",
+      "bytes": 16281
+    },
+    {
+      "path": "2026-early-county-ga.json.gz",
+      "sha256": "0f258ef6cbb49d5a4844dd28c6d7ed7910318e98293d42b9d9eba537c11c16ce",
+      "bytes": 14377
+    },
+    {
+      "path": "2026-echols-county-ga.json.gz",
+      "sha256": "1156d5c9da58f16e554ff6a3be5e09f6992d3b97e98baf25e3129b14c5d91eed",
+      "bytes": 13776
+    },
+    {
+      "path": "2026-effingham-county-ga.json.gz",
+      "sha256": "a27cc5715c4189cbe759b6430685bc729804176f80bfc85eeb0915bedef24a7c",
+      "bytes": 15603
+    },
+    {
+      "path": "2026-elbert-county-ga.json.gz",
+      "sha256": "2dd04cdef0877b9e488be160d120858a72a60b1862cac7789c1ae998c91a6e53",
+      "bytes": 14792
+    },
+    {
+      "path": "2026-emanuel-county-ga.json.gz",
+      "sha256": "7180db2e35f615aa9354323f7142330e143686d6a6c1dbddafdad7eb934beb0a",
+      "bytes": 14662
+    },
+    {
+      "path": "2026-evans-county-ga.json.gz",
+      "sha256": "7495b648107d14b207fff621dcc13618d3f4a73baab55af56295e7a11ec91827",
+      "bytes": 14258
+    },
+    {
+      "path": "2026-fannin-county-ga.json.gz",
+      "sha256": "ae7387ec5bd42de413ea49281b50db25d1ea1fa5d99af01006a3c1e3a179dc28",
+      "bytes": 14700
+    },
+    {
+      "path": "2026-fayette-county-ga.json.gz",
+      "sha256": "2eecd4528d1c34f2a061d61723087276ba167d30564dd6ee67a1b4e1eeb98e4c",
+      "bytes": 16707
+    },
+    {
+      "path": "2026-floyd-county-ga.json.gz",
+      "sha256": "05f9655d74e937116a02bf34c13ec0066f7c98e791d2f52f2cecdcb660a8876c",
+      "bytes": 15553
+    },
+    {
+      "path": "2026-forsyth-county-ga.json.gz",
+      "sha256": "4887bc728c0b2292a8a9671b9e2c97f3c3126768abe94610d2bb03f6bf676386",
+      "bytes": 16970
+    },
+    {
+      "path": "2026-franklin-county-ga.json.gz",
+      "sha256": "3079d26edad10f5f794e3a47b9432ba2f098d47c57b76ff2eae81ef638a2b87f",
+      "bytes": 14537
+    },
+    {
+      "path": "2026-fulton-county-ga.json.gz",
+      "sha256": "16c44db08235db42f86f74f80cf888adb762e4f1340454aa0cb383630062e266",
+      "bytes": 34322
+    },
+    {
+      "path": "2026-gilmer-county-ga.json.gz",
+      "sha256": "caa853ec51cc87808829c7a0f8f0f50994a1171ad0cd25dd0b1686570177b7a8",
+      "bytes": 14647
+    },
+    {
+      "path": "2026-glascock-county-ga.json.gz",
+      "sha256": "cdebb5b4c82a1cf6cea6077888a37aafc796f380a2c0a93ffeee36973c2e3c27",
+      "bytes": 13921
+    },
+    {
+      "path": "2026-glynn-county-ga.json.gz",
+      "sha256": "9ba626ad774d61a8dc7693bd5c1059c4d9dc3f963de6a9f268635f3d3d544a9e",
+      "bytes": 15334
+    },
+    {
+      "path": "2026-gordon-county-ga.json.gz",
+      "sha256": "f7465a3436df9969cc6f6c974fdef4c6f807848dc2d207d798b8ae1d60b85f95",
+      "bytes": 15021
+    },
+    {
+      "path": "2026-grady-county-ga.json.gz",
+      "sha256": "1d1119f44c55b973aeb1527b64b54e78795434fc687e203c3e4d78028aa9bffc",
+      "bytes": 14741
+    },
+    {
+      "path": "2026-greene-county-ga.json.gz",
+      "sha256": "b91c07c4d002d5e7aca0f20b6e7033db2f7baed5c725c2b301cf1b3d693baf2e",
+      "bytes": 14822
+    },
+    {
+      "path": "2026-gwinnett-county-ga.json.gz",
+      "sha256": "c995affe0df6dec3325da57f68ec3d84fa1f076446018b3cba0b1e62cd2094ff",
+      "bytes": 30254
+    },
+    {
+      "path": "2026-habersham-county-ga.json.gz",
+      "sha256": "b202ea874fb69b8d1e78a3fad37af28c44a500cecefaf3bfd70ffef2218efe35",
+      "bytes": 14792
+    },
+    {
+      "path": "2026-hall-county-ga.json.gz",
+      "sha256": "fe33db6e02fdfa3d7083f42ce389aef39671a08a11b57e3ae9c3c23bc4f18239",
+      "bytes": 17583
+    },
+    {
+      "path": "2026-hancock-county-ga.json.gz",
+      "sha256": "0b62dcbd5b88a31c00cd1dd6b63326911ccd8998f7674621a0757747f7517112",
+      "bytes": 14443
+    },
+    {
+      "path": "2026-haralson-county-ga.json.gz",
+      "sha256": "b9e43f9ebd7802d958152fe4f0b92019bbb3430bcadd4acf0c1715b470767081",
+      "bytes": 14910
+    },
+    {
+      "path": "2026-harris-county-ga.json.gz",
+      "sha256": "06c57ac20696272c09c0fa95efd2fcdff129588e8f149277b4f619627eda3ec1",
+      "bytes": 14876
+    },
+    {
+      "path": "2026-hart-county-ga.json.gz",
+      "sha256": "4d3ce80777f90a9310cc6d84992eefc892d77c39d65fd84618077e6a345b8cfa",
+      "bytes": 14491
+    },
+    {
+      "path": "2026-heard-county-ga.json.gz",
+      "sha256": "b0fb218b9ba68969773c4f92a8ca6d099cc9ac0c138aaf4a10ab8374e2c94a8f",
+      "bytes": 14579
+    },
+    {
+      "path": "2026-henry-county-ga.json.gz",
+      "sha256": "980c2deaace47c53d60b32ce555f8d55e643cb6c6b1a404a6dd1d0c10d157813",
+      "bytes": 17579
+    },
+    {
+      "path": "2026-houston-county-ga.json.gz",
+      "sha256": "84aca3e18eab5d0680ef8cc75320ab631f4b28f97923b2b11b9faffa27caec94",
+      "bytes": 15598
+    },
+    {
+      "path": "2026-irwin-county-ga.json.gz",
+      "sha256": "ee54fadbdb247ac6476995f9c558296c58653053b36cb8a1d98a73935a72793a",
+      "bytes": 14009
+    },
+    {
+      "path": "2026-jackson-county-ga.json.gz",
+      "sha256": "590c44a53d7b447de58166bf8b89004f31cbf8388291f2ab059e0db7767bbfc4",
+      "bytes": 17039
+    },
+    {
+      "path": "2026-jasper-county-ga.json.gz",
+      "sha256": "ad6569f8df2c6d46a103e8cf205f98ef81cc92aca89ade20a42ef23e7250830a",
+      "bytes": 14074
+    },
+    {
+      "path": "2026-jeff-davis-county-ga.json.gz",
+      "sha256": "3d9331724cddbf9c7de7d4cbfdccbe94b9c69fb1578c7d80c522d21d864c8874",
+      "bytes": 14953
+    },
+    {
+      "path": "2026-jefferson-county-ga.json.gz",
+      "sha256": "90f9b090f4a7eeadc41d41e5f83f2b2a4a9eb68fe719d91ccc482558969406df",
+      "bytes": 14396
+    },
+    {
+      "path": "2026-jenkins-county-ga.json.gz",
+      "sha256": "7675970c8a09effecbe8048d12edd9191548d660908150c5da3235b8406a5ce4",
+      "bytes": 14174
+    },
+    {
+      "path": "2026-johnson-county-ga.json.gz",
+      "sha256": "6de2793a616aa33b01aa9e93fbd42b2f808c4f9bd99f91834c2a0685b43e4b5a",
+      "bytes": 14460
+    },
+    {
+      "path": "2026-jones-county-ga.json.gz",
+      "sha256": "a535160656157dcb315f3d8ce620acf3f524eb1b3fcb3d12e13a3bb47227ae8f",
+      "bytes": 14338
+    },
+    {
+      "path": "2026-lamar-county-ga.json.gz",
+      "sha256": "4499501793c471951fe23a9d0299bddd24129c288da4e4bed5ca721b4472ff33",
+      "bytes": 14753
+    },
+    {
+      "path": "2026-lanier-county-ga.json.gz",
+      "sha256": "f407fb42233222327c11c523736d97f0e638261b1b00d57c44d34224a848d34d",
+      "bytes": 14051
+    },
+    {
+      "path": "2026-laurens-county-ga.json.gz",
+      "sha256": "4faa9cd9b6d9c62e708a5e18649785e69051d7e0de6ce8b875834b141689e670",
+      "bytes": 14844
+    },
+    {
+      "path": "2026-lee-county-ga.json.gz",
+      "sha256": "46f2351558162a3c4c8012660b1c9e514f68e65971494049a4137897d67e7215",
+      "bytes": 14686
+    },
+    {
+      "path": "2026-liberty-county-ga.json.gz",
+      "sha256": "3eaeadbb9e9af779805299ef4edcf5de1bba9769dbc6a422a0ce12723491e5b6",
+      "bytes": 15116
+    },
+    {
+      "path": "2026-lincoln-county-ga.json.gz",
+      "sha256": "3e1eddbdfb1751c4416e9cbf892af68bd6048697364d7738a2ed853374667cf5",
+      "bytes": 14582
+    },
+    {
+      "path": "2026-long-county-ga.json.gz",
+      "sha256": "1c63ad447c491171446c83aab4ec6b0870b208f57e332118a9685b277935836c",
+      "bytes": 14497
+    },
+    {
+      "path": "2026-lowndes-county-ga.json.gz",
+      "sha256": "51305b652040d7b31b7a3b8cec0db70505ac013a93bfa1005856c50689f162e3",
+      "bytes": 18949
+    },
+    {
+      "path": "2026-lumpkin-county-ga.json.gz",
+      "sha256": "c43f512628c08966259ec5f4678c829e93cd61e9bc9f07a9ec39b57c8fe7ee6f",
+      "bytes": 13982
+    },
+    {
+      "path": "2026-macon-county-ga.json.gz",
+      "sha256": "28d9ddc6b08ebb274155f07f3bccb07de39763b9b4e8b75cc6473457a92c6056",
+      "bytes": 14853
+    },
+    {
+      "path": "2026-madison-county-ga.json.gz",
+      "sha256": "371f146a4f8bca5c7470815fd30bfb6e26d6f79215e636125495b805bf40dafb",
+      "bytes": 14966
+    },
+    {
+      "path": "2026-marion-county-ga.json.gz",
+      "sha256": "bccce437aa4b4fd6e15a3da84771ce9e6f5d342b30808858fab6d4e8d53690d1",
+      "bytes": 14397
+    },
+    {
+      "path": "2026-mcduffie-county-ga.json.gz",
+      "sha256": "b184104a658e1378428b16ca4bc85cac6120a70599416a689055e8b4a3ba7606",
+      "bytes": 14506
+    },
+    {
+      "path": "2026-mcintosh-county-ga.json.gz",
+      "sha256": "925015b4d5d673cf4ec1e718ff35765656b735fd7a097fadab76dac0d8c62f19",
+      "bytes": 14806
+    },
+    {
+      "path": "2026-meriwether-county-ga.json.gz",
+      "sha256": "c6bd1c80f80b8e444b7b682aa9e926f792c8e897664dc1ca355cc3da60d50534",
+      "bytes": 15127
+    },
+    {
+      "path": "2026-miller-county-ga.json.gz",
+      "sha256": "a6fba150c57cd575b2eb70efb9098770bf2bdde032bedb4bcbb627ce02510bdf",
+      "bytes": 13829
+    },
+    {
+      "path": "2026-mitchell-county-ga.json.gz",
+      "sha256": "7af70d67ec53789a508ddee72da4bfcdf96dd0e5db833bcea0912dc669c1fb3e",
+      "bytes": 14302
+    },
+    {
+      "path": "2026-monroe-county-ga.json.gz",
+      "sha256": "916d2da270eafbde52d2852d1a131a1e97c54755c235dbc046cce6d3f84bcdb6",
+      "bytes": 14886
+    },
+    {
+      "path": "2026-montgomery-county-ga.json.gz",
+      "sha256": "4f9e93e82ed60a8324af78fc604ddf5b73fd58159e7b55d7b2a09c11e78e55af",
+      "bytes": 14325
+    },
+    {
+      "path": "2026-morgan-county-ga.json.gz",
+      "sha256": "6d6f585d3e893625c31f9335b2ba8b9c5bc590ac44071e816d496653c534be1c",
+      "bytes": 14326
+    },
+    {
+      "path": "2026-murray-county-ga.json.gz",
+      "sha256": "c235fa325d57ffe41d5a1e0caa8675e3e559ea094ca5e510bd44a9b47930113e",
+      "bytes": 14298
+    },
+    {
+      "path": "2026-muscogee-county-ga.json.gz",
+      "sha256": "e83e966361eb4a275e8dd2d2fd1e6009046e5428056f0457dadb6fd6276c7101",
+      "bytes": 15905
+    },
+    {
+      "path": "2026-newton-county-ga.json.gz",
+      "sha256": "c53d3b241ab7c145c187fa0b801893fd2614f251f50f30c8f8deb8a695affeed",
+      "bytes": 15841
+    },
+    {
+      "path": "2026-oconee-county-ga.json.gz",
+      "sha256": "cd93800c2dcee876a2acdc88d50925e73cd3889b27496e10094eb63173449107",
+      "bytes": 14923
+    },
+    {
+      "path": "2026-oglethorpe-county-ga.json.gz",
+      "sha256": "ac0ac3794e309f7ed29ffa6427ae1db24e775740ffcc0ec2bacfa8887bb92165",
+      "bytes": 14496
+    },
+    {
+      "path": "2026-paulding-county-ga.json.gz",
+      "sha256": "f489c762face384a51171c85e18a7bfdb440066f1e17ae0d837924eb525655b8",
+      "bytes": 16378
+    },
+    {
+      "path": "2026-peach-county-ga.json.gz",
+      "sha256": "c4d2246689aee18a7915eb76311922bb57efa33e550c61a7784c5b7f74da07fb",
+      "bytes": 15055
+    },
+    {
+      "path": "2026-pickens-county-ga.json.gz",
+      "sha256": "ff3c8998164fb69de1b7520946111840990b4b72e0f086b3491a9a56618dd4fd",
+      "bytes": 14978
+    },
+    {
+      "path": "2026-pierce-county-ga.json.gz",
+      "sha256": "0a78975fafb1f33969b06953dfac694e032cc98bc600b70a74bbb173c1d477f3",
+      "bytes": 14393
+    },
+    {
+      "path": "2026-pike-county-ga.json.gz",
+      "sha256": "b7a4cdd37f96fec976951b84c4a57c0036de62eb140c9c81a6c684cc2ecb8010",
+      "bytes": 14934
+    },
+    {
+      "path": "2026-polk-county-ga.json.gz",
+      "sha256": "b50323c12e097e270768b0b588ba0287a5b78285c98446305466637a577f7128",
+      "bytes": 14729
+    },
+    {
+      "path": "2026-pulaski-county-ga.json.gz",
+      "sha256": "c6272a2d04bf60a6e3bd58c11c518f99fb77dc0409e74401e52eaf977814683b",
+      "bytes": 13845
+    },
+    {
+      "path": "2026-putnam-county-ga.json.gz",
+      "sha256": "0e7cd30129a0f90c4169ef26d49363664eb45eb28592fb03c04cd27fc35ae203",
+      "bytes": 14845
+    },
+    {
+      "path": "2026-quitman-county-ga.json.gz",
+      "sha256": "594e643ded8de94a35fa45128a2953320ae7a4d3b5f5407879d597e9314bda9b",
+      "bytes": 14058
+    },
+    {
+      "path": "2026-rabun-county-ga.json.gz",
+      "sha256": "50a435fefd9beeee87eb21069b44fda127c4395c179e93c1533f1fa36b0d426c",
+      "bytes": 14626
+    },
+    {
+      "path": "2026-randolph-county-ga.json.gz",
+      "sha256": "7b701c8eafa26f6e98b56f881dc4e9f77dffee6f9f824144606321d0d01260ae",
+      "bytes": 14474
+    },
+    {
+      "path": "2026-richmond-county-ga.json.gz",
+      "sha256": "df92083ff8fb9a251d7de1881bed42d4abb1811d8bf75f75353e1d39a9aaceee",
+      "bytes": 17672
+    },
+    {
+      "path": "2026-rockdale-county-ga.json.gz",
+      "sha256": "fc27acdfbfc61092622255e33ac97b4b7b504f3d3843622db0484946132fa4dd",
+      "bytes": 15081
+    },
+    {
+      "path": "2026-schley-county-ga.json.gz",
+      "sha256": "1882554c050721d46f41bba709f91f602d929f8a3cd87b90463790b415156055",
+      "bytes": 14164
+    },
+    {
+      "path": "2026-screven-county-ga.json.gz",
+      "sha256": "264cb530195449d43b292057fab733d82a64b9868262313fe99fb02c9c290138",
+      "bytes": 14540
+    },
+    {
+      "path": "2026-seminole-county-ga.json.gz",
+      "sha256": "6a31025cce64b66364e2d570a15c4a22c81e5f4ec64e0611db4ceec9d73e1b49",
+      "bytes": 14327
+    },
+    {
+      "path": "2026-spalding-county-ga.json.gz",
+      "sha256": "f4628d0238e25b7bb99655014a1f0f7cc1149b542d78ec812ab9afb654f7e303",
+      "bytes": 14755
+    },
+    {
+      "path": "2026-statewide.json.gz",
+      "sha256": "38bd2006fa23e5144481ec9c5262084f81aff793245e7c73b37d97ccf7aa2d71",
+      "bytes": 60101
+    },
+    {
+      "path": "2026-stephens-county-ga.json.gz",
+      "sha256": "e9267a2f52d8ba42b60ac0c9813bbbff1a48feff2f31d972d5fe4ad12de62254",
+      "bytes": 14679
+    },
+    {
+      "path": "2026-stewart-county-ga.json.gz",
+      "sha256": "b7ad229abe0492a81869fb35d5ba4998a4a0682956c908cc3108d1d5dbe804c7",
+      "bytes": 14165
+    },
+    {
+      "path": "2026-sumter-county-ga.json.gz",
+      "sha256": "eabe6ecc56590b4965386122977d8719f0fb1254e37c0559c8f8c80bee552427",
+      "bytes": 15145
+    },
+    {
+      "path": "2026-talbot-county-ga.json.gz",
+      "sha256": "425b7b87d892818de77243485bb8222324cd9e48d47982dcced98bb998f67667",
+      "bytes": 14890
+    },
+    {
+      "path": "2026-taliaferro-county-ga.json.gz",
+      "sha256": "f919cc05b460670f2c2c5ee77c2fb19066b4d25f1e9e09d75585848e59319db0",
+      "bytes": 14009
+    },
+    {
+      "path": "2026-tattnall-county-ga.json.gz",
+      "sha256": "eeb459c98c65a8502f4fee81a262e289b707172cf72f9efd64f45ec70610e3bd",
+      "bytes": 14691
+    },
+    {
+      "path": "2026-taylor-county-ga.json.gz",
+      "sha256": "e31125d6a8f8332fdea1dff74afb39c51bd13d4537f3192c421955d811ababc5",
+      "bytes": 13888
+    },
+    {
+      "path": "2026-telfair-county-ga.json.gz",
+      "sha256": "ccd577cea37817281f9948f55be02e0213d3330b256df33f78ee5fde35494d63",
+      "bytes": 14632
+    },
+    {
+      "path": "2026-terrell-county-ga.json.gz",
+      "sha256": "d70517afaec16c7ba334afff241b1bbda9e46bde9410610bff05c88cb2cecc21",
+      "bytes": 14451
+    },
+    {
+      "path": "2026-thomas-county-ga.json.gz",
+      "sha256": "48598b84d528ec33ec5722d6e206037e9856016d98ceab6697efab8370841f78",
+      "bytes": 15625
+    },
+    {
+      "path": "2026-tift-county-ga.json.gz",
+      "sha256": "e428c94faf2f92e5034c874bdcb2bbe0416162d5d4ee405c0dffa65dfafcc3ce",
+      "bytes": 15309
+    },
+    {
+      "path": "2026-toombs-county-ga.json.gz",
+      "sha256": "c76f902bde40100e875c0b88f418dc38803092d05d933743f331390c90d173b3",
+      "bytes": 14180
+    },
+    {
+      "path": "2026-towns-county-ga.json.gz",
+      "sha256": "de93674e0638f6502cc30a9405875f97aba4d3002e489f3382e68c16bb10303a",
+      "bytes": 14127
+    },
+    {
+      "path": "2026-treutlen-county-ga.json.gz",
+      "sha256": "b3ee389f13c4fa5a874ef2e548ecc2fe802a07c8c420580591a38bce1705adf2",
+      "bytes": 14204
+    },
+    {
+      "path": "2026-troup-county-ga.json.gz",
+      "sha256": "71acffdf0de8527ebcd68b540c60fe02da0e8cff5a2bbad31aae0f6149bef81e",
+      "bytes": 15382
+    },
+    {
+      "path": "2026-turner-county-ga.json.gz",
+      "sha256": "3c6bc99f3bae6e94edb990311b102a98d0bfc027bb7f2d57ccf842abf61abc6b",
+      "bytes": 14649
+    },
+    {
+      "path": "2026-twiggs-county-ga.json.gz",
+      "sha256": "5c0c0bc33812c002ba1e8c9d49ee27f9459ea512cc92eabc1711d2dda69294dc",
+      "bytes": 14479
+    },
+    {
+      "path": "2026-union-county-ga.json.gz",
+      "sha256": "1c28fac673ed4308ba25c7b189f6fd97c35a17da0985aaec707178bb1b567dba",
+      "bytes": 14881
+    },
+    {
+      "path": "2026-upson-county-ga.json.gz",
+      "sha256": "42cf7257605de8e486473bd20ca5fa569b7a2950fdc967cde22667d580e15956",
+      "bytes": 14097
+    },
+    {
+      "path": "2026-walker-county-ga.json.gz",
+      "sha256": "28b244024bbd158e63a8439a0422397dc9978c9d1b0c340f4c966267b34ab70c",
+      "bytes": 14952
+    },
+    {
+      "path": "2026-walton-county-ga.json.gz",
+      "sha256": "99f321ea55f1cfc631c2e4c0ec3dd048d8c3331b7340032e3f35cb02c1a910ca",
+      "bytes": 15592
+    },
+    {
+      "path": "2026-ware-county-ga.json.gz",
+      "sha256": "d518e811b6e76331fdb2041614f108c5d9fb1f50c153c85a42f827dc40d22077",
+      "bytes": 15053
+    },
+    {
+      "path": "2026-warren-county-ga.json.gz",
+      "sha256": "2e27319fb9ba0230c6498b5bfee807ff1935967793f7d1a6b337c1944426ad59",
+      "bytes": 13939
+    },
+    {
+      "path": "2026-washington-county-ga.json.gz",
+      "sha256": "4308bdd2c57c1d1ef656506d4b0b9da24ff619a9aa7724414f9f714d150712ae",
+      "bytes": 15113
+    },
+    {
+      "path": "2026-wayne-county-ga.json.gz",
+      "sha256": "d8179b5134f668ff7109e1af7ba1f9aae38351126be8fbabb73b38c0262bd452",
+      "bytes": 14691
+    },
+    {
+      "path": "2026-webster-county-ga.json.gz",
+      "sha256": "cfa9eb692b6cf583f017bf629ca4b450bd8f09622ea51732e48a4c04a3127cc4",
+      "bytes": 13972
+    },
+    {
+      "path": "2026-wheeler-county-ga.json.gz",
+      "sha256": "b08f4d21e638be614f4fc1072aeb4722da8218094c818559ed756613c2003a4f",
+      "bytes": 13979
+    },
+    {
+      "path": "2026-white-county-ga.json.gz",
+      "sha256": "b187c726a56cf2ed4316a5db6f3ea8f3208fbb0eb3d61e49e0236bf5577e320d",
+      "bytes": 15027
+    },
+    {
+      "path": "2026-whitfield-county-ga.json.gz",
+      "sha256": "4b9c24a09207dbf1bad04bac2280a15c22e921c7ad7ee489be917366bb79e8c6",
+      "bytes": 15347
+    },
+    {
+      "path": "2026-wilcox-county-ga.json.gz",
+      "sha256": "c108b9f0c402c2ee66fbef630470a75cce1b08e6213eaeae1750f7482845800b",
+      "bytes": 14387
+    },
+    {
+      "path": "2026-wilkes-county-ga.json.gz",
+      "sha256": "8da0e612d9114c8e27473acc5c068eb7052db3ecd19c6ad072dbae6fcd8c3a6f",
+      "bytes": 14335
+    },
+    {
+      "path": "2026-wilkinson-county-ga.json.gz",
+      "sha256": "6a7c3df25591e0d95a8229d85b569e21afa4d39153f7cb1d019a47c7a8bababa",
+      "bytes": 15026
+    },
+    {
+      "path": "2026-worth-county-ga.json.gz",
+      "sha256": "76fad0a7a74f7134925b746c83531b0ba170502676eb2280a31d4e4593d0ae3d",
+      "bytes": 14752
+    }
+  ],
+  "notes": "Georgia Secretary of State results service: statewide pages of the 2024 and 2026 November general elections and every 2026 county page, each marked official when retrieved. Each file is the response body, gzip-compressed (hashes are of the compressed file)."
+}

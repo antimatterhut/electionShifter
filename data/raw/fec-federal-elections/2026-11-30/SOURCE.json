@@ -1,0 +1,43 @@
+{
+  "source_id": "fec-federal-elections",
+  "snapshot": "2026-11-30",
+  "retrieved_at": "2026-11-30T07:18:21.426Z",
+  "method": "scripted",
+  "urls": [
+    "https://www.fec.gov/resources/cms-content/documents/federalelections2008.xls",
+    "https://www.fec.gov/resources/cms-content/documents/federalelections2012.xls",
+    "https://www.fec.gov/resources/cms-content/documents/federalelections2016.xlsx",
+    "https://www.fec.gov/resources/cms-content/documents/federalelections2020.xlsx",
+    "https://www.fec.gov/resources/cms-content/documents/2024presgeresults.xlsx"
+  ],
+  "upstream_commit": null,
+  "license": "Public domain (U.S. government work); not confirmed in writing",
+  "files": [
+    {
+      "path": "federalelections2008.xls",
+      "sha256": "7ac35ceeaa27acca5e91f4048c025663bb4c8c770d3956e5093ecd54de524db5",
+      "bytes": 1581568
+    },
+    {
+      "path": "federalelections2012.xls",
+      "sha256": "b92a2bd70e8b44d6c5eadc9cb8dc48c3a8d45bdbb029667b3bd874a66530b9e2",
+      "bytes": 1827840
+    },
+    {
+      "path": "federalelections2016.xlsx",
+      "sha256": "b4a1d1383602bc388cfbdf1fbea2476476d32e0b44b44236d3a3910fa9782eb6",
+      "bytes": 1549194
+    },
+    {
+      "path": "federalelections2020.xlsx",
+      "sha256": "5073b6d2c76c86c941508dfb1a11cc497e8529b0068c5132aceb0f385c19352e",
+      "bytes": 6251110
+    },
+    {
+      "path": "2024presgeresults.xlsx",
+      "sha256": "68acdee2924d771b92a05cd950dec850b462c633c05563207ac7e206116e7366",
+      "bytes": 21376
+    }
+  ],
+  "notes": "Federal Election Commission: \"Federal Elections\" workbooks 2008 to 2020 and the official 2024 presidential general election results."
+}

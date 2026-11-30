@@ -1,7 +1,8 @@
 /**
  * Minimal reader for old Excel files (.xls: BIFF8 inside an OLE2 compound file) so the pipeline needs no
- * extra dependency. It reads cell text and numbers only. Anything it cannot read faithfully (formulas,
- * encryption, older BIFF versions) throws, so a value is never silently lost.
+ * extra dependency. It reads cell text and numbers only. Anything it cannot read faithfully (encryption,
+ * older BIFF versions) throws, so a value is never silently lost. Formulas also throw unless the caller asks
+ * for the result Excel stored with each one; nothing is ever recalculated.
  */
 export type Cell = string | number;
 export interface Sheet {
@@ -65,7 +66,8 @@ function readStream(b: Buffer, wanted: string): Buffer {
 
 const REC = {
   FORMULA: 0x0006, EOF: 0x000a, FILEPASS: 0x002f, CONTINUE: 0x003c, BOUNDSHEET: 0x0085, MULRK: 0x00bd,
-  SST: 0x00fc, LABELSST: 0x00fd, NUMBER: 0x0203, LABEL: 0x0204, RK: 0x027e, BOF: 0x0809,
+  SST: 0x00fc, LABELSST: 0x00fd, NUMBER: 0x0203, LABEL: 0x0204, STRING: 0x0207, RK: 0x027e, BOF: 0x0809,
+  ARRAY: 0x0221, TABLE: 0x0236, SHRFMLA: 0x04bc,
 } as const;
 
 interface Record_ {
@@ -145,7 +147,29 @@ function rk(v: number): number {
   return (v & 1) !== 0 ? n / 100 : n;
 }
 
-export function readXls(buf: Uint8Array): Sheet[] {
+/** The text of a STRING or LABEL record body: a 16-bit length, a width flag, then the characters. */
+function shortText(data: Buffer, at: number, name: string): string {
+  const width = (data[at + 2]! & 1) !== 0 ? 2 : 1;
+  const end = at + 3 + data.readUInt16LE(at) * width;
+  if (end > data.length) throw new Error(`Sheet "${name}": text is split across records, which is not supported`);
+  return data.toString(width === 2 ? 'utf16le' : 'latin1', at + 3, end);
+}
+
+/** The stored result of the formula record at `recs[i]`. A text result is in the STRING record that follows. */
+function formulaResult(recs: Record_[], i: number, name: string): Cell {
+  const { data } = recs[i]!;
+  if (data.readUInt16LE(12) !== 0xffff) return data.readDoubleLE(6);
+  const kind = data[6]!;
+  if (kind === 3) return '';
+  if (kind !== 0) throw new Error(`Sheet "${name}": a formula's result is a boolean or error value`);
+  let next = i + 1;
+  const between: number[] = [REC.SHRFMLA, REC.ARRAY, REC.TABLE];
+  while (between.includes(recs[next]?.id ?? -1)) next++;
+  if (recs[next]?.id !== REC.STRING) throw new Error(`Sheet "${name}": a formula's text result is missing`);
+  return shortText(recs[next]!.data, 0, name);
+}
+
+export function readXls(buf: Uint8Array, options: { formulaResults?: boolean } = {}): Sheet[] {
   const recs = records(readStream(Buffer.from(buf.buffer, buf.byteOffset, buf.byteLength), 'Workbook'));
   if (recs[0]?.id !== REC.BOF || recs[0].data.readUInt16LE(0) !== 0x0600) throw new Error('Only BIFF8 .xls files are supported');
   const bounds: { name: string; offset: number }[] = [];
@@ -175,7 +199,11 @@ export function readXls(buf: Uint8Array): Sheet[] {
     for (; i < recs.length && recs[i]!.id !== REC.EOF; i++) {
       const { id, data } = recs[i]!;
       if (id === REC.BOF) throw new Error(`Sheet "${name}" holds an embedded object, which is not supported`);
-      if (id === REC.FORMULA) throw new Error(`Sheet "${name}" holds a formula, which is not supported`);
+      if (id === REC.FORMULA) {
+        if (options.formulaResults !== true) throw new Error(`Sheet "${name}" holds a formula, which is not supported`);
+        set(data.readUInt16LE(0), data.readUInt16LE(2), formulaResult(recs, i, name));
+        continue;
+      }
       if (id !== REC.LABELSST && id !== REC.NUMBER && id !== REC.RK && id !== REC.MULRK && id !== REC.LABEL) continue;
       const r = data.readUInt16LE(0);
       const c = data.readUInt16LE(2);

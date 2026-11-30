@@ -35,7 +35,8 @@ function column(ref: string): number {
   return n - 1;
 }
 
-export function readXlsx(buf: Uint8Array): Sheet[] {
+/** With `only`, a sheet whose name it rejects is neither parsed nor returned (a large workbook is slow otherwise). */
+export function readXlsx(buf: Uint8Array, only: (name: string) => boolean = () => true): Sheet[] {
   const files = new Map(readZip(buf).map((e) => [e.name, e.data.toString('utf8')]));
   const need = (name: string) => {
     const f = files.get(name);
@@ -46,8 +47,9 @@ export function readXlsx(buf: Uint8Array): Sheet[] {
   const targets = new Map(
     elements(need('xl/_rels/workbook.xml.rels'), 'Relationship').map((r) => [attr(r.attrs, 'Id')!, attr(r.attrs, 'Target')!]),
   );
-  return elements(need('xl/workbook.xml'), 'sheet').map((s) => {
-    const name = decode(attr(s.attrs, 'name')!);
+  const listed = elements(need('xl/workbook.xml'), 'sheet').map((s) => ({ attrs: s.attrs, name: decode(attr(s.attrs, 'name')!) }));
+  return listed.filter((s) => only(s.name)).map((s) => {
+    const name = s.name;
     const target = targets.get(attr(s.attrs, 'r:id')!);
     if (target === undefined) throw new Error(`Sheet "${name}" has no file`);
     const xml = need(target.startsWith('/') ? target.slice(1) : `xl/${target}`);
